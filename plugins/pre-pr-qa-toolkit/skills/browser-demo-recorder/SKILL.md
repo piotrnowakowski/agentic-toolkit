@@ -1,13 +1,23 @@
 ---
 name: browser-demo-recorder
-description: Record verified browser demos, product walkthroughs, and bug reproductions with Playwright, including timecoded evidence and a structured outcome report. Use when the user explicitly asks for a browser video, recorded walkthrough, or browser-flow demonstration. Do not trigger solely for code review, security review, or a general UX audit without a requested recording.
+description: Record a real browser flow as a verified video with the bundled Playwright recorder. Use whenever a video or recorded click-through would show the result - a PR evidence video, proof that a UI change or bug fix works end to end, a bug reproduction, a demo or product walkthrough ("nagraj", "pokaż że działa", "record", "demo", "show it works") - and always before writing your own Playwright script that records video or clicks through a flow. A short PR evidence clip needs no report. Not for still screenshots (use before-after-screenshots), captioned tutorial videos (use feature-walkthrough), or reviews that need no browser.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Browser Demo Recorder
 
-Record a truthful, reproducible browser walkthrough and return both the verified video and an evidence-based report.
+Record a truthful, reproducible browser walkthrough and return the verified video, with an evidence-based report when the task calls for one.
+
+The recorder already handles Playwright lookup, readiness waits, video conversion, console and network capture, and metadata. A hand-written recording script repeats that work and loses the evidence, so use the recorder for every recorded flow, including a 20-second PR clip.
+
+Pick the lightest output that answers the request:
+
+- **Quick evidence** (PR evidence, "show it works", a check after a fix): scenario, one take, verify, embed the video with two or three sentences. No report file.
+- **Standard report**: a demo or walkthrough the user asked for.
+- **Detailed audit report**: testing, exploring, reproducing a bug, or judging readiness.
+
+For still before/after images use the `before-after-screenshots` skill; a PR can carry both.
 
 Use Playwright video recording instead of OS-level capture unless the requested flow includes desktop UI outside the browser.
 
@@ -30,7 +40,7 @@ Use Playwright video recording instead of OS-level capture unless the requested 
 6. Run `scripts/record_demo.cjs` from this skill. Never write a separate Playwright recorder. If `--output-dir` is omitted, the recorder defaults to `output/browser-demo-recording/` at the Git root.
 7. Preserve partial video and evidence if the flow stops early.
 8. Verify the recorder metadata, nonzero video duration and size, and at least one representative frame.
-9. Write the report using [references/report-template.md](references/report-template.md), embed the video, and link the saved report.
+9. Embed the video. For a standard or detailed report, write it using [references/report-template.md](references/report-template.md) and link the saved report; for quick evidence, write two or three sentences instead: what the video shows, where it was recorded (environment, date, commit), and anything that did not work.
 
 Treat the recorder's structured `ok`, `error`, artifact paths, steps, observations, and findings as the primary execution evidence.
 
@@ -154,14 +164,15 @@ Rerun only when a specific non-product cause was identified and corrected. Do no
 
 ## Report depth
 
-Every recording requires a saved Markdown report and a concise chat summary.
+Every recording gets a concise chat summary. A saved Markdown report depends on the request:
 
+- **Quick evidence**: no report file. Use it for PR evidence and quick checks, unless the user asks for a report. Still verify the video and state honestly what failed or was not tested.
 - Use the **standard report** for a straightforward walkthrough or demonstration.
-- Use the **detailed audit report** when the user asks to test, explore, reproduce a bug, identify problems, assess readiness, or provide PR evidence.
+- Use the **detailed audit report** when the user asks to test, explore, reproduce a bug, identify problems, or assess readiness.
 
-Before reporting, read [references/report-template.md](references/report-template.md). Follow its outcome definitions, journey structure, finding format, evidence rules, and merge-verdict limits.
+Before writing a report, read [references/report-template.md](references/report-template.md). Follow its outcome definitions, journey structure, finding format, evidence rules, and merge-verdict limits.
 
-At minimum, every report must state:
+At minimum, every saved report must state:
 
 - the recorded scope and outcome;
 - environment and starting state;
@@ -227,7 +238,7 @@ Confirm:
 - metadata corresponds to the final video;
 - reported issues and blockers have usable timecodes;
 - sensitive data is not visible;
-- the Markdown report is saved beside the artifacts.
+- when a report is due, it is saved beside the artifacts.
 
 ## Delivery
 
@@ -237,7 +248,13 @@ Embed the verified video using an absolute path:
 ![Browser demo](/absolute/path/to/output/browser-demo-recording/app-demo.mp4)
 ```
 
-Also provide direct paths to the video and saved report. If the renderer cannot display a path containing spaces, copy only the verified final video to a no-space export directory and embed that copy.
+For a pull request, put the video alone in its own paragraph of the `## Before / after` section and upload it with `gh pr edit <n> --body-file body.md --attach ./app-demo.mp4`. Never commit the video.
+
+Also provide direct paths to the video and, when one was written, the saved report. If the renderer cannot display a path containing spaces, copy only the verified final video to a no-space export directory and embed that copy.
+
+## Delegating
+
+Subagents do not load skills on their own. When you hand a recording to a subagent, give it this skill's name and the recorder path in the brief; otherwise it writes its own Playwright script.
 
 ## Cleanup
 

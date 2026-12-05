@@ -1,0 +1,4 @@
+interface:
+  display_name: "Before / After Screenshots"
+  short_description: "Cropped, red-boxed before/after images for PRs"
+  default_prompt: "Use $before-after-screenshots to capture the view before and after this change, mark the change with a red box, and add the joined image to the PR's Before / after section."
