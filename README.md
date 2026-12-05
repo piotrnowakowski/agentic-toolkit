@@ -8,6 +8,7 @@ Private Codex and Claude Code plugin marketplace for browser-based product QA, C
 
 - `pre-pr-feature-audit` — critical, user-centered browser audit with a GO/NO-GO report.
 - `browser-demo-recorder` — verified Playwright walkthrough recording with structured metadata, timecoded findings, and standard or detailed audit reports.
+- `before-after-screenshots` — cropped, red-boxed BEFORE/AFTER screenshots joined into one labelled image for a PR's "Before / after" section, plus terminal or test output as an image for backend changes.
 - `expect-browser-testing` — optional independent Expect browser pass.
 - `record-citycatalyst-inventory-demo` — safe CityCatalyst GHGI demo with explicit cleanup approval, CC/CA runtime-error capture, checkpoints, Clima, results, and optional CSV.
 - `show-gh-comments` — review-only extraction and classification of the open pull request's GitHub comments and review threads.

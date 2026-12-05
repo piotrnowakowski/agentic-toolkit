@@ -1,4 +1,4 @@
 interface:
   display_name: "Browser Demo Recorder"
-  short_description: "Record verified browser flows with timed findings"
-  default_prompt: "Use $browser-demo-recorder to record this browser flow, verify the video, and return a structured report with timecoded findings."
+  short_description: "Record a real browser flow as a verified video"
+  default_prompt: "Use $browser-demo-recorder to record this browser flow and verify the video. For PR evidence return the clip with a short summary; for a demo or audit add the structured report with timecoded findings."
