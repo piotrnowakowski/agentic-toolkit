@@ -66,6 +66,18 @@ sudo dnf swap ffmpeg-free ffmpeg --allowerasing
 sudo dnf install chromium nodejs python3 gh jq git
 ```
 
+## Global agent defaults
+
+`agent-defaults/AGENTS.md` holds the working rules for Codex and Claude Code on Linux: shell use, subagents, git worktrees, PR media and before/after evidence. It is the Linux version of the rules used on the Windows workstation, without the Windows-only parts (PowerShell, junctions, console code pages). A plugin cannot install global instructions, so copy the file once from a clone of this repository:
+
+```bash
+mkdir -p ~/.codex ~/.claude
+[ -e ~/.codex/AGENTS.md ] || cp agent-defaults/AGENTS.md ~/.codex/AGENTS.md
+grep -qxF '@../.codex/AGENTS.md' ~/.claude/CLAUDE.md 2>/dev/null || echo '@../.codex/AGENTS.md' >> ~/.claude/CLAUDE.md
+```
+
+Codex reads `~/.codex/AGENTS.md`; the second line makes Claude Code import the same file. If `~/.codex/AGENTS.md` already exists, the copy is skipped: merge the sections by hand.
+
 ## Prerequisites
 
 - Install the Product Design plugin. `pre-pr-feature-audit` requires `product-design:audit` on every run.
