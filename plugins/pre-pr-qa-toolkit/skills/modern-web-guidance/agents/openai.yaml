@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modern Web Guidance"
+  short_description: "Look up current browser-platform practices"
+  default_prompt: "Use $modern-web-guidance to check browser APIs and compatibility before implementing this web feature."

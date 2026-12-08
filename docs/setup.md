@@ -46,7 +46,7 @@ Codex reads `~/.codex/AGENTS.md`; the second line makes Claude Code import the s
 - Playwright comes from the target workspace or the shared cache above. FFmpeg is optional for `browser-demo-recorder` but required for MP4 output in the video plugins.
 - Browser logins, credentials, application data, and local services are not included in this repository.
 - The optional `citycatalyst-toolkit` plugin contains the CityCatalyst, Climate Advisor and OEF workflows. Its browser flows need `pre-pr-qa-toolkit`; its `oef-mcp` skill needs the account-scoped OEF connector. Neither is required by the generic QA workflows. See [project plugin setup](../plugins/citycatalyst-toolkit/README.md).
-
+- `github-comments` requires an authenticated `gh` CLI with access to the target repository. `modern-web-guidance` uses Node.js 22+ and the upstream npm CLI.
 
 ## Updating
 

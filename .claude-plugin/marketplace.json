@@ -27,7 +27,7 @@
     {
       "name": "pre-pr-qa-toolkit",
       "source": "./plugins/pre-pr-qa-toolkit",
-      "description": "Browser QA recordings and audits, PR review triage and stacked splits, UI/UX and frontend guidance, and prompt authoring."
+      "description": "Browser QA recordings and audits, GitHub comments and stacked splits, UI/UX and browser-platform guidance, and prompt authoring."
     },
     {
       "name": "citycatalyst-toolkit",
