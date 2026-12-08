@@ -5,7 +5,7 @@ description: Step 1 of video-studio. Write the scenario, meaning a long director
 
 # Scenario: write the video brief
 
-This skill writes a **prompt**, not a video. It's step 1 of the video-studio plugin: **scenario** (this) → **setup** (scaffold the project) → **create** (make the video). The output is a long creative brief. The user can run it with the `create` skill, or paste it into a fresh Claude Code session inside the project folder. The agent that receives it then directs, animates, renders and critiques the whole video on its own, pausing only at the review gates the brief sets.
+This skill writes a **prompt**, not a video. It's step 1 of the video-studio plugin: **scenario** (this) → **setup** (scaffold the project) → **create** (make the video). The output is a long creative brief. The user can run it with the `create` skill, or paste it into a fresh Claude Code or Codex session inside the project folder. The agent that receives it then directs, animates, renders and critiques the whole video on its own, pausing only at the review gates the brief sets.
 
 It draws on three proven sources:
 

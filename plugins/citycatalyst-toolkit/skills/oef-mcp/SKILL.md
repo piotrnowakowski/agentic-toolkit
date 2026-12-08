@@ -7,9 +7,9 @@ description: Use the connected OEF MCP app to search OEF knowledge, work trackin
 
 ## Prerequisite
 
-This skill requires the **OEF MCP** connector to be connected in Codex. The connector is account-scoped and is not bundled with this marketplace package; do not add endpoints, access tokens, or credentials to this repository.
+This skill requires the **OEF MCP** connector to be connected in the agent you are using (Codex connectors, or a Claude Code MCP server / claude.ai connector). The connector is account-scoped and is not bundled with this marketplace package; do not add endpoints, access tokens, or credentials to this repository.
 
-If its tools are unavailable, tell the user to connect OEF MCP in Codex, then continue with the task. Do not substitute a stale local copy for current organizational data.
+If its tools are unavailable, tell the user to connect OEF MCP in their agent (Codex: connectors; Claude Code: `claude mcp add` or the claude.ai connector settings), then continue with the task. Do not substitute a stale local copy for current organizational data.
 
 ## Tool routing
 

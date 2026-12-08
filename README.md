@@ -94,7 +94,7 @@ These statements concern repository source. Installed skill copies on other mach
 | --- | --- |
 | [`before-after-screenshots`](plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/SKILL.md) | Cropped, marked comparisons; terminal output as an image |
 | [`browser-demo-recorder`](plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/SKILL.md) | Recorded walkthroughs with metadata, logs and timecoded findings |
-| [`pre-pr-feature-audit`](plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/SKILL.md) | User-centered audit with a GO/NO-GO report; requires Product Design |
+| [`pre-pr-feature-audit`](plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/SKILL.md) | User-centered audit with a GO/NO-GO report; requires a design-review skill (Codex Product Design or Claude Design) |
 | [`record-break`](plugins/pre-pr-qa-toolkit/skills/record-break/SKILL.md) | Adversarial browser testing with a recording |
 | [`expect-browser-testing`](plugins/pre-pr-qa-toolkit/skills/expect-browser-testing/SKILL.md) | Optional independent Expect browser pass |
 | [`pr-creation`](plugins/pre-pr-qa-toolkit/skills/pr-creation/SKILL.md) | Concise, feature-first PRs with inline before/after screenshots and videos |
@@ -176,7 +176,7 @@ See the [screenshot skill](plugins/pre-pr-qa-toolkit/skills/before-after-screens
 ## Scope and dependencies
 
 - Browser credentials, application data and running services come from your environment.
-- Product Design is required for `pre-pr-feature-audit`; document skills are needed when auditing PDF or DOCX exports.
+- A design-review skill is required for `pre-pr-feature-audit` (Codex: Product Design; Claude Code: Design); document skills are needed when auditing PDF or DOCX exports.
 - `motion-video` needs Node 20+, FFmpeg and ffprobe. `video-studio` needs Node 22+; its HyperFrames engine also needs the HyperFrames plugin. See each plugin for optional services.
 - Real-flow recordings should exercise the real app and report blockers. Synthetic examples are explicitly labelled.
 - Licensing is per component. `feature-walkthrough` and `motion-video` include MIT license files; check the relevant component before redistribution.
