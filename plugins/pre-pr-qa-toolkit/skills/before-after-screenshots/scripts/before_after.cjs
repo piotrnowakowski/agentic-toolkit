@@ -120,15 +120,30 @@ async function shot(args) {
     const crop = cropLocator && (await cropLocator.boundingBox());
     const mark = markLocator && (await markLocator.boundingBox());
 
+    const area = crop || { x: mark.x - args.pad, y: mark.y - args.pad, width: mark.width + 2 * args.pad, height: mark.height + 2 * args.pad };
+    const x = Math.max(0, area.x);
+    const y = Math.max(0, area.y);
+    const clip = { x, y, width: Math.min(args.width, area.x + area.width) - x, height: Math.min(args.height, area.y + area.height) - y };
+    if (clip.width < 1 || clip.height < 1) throw new Error("The area to capture is outside the viewport.");
+    const inside = !mark || (mark.x >= x && mark.y >= y && mark.x + mark.width <= x + clip.width && mark.y + mark.height <= y + clip.height);
+    if (!inside) throw new Error("The --mark element must be fully inside the visible --crop area. Use a larger --crop or viewport so the complete target can be shown.");
+
     if (mark) {
-      await page.evaluate(({ x, y, width, height }) => {
+      // Keep the requested crop identical on both sides. Fit the annotation
+      // inside its visible edges instead of cutting off the outward border.
+      const left = Math.max(mark.x - 5, x + 1);
+      const top = Math.max(mark.y - 5, y + 1);
+      const right = Math.min(mark.x + mark.width + 5, x + clip.width - 1);
+      const bottom = Math.min(mark.y + mark.height + 5, y + clip.height - 1);
+      if (right <= left || bottom <= top) throw new Error("The marked area is too small to annotate. Use a larger crop or target.");
+      await page.evaluate(({ left, top, right, bottom }) => {
         const box = document.createElement("div");
         Object.assign(box.style, {
           position: "fixed",
-          left: `${x - 5}px`,
-          top: `${y - 5}px`,
-          width: `${width + 10}px`,
-          height: `${height + 10}px`,
+          left: `${left}px`,
+          top: `${top}px`,
+          width: `${right - left}px`,
+          height: `${bottom - top}px`,
           border: "3px solid #e5001c",
           borderRadius: "4px",
           boxSizing: "border-box",
@@ -136,16 +151,8 @@ async function shot(args) {
           pointerEvents: "none",
         });
         document.documentElement.appendChild(box);
-      }, mark);
+      }, { left, top, right, bottom });
     }
-
-    const area = crop || { x: mark.x - args.pad, y: mark.y - args.pad, width: mark.width + 2 * args.pad, height: mark.height + 2 * args.pad };
-    const x = Math.max(0, area.x);
-    const y = Math.max(0, area.y);
-    const clip = { x, y, width: Math.min(args.width, area.x + area.width) - x, height: Math.min(args.height, area.y + area.height) - y };
-    if (clip.width < 1 || clip.height < 1) throw new Error("The area to capture is outside the viewport.");
-    const inside = !mark || (mark.x < x + clip.width && mark.x + mark.width > x && mark.y < y + clip.height && mark.y + mark.height > y);
-    if (!inside) throw new Error("The --mark element is outside the --crop area in view, so the red box would not show. Use a larger --crop or --height.");
 
     fs.mkdirSync(path.dirname(path.resolve(args.out)), { recursive: true });
     await page.screenshot({ path: args.out, clip });

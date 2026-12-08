@@ -2,12 +2,12 @@
 name: browser-demo-recorder
 description: Record a real browser flow with the bundled Playwright recorder for PR evidence, bug reproduction, demos or “show it works” requests. Use before writing a custom video recorder. For still images use before-after-screenshots; for captioned tutorials use feature-walkthrough.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Browser Demo Recorder
 
-Use `scripts/record_demo.cjs` for every recorded flow. It owns browser setup, video capture, conversion and evidence. Write only the interaction scenario.
+Use `scripts/record_demo.cjs` for every recorded flow. It owns browser setup, video capture, conversion and evidence. Write only the interaction scenario. A recording alone does not require Product Design or audit skills; load supporting review guidance only for an explicitly requested review.
 
 Use one explicit absolute artifact root for every command and file; a command’s working directory does not persist to later calls. Inspect the known target URL or supplied source path before searching unrelated workspaces. Before delivery, check every linked file exists inside that artifact root.
 
@@ -38,7 +38,7 @@ Run sequential commands only after checking the previous result. Bash: `set -e` 
 ## Scenario API
 
 ```js
-module.exports = async ({ page, context, step, highlight, wait, finding }) => {
+module.exports = async ({ page, context, step, highlight, screenshot, wait, finding }) => {
   await page.goto('http://localhost:3000/', { waitUntil: 'domcontentloaded' });
   await step('Save the new item');
   const save = page.getByRole('button', { name: 'Save', exact: true });
@@ -50,13 +50,14 @@ module.exports = async ({ page, context, step, highlight, wait, finding }) => {
 
 - `page`, `context`: normal Playwright objects. Prefer role/label/test-ID locators, state waits and assertions. A text-only status has no child element: wait for its actual text (e.g. `page.getByRole('status').filter({ hasText: 'Saved' }).waitFor()`), not a descendant `:not(:empty)`. Start a download/event wait **before** the triggering click. Inspect actual downloaded contents.
 - `step(text)`: timestamped on-screen label; `highlight(locator)`: recording overlay; `wait(ms)`: viewer pacing only, not readiness polling. Keep ordinary evidence clips around 15–60 seconds unless the task needs more.
+- `screenshot(options)`: normal Playwright screenshot options, with recorder-owned overlays hidden for the capture and restored afterward. Use this for UI evidence, e.g. `await screenshot({ path: "<take>/mobile.png", fullPage: true })`; do not screenshot a caption covering the state being reviewed.
 - `finding(category, message, details?)`: timestamped observation. Categories: `needs-work`, `crashed-or-broke`, `blocker`, `setup-noise`. Record what was observed; identify inferred causes as hypotheses.
 
 `--summary` returns outcome, artifact paths, counts, observation types and the first ten findings. Full steps, technical observations and all findings remain in metadata/findings JSON. Inspect relevant details if counts indicate problems; do not assume `ok: true` means the product is correct. Without `--summary`, stdout retains the full metadata contract.
 
 ## Verification and failure
 
-Check `ok`/`error`, nonzero video duration and size, then **open and inspect** a representative extracted frame showing the important state. Sample short clips within their measured duration. Metadata must match the delivered take; partial evidence must be labelled partial. Report meaningful failures with timecodes; distinguish cancelled requests/setup noise from user-visible defects. Preserve prompts and summarize actual results for AI flows.
+Check `ok`/`error`, nonzero video duration and size, then **open and inspect** a representative extracted frame showing the important state. Sample short clips within their measured duration. Choose the delivered path from that take’s returned `video` metadata; extract the inspected frame from this same file, and check its state agrees with the report. List retries and their outcomes; do not keep a hard-coded filename from an earlier take. Metadata must match the delivered take; partial evidence must be labelled partial. Report meaningful failures with timecodes; distinguish cancelled requests/setup noise from user-visible defects. Preserve prompts and summarize actual results for AI flows.
 
 Retry only after correcting an identified setup/locator/recorder problem; keep earlier takes. Do not rerun to conceal a reproducible product failure or splice takes to imply success. WebM is valid fallback if FFmpeg is unavailable or conversion fails. The helper snapshots the scenario entrypoint; preserve its imported dependencies separately if they may change. Preserve raw/final video, scenario, metadata, findings and requested evidence. Remove only disposable temporaries you created; stop only your own processes.
 

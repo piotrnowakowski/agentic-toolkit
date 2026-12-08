@@ -81,6 +81,7 @@ These statements concern repository source. Installed skill copies on other mach
 | [`feature-walkthrough`](plugins/feature-walkthrough/skills/feature-walkthrough/SKILL.md) | Explain a real application flow | Captioned 1440 × 900 MP4, visible cursor, highlighted controls, evidence report |
 | [`motion-video`](plugins/motion-video/skills/motion-video/SKILL.md) | Product films and motion graphics | Editable Three.js/HTML composition, deterministic frame rendering, verified MP4 |
 | [`video-studio`](plugins/video-studio/README.md) | A creative video from idea to final cut | Scenario, storyboard, scene production and review with p5.brush, HyperFrames or a hybrid |
+| [`citycatalyst-toolkit`](plugins/citycatalyst-toolkit/README.md) | Optional CityCatalyst/Climate Advisor/OEF workflows | Project demos and checks; install alongside the QA plugin |
 
 **Start small:** install `pre-pr-qa-toolkit` for screenshots and browser recordings. Add the video plugins when you need their production workflows.
 
@@ -100,7 +101,7 @@ These statements concern repository source. Installed skill copies on other mach
 | [`ui-ux-pro-max`](plugins/pre-pr-qa-toolkit/skills/ui-ux-pro-max/SKILL.md) | Searchable UI/UX guidance and design data |
 | [`prompt-schema-authoring`](plugins/pre-pr-qa-toolkit/skills/prompt-schema-authoring/SKILL.md) | Structured prompts with explicit output contracts |
 
-**Project-specific workflows:** [CityCatalyst inventory demo](plugins/pre-pr-qa-toolkit/skills/record-citycatalyst-inventory-demo/SKILL.md), [deployed feature test](plugins/pre-pr-qa-toolkit/skills/citycatalyst-deployed-feature-test-demo/SKILL.md), [Climate Advisor dependency checks](plugins/pre-pr-qa-toolkit/skills/dependabot-check/SKILL.md), and [OEF MCP](plugins/pre-pr-qa-toolkit/skills/oef-mcp/SKILL.md). These require the relevant project or connected account; they are not prerequisites for the generic screenshot workflow.
+**Project-specific workflows are a separate opt-in plugin:** [CityCatalyst inventory demo](plugins/citycatalyst-toolkit/skills/record-citycatalyst-inventory-demo/SKILL.md), [deployed feature test](plugins/citycatalyst-toolkit/skills/citycatalyst-deployed-feature-test-demo/SKILL.md), [Climate Advisor dependency checks](plugins/citycatalyst-toolkit/skills/dependabot-check/SKILL.md), and [OEF MCP](plugins/citycatalyst-toolkit/skills/oef-mcp/SKILL.md) live in `citycatalyst-toolkit`. Installing the generic QA plugin does not install these skills. See [project plugin setup](plugins/citycatalyst-toolkit/README.md).
 
 </details>
 

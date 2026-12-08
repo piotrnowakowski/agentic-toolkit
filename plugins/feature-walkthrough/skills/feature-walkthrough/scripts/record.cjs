@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { createRequire } = require('node:module');
+const { parseCSV } = require('./csv.cjs');
 
 function safe(text) {
   return String(text).replace(/Bearer\s+[^\s"']+/gi, 'Bearer [REDACTED]')
@@ -101,7 +102,7 @@ async function main() {
       },
       finding: message => log('finding', { message: safe(message) }),
     };
-    await scenario({ page, context, guide, outDir, rehearsal: evidence.rehearsal });
+    await scenario({ page, context, guide, outDir, readCSV: file => parseCSV(fs.readFileSync(file, 'utf8')), rehearsal: evidence.rehearsal });
     await page.waitForTimeout(1000);
     evidence.ok = true;
   } catch (e) {

@@ -2,7 +2,7 @@
 name: pre-pr-feature-audit
 description: Audit a branch's user-facing feature in a real browser before a PR, test success/failure/persistence/responsive/export scenarios, record reproducible evidence, and deliver an evidence-backed GO/NO-GO report. Not for code-only review or security audits.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Pre-PR Feature Audit
@@ -35,13 +35,23 @@ Adapt this matrix to the feature. Mark irrelevant categories with a reason; do n
 
 Use real, production-like inputs. For AI outputs prefer checkable facts (counts, arithmetic, missing fields, revisions); preserve prompts and observed results, and repeat identical inputs when claiming variability. Do not add a finding quota. Report only distinct supported defects/improvements, even if fewer than requested.
 
-Restore prerequisites before **each** case: a successful submit may clear required fields. Use small scenario functions that fill all required inputs and assert the resulting row/count/exact values immediately. Do not label an action passed from its step text or a click alone. Confirm what actually changed before moving on; distinguish a broken test precondition from a product defect.
+Observe input validity **before** submission; checking a field after a successful submit resets it describes the cleared field, not the submitted value. Restore prerequisites before **each** case: a successful submit may clear required fields. Use small scenario functions that fill all required inputs and assert the resulting row/count/exact values immediately. Do not label an action passed from its step text or a click alone. Confirm what actually changed before moving on; distinguish a broken test precondition from a product defect.
+
+For CSV exports, compare parsed fields rather than raw line substrings; quoted names, escaped quotes, commas and newlines are valid CSV. The bundled `scripts/csv.cjs` exports `parseCSV(text)` → rows (header included):
+
+```js
+const { parseCSV } = require('<audit-skill-dir>/scripts/csv.cjs');
+const rows = parseCSV(require('node:fs').readFileSync(downloadPath, 'utf8'));
+// Locate the intended row/column and compare its observed value to the input.
+```
+
+A failure message verifies failure handling only. Mark recovery passed only after restoring the condition and observing the action succeed; otherwise mark restoration not tested. Missing `aria-label` alone is not a missing accessible name: check associated labels/text and real keyboard navigation.
 
 ## Capture and verify
 
 Use one deterministic recorder scenario under the chosen artifact directory (default `output/browser-demo-recording/<audit-take>/scenario.cjs`). Give every retry its own subdirectory for screenshots, downloads and video so earlier evidence cannot be overwritten. Include entry, action, important failure/decision and terminal state. Use accurate concise step labels, real state waits and no secret data. A failure is useful evidence; do not retry merely to hide it. Preserve all partial takes and keep product failure separate from recorder failure.
 
-Capture screenshots during this run and **open representative screenshots** for the design review. Verify the final video outcome, nonzero duration/size and an extracted representative frame. Use MP4 when available, otherwise verified WebM. Reuse recorder output/metadata; fetch full technical details only as needed. Batch independent artifact checks. Time-link every recorded issue, identifying any issue outside the clip as screenshot-only evidence. Do not infer root causes from technical logs alone.
+Capture UI evidence with the recorder’s `screenshot({path, fullPage:true})` helper so recording captions/highlights do not obscure controls or values; **open representative screenshots** for the design review. Verify the final video outcome, nonzero duration/size and **open** an extracted representative frame from the exact video being delivered. Match the report, screenshots, downloads and video to one identified take; disclose earlier attempts instead of silently linking the first recording. Use MP4 when available, otherwise verified WebM. Reuse recorder output/metadata; fetch full technical details only as needed. Batch independent artifact checks. Time-link every recorded issue, identifying any issue outside the clip as screenshot-only evidence. Do not infer root causes from technical logs alone.
 
 ## One report and verdict
 

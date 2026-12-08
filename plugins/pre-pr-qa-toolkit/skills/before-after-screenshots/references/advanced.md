@@ -10,7 +10,7 @@ module.exports = async ({ page, context, url }) => {
   await page.getByLabel("Email").fill(process.env.DEMO_EMAIL);
   await page.getByLabel("Password").fill(process.env.DEMO_PASSWORD);
   await page.getByRole("button", { name: "Log in" }).click();
-  await page.goto(`${url}/inventory`);
+  await page.goto(url);
   await page.getByRole("tab", { name: "Results" }).click();
 };
 ```

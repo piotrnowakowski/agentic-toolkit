@@ -7,6 +7,7 @@ usage() {
   cat <<'EOF'
 Usage: run_demo.sh [options]
   --repo-root <dir>                 CityCatalyst checkout (default: current directory)
+  --recorder <file>                 Installed browser-demo-recorder/scripts/record_demo.cjs
   --profile-path <file>             Demo profile (default: <skill-dir>/assets/profiles/krakow.json)
   --base-url <url>                  App URL (default: http://localhost:3000)
   --environment-file <file>         Environment file (default: <repo>/app/.env)
@@ -31,6 +32,7 @@ EOF
 }
 
 repo_root="$PWD"
+recorder="${BROWSER_DEMO_RECORDER_SCRIPT:-}"
 profile_path=""
 base_url="http://localhost:3000"
 environment_file=""
@@ -59,6 +61,7 @@ headless=false
 while (($#)); do
   case "$1" in
     --repo-root) repo_root="$2"; shift 2 ;;
+    --recorder) recorder="$2"; shift 2 ;;
     --profile-path) profile_path="$2"; shift 2 ;;
     --base-url) base_url="$2"; shift 2 ;;
     --environment-file) environment_file="$2"; shift 2 ;;
@@ -104,8 +107,14 @@ demo_slug() {
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 skill_root="$(dirname -- "$script_dir")"
-skills_root="$(dirname -- "$skill_root")"
-recorder="$skills_root/browser-demo-recorder/scripts/record_demo.cjs"
+# Marketplace installations may put the two plugins in unrelated cache paths.
+# An explicit installed helper path takes precedence; clones can use the sibling
+# plugin in this repository without bundling or duplicating the recorder.
+if [[ -z "$recorder" ]]; then
+  recorder="$skill_root/../../../pre-pr-qa-toolkit/skills/browser-demo-recorder/scripts/record_demo.cjs"
+fi
+[[ -f "$recorder" ]] || die "Install pre-pr-qa-toolkit and pass --recorder <browser-demo-recorder-dir>/scripts/record_demo.cjs (or BROWSER_DEMO_RECORDER_SCRIPT). Recorder not found: $recorder"
+recorder="$(realpath -e -- "$recorder")"
 scenario="$script_dir/inventory_scenario.cjs"
 probe="$script_dir/probe_surfaces.cjs"
 verifier="$script_dir/verify_artifacts.cjs"

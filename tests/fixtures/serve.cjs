@@ -1,0 +1,3 @@
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');if(u.pathname==='/health'){res.writeHead(u.searchParams.get('up')==='1'?200:503,{'Content-Type':'text/plain'}).end('fixture');return}if(u.pathname==='/favicon.ico'){res.writeHead(204).end();return}res.writeHead(200,{'Content-Type':'text/html'}).end(fs.readFileSync(path.join(__dirname,'integration.html')))});
+server.listen(Number(process.env.PORT||4187),'127.0.0.1',()=>console.log(JSON.stringify({port:server.address().port,pid:process.pid})));

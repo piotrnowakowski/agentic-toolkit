@@ -37,3 +37,7 @@ Use headed mode by default for public websites. Use headless mode for local or C
 ## Windows (PowerShell)
 
 Install Node, Playwright/Chromium and an FFmpeg build with libx264 if absent. Prefer existing tools. Set an existing module explicitly with `$env:PLAYWRIGHT_MODULE = 'C:\path\to\node_modules\playwright'`. Otherwise use a shared cache, e.g. `$toolsDir = Join-Path $env:LOCALAPPDATA 'agent-tools\playwright'`; run `npm install --prefix "$toolsDir" playwright`, check `$LASTEXITCODE`, then point `PLAYWRIGHT_MODULE` to its `node_modules\playwright`. Install Chromium only if no usable browser exists. Put FFmpeg/ffprobe on PATH. The recorder needs no Bash shell; use the quoted, single-line commands in SKILL.md. Windows PowerShell 5.1 needs explicit native exit-code checks. Windows runtime validation must be reported separately from Linux checks.
+
+## Clean screenshots during a recording
+
+Use the scenario API's `await screenshot({ path: "...", fullPage: true })` for audit stills. It accepts Playwright page screenshot options, temporarily hides only recorder-owned banners/highlights, and restores them even if capture fails. App dialogs, alerts and other app content remain visible. Use `page.screenshot(...)` only when the recording annotations themselves are the evidence you need. Finish a highlight before capturing a still; keep scenario interactions sequential.

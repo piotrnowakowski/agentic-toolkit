@@ -2,7 +2,7 @@
 name: before-after-screenshots
 description: Capture cropped, marked before/after UI screenshots, compose a labelled comparison, or render terminal output as an image. Use for visual change evidence; use browser-demo-recorder for video.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Before / after screenshots
@@ -16,14 +16,15 @@ Use the same view, inputs and language on both sides: before is the app without 
 The same helper works on Linux and Windows with Node.js, Playwright and a Chromium runtime. Replace the quoted path placeholders below with absolute paths for the current machine. Choose a unique temporary or ignored output directory; these command templates work in Bash and PowerShell.
 
 ```text
-node "<skill-dir>/scripts/before_after.cjs" shot --url "http://localhost:3000/inventory" --crop "main" --out "<output-dir>/before.png"
-node "<skill-dir>/scripts/before_after.cjs" shot --url "http://localhost:3001/inventory" --crop "main" --mark "#export" --out "<output-dir>/after.png"
+node "<skill-dir>/scripts/before_after.cjs" shot --url "http://localhost:3000/" --crop "main" --out "<output-dir>/before.png"
+node "<skill-dir>/scripts/before_after.cjs" shot --url "http://localhost:3001/" --crop "main" --mark "#export" --out "<output-dir>/after.png"
 node "<skill-dir>/scripts/before_after.cjs" pair --before "<output-dir>/before.png" --after "<output-dir>/after.png" --out "<output-dir>/pair.png"
 ```
 
 Batch dependent commands with fail-fast behavior: Bash `set -e`, or a PowerShell 7 `&&` chain. In Windows PowerShell 5.1, check `$LASTEXITCODE` after each Node command and throw on a nonzero result; `$ErrorActionPreference` alone does not catch native exit codes. Allow short runs the execution tool's normal completion window instead of one-second polling. Preserve errors and image inspection.
 
 - `--crop` and `--mark` accept Playwright selectors. With only `--mark`, the crop includes 60 px padding (`--pad`). Omit the mark on a side where the control does not exist.
+- The red outline stays inside the crop/viewport at edges. A partially cropped target fails; choose a larger crop or viewport instead of presenting a truncated target.
 - Missing/hidden selectors fail; fix the selector or state, not the failure check. `--timeout` is in milliseconds (default 15000).
 - `--width 1280 --height 800` and locale `en-US` are defaults. Match application language too. JSON output contains artifact paths and dimensions.
 - For terminal evidence: `node "<skill-dir>/scripts/before_after.cjs" text --file "test-output.txt" --out "terminal.png"`. This strips ANSI escapes and keeps the last 50 lines (`--lines`).

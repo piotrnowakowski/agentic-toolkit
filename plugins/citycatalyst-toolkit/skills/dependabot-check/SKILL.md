@@ -65,7 +65,7 @@ Use this skill when the user wants real Climate Advisor verification in the City
      ```
 
 6. Record the CA demo on every run.
-   - Use Playwright video recording, not OS screen capture — follow the `browser-demo-recorder` skill (in the same plugin) for the actual recording/verification mechanics.
+   - Use Playwright video recording, not OS screen capture — follow the `browser-demo-recorder` skill from the separately installed `pre-pr-qa-toolkit` plugin for the actual recording/verification mechanics.
    - Prefer the real CityCatalyst chat UI so the demo exercises `/api/v1/chat/threads` and `/api/v1/chat/messages`.
    - **CA prerequisites:** verify `CA_BASE_URL` points at a real Climate Advisor service. A correct CA service exposes `/v1/threads` and `/v1/messages` in `openapi.json` and reports `Climate Advisor Service` as the title:
      ```bash

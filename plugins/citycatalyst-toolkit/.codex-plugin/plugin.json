@@ -1,0 +1,34 @@
+{
+  "name": "citycatalyst-toolkit",
+  "version": "0.1.0",
+  "description": "Optional CityCatalyst inventory demos, deployed-feature checks, Climate Advisor dependency verification and connected OEF workflows. Requires pre-pr-qa-toolkit for browser recording.",
+  "author": {
+    "name": "Piotr Nowakowski",
+    "url": "https://github.com/piotrnowakowski"
+  },
+  "homepage": "https://github.com/piotrnowakowski/agentic-toolkit/tree/main/plugins/citycatalyst-toolkit",
+  "repository": "https://github.com/piotrnowakowski/agentic-toolkit",
+  "keywords": [
+    "citycatalyst",
+    "climate-advisor",
+    "oef",
+    "browser-testing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CityCatalyst Toolkit",
+    "shortDescription": "Project-specific demos and checks for CityCatalyst.",
+    "longDescription": "Optional workflows for CityCatalyst inventory demos and deployed features, Climate Advisor dependency verification and the connected OEF MCP app. Install Pre-PR QA Toolkit alongside this plugin for browser recording. The inventory launcher runs on Linux/Bash.",
+    "developerName": "Piotr Nowakowski",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Browser testing",
+      "Video recording",
+      "OEF MCP workflows"
+    ],
+    "defaultPrompt": [
+      "Record the CityCatalyst inventory demo and report runtime errors.",
+      "Verify this Climate Advisor dependency branch."
+    ]
+  }
+}

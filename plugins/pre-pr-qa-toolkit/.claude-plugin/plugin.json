@@ -1,7 +1,7 @@
 {
   "name": "pre-pr-qa-toolkit",
-  "version": "0.5.3",
-  "description": "Verified browser recordings, adversarial break tests, GitHub-review triage and stacked-PR splits, UI/UX and frontend guidance, prompt authoring, OEF MCP workflows, and CityCatalyst demos and dependency checks. Linux-first (Omarchy, Fedora).",
+  "version": "0.5.4",
+  "description": "Verified browser recordings, adversarial break tests, GitHub-review triage and stacked-PR splits, UI/UX and frontend guidance, and prompt authoring.",
   "author": {
     "name": "Piotr Nowakowski",
     "url": "https://github.com/piotrnowakowski"
@@ -17,8 +17,6 @@
     "ui-ux",
     "frontend",
     "prompts",
-    "oef",
-    "citycatalyst",
     "linux"
   ]
 }

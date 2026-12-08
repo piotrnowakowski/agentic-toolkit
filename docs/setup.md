@@ -45,7 +45,7 @@ Codex reads `~/.codex/AGENTS.md`; the second line makes Claude Code import the s
 - PDF and Documents skills are required when the tested feature exports PDF or DOCX files.
 - Playwright comes from the target workspace or the shared cache above. FFmpeg is optional for `browser-demo-recorder` but required for MP4 output in the video plugins.
 - Browser logins, credentials, application data, and local services are not included in this repository.
-- OEF MCP is an account-scoped Codex connector. Connect it in Codex before using `oef-mcp`; this repository intentionally contains no connector endpoint, credentials, or copied organizational data.
+- The optional `citycatalyst-toolkit` plugin contains the CityCatalyst, Climate Advisor and OEF workflows. Its browser flows need `pre-pr-qa-toolkit`; its `oef-mcp` skill needs the account-scoped OEF connector. Neither is required by the generic QA workflows. See [project plugin setup](../plugins/citycatalyst-toolkit/README.md).
 
 
 ## Updating
@@ -59,6 +59,10 @@ claude plugin update pre-pr-qa-toolkit@agentic-toolkit
 ```
 
 Repeat the plugin command for each plugin you use, then start a new conversation.
+
+## Project-specific skills moved out of the QA plugin
+
+Starting with QA plugin 0.5.4, CityCatalyst demos, Climate Advisor dependency checks and OEF workflows are in the separate `citycatalyst-toolkit` plugin. Install it only if you use those projects. Update the QA plugin and restart the agent to stop loading its older bundled copies; skill names inside the new project plugin are unchanged. The inventory launcher accepts `--recorder` for the installed QA recorder path, since plugin cache directories may differ.
 
 ## Migrating from Piotr Codex Toolkit
 

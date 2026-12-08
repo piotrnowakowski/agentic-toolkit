@@ -11,13 +11,14 @@ metadata:
 
 Ask the audience which city to use when the user has not already named one. Preserve the exact spelling and ask for the country when the name is ambiguous. Do not silently substitute another city.
 
-`<skill-dir>` is the directory containing this `SKILL.md`. The launcher also needs the sibling `browser-demo-recorder` skill at `<skill-dir>/../browser-demo-recorder`.
+`<skill-dir>` is the directory containing this `SKILL.md`. Install `pre-pr-qa-toolkit` alongside `citycatalyst-toolkit` and locate its `browser-demo-recorder` skill. Pass its `scripts/record_demo.cjs` path with `--recorder` (or `BROWSER_DEMO_RECORDER_SCRIPT`); plugin caches need not be adjacent. A repository clone can also resolve the sibling QA plugin automatically.
 
 For Krakow:
 
 ```bash
-<skill-dir>/scripts/run_demo.sh \
-  --repo-root ~/code/CityCatalyst \
+bash "<skill-dir>/scripts/run_demo.sh" \
+  --repo-root "<CityCatalyst-checkout>" \
+  --recorder "<browser-demo-recorder-dir>/scripts/record_demo.cjs" \
   --city-name "Krakow" \
   --country-name "Poland"
 ```

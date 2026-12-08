@@ -87,7 +87,7 @@ End with: "Approve this exact guide for recording, or send edits. Recording will
 ### Phase 2: execute and record
 
 1. Revalidate the deployed revision and `https://citycatalyst.openearth.dev/` immediately before testing, unless the approved guide explicitly selected another environment.
-2. Follow the `browser-demo-recorder` skill completely — its recorder mechanics, artifact layout, verification steps, and detailed report format all apply here.
+2. Install `pre-pr-qa-toolkit` alongside this project plugin and follow its `browser-demo-recorder` skill completely — its recorder mechanics, artifact layout, verification steps, and detailed report format all apply here.
 3. Exercise the real deployed stack. Do not mock authentication, product APIs, model outputs, tool calls, data, or persisted results unless the approved guide explicitly calls for a mock demonstration.
 4. Execute the approved scenario in order. Preserve exact prompts and summarize observed model or tool results. Treat nondeterministic output as an observation, not as a fabricated pass.
 5. Record failures truthfully. Retry only after identifying and correcting a non-product setup or locator problem; do not rerun to hide a reproducible defect.

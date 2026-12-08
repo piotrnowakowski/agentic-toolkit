@@ -6,7 +6,7 @@ const process = require("node:process");
 const { spawnSync } = require("node:child_process");
 const { createRequire } = require("node:module");
 
-const RECORDER_VERSION = "1.3.0";
+const RECORDER_VERSION = "1.4.0";
 const FINDING_CATEGORIES = new Set([
   "needs-work",
   "crashed-or-broke",
@@ -54,7 +54,7 @@ Usage:
   node record_demo.cjs --url http://localhost:3000 --name app-home --headless
 
 Options:
-  --script <path>      CommonJS module exporting async ({ page, step, highlight, wait, finding }) => {}
+  --script <path>      CommonJS module exporting async ({ page, step, highlight, screenshot, wait, finding }) => {}
   --url <url>          Simple recording target when no script is supplied
   --wait-for <url>     Wait until this URL answers (<500) before launching the browser
   --wait-timeout-ms <ms>  Readiness timeout for --wait-for, default 120000
@@ -193,6 +193,7 @@ async function banner(page, message) {
       if (!node) {
         node = document.createElement("div");
         node.setAttribute("data-demo-recorder-banner", "true");
+        node.setAttribute("data-demo-recorder-overlay", "banner");
         Object.assign(node.style, {
           position: "fixed",
           left: "24px",
@@ -225,6 +226,7 @@ async function highlight(page, locator, options = {}) {
     "highlight",
     page.evaluate(({ x, y, width, height }) => {
       const ring = document.createElement("div");
+      ring.setAttribute("data-demo-recorder-overlay", "highlight");
       Object.assign(ring.style, {
         position: "fixed",
         left: `${x - 6}px`,
@@ -247,6 +249,21 @@ async function highlight(page, locator, options = {}) {
   ).catch(() => {});
 
   await page.waitForTimeout(options.holdMs ?? 700);
+}
+
+// A still used as audit evidence should show the app, not recording captions.
+// A temporary stylesheet also covers overlays added during the capture. The
+// element handle prevents cleanup from removing anything on a later document.
+async function screenshot(page, options = {}) {
+  const style = await page.addStyleTag({
+    content: "[data-demo-recorder-overlay] { visibility: hidden !important; }",
+  });
+  try {
+    return await page.screenshot(options);
+  } finally {
+    await style.evaluate((node) => node.remove()).catch(() => {});
+    await style.dispose();
+  }
 }
 
 function safeName(name) {
@@ -479,6 +496,7 @@ async function main() {
       await page.waitForTimeout(350);
     },
     highlight: (locator, options) => highlight(page, locator, options),
+    screenshot: (options) => screenshot(page, options),
     finding: (category, message, details = null) => {
       const safeCategory = FINDING_CATEGORIES.has(category)
         ? category

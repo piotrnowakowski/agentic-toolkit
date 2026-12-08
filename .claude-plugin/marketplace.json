@@ -27,7 +27,12 @@
     {
       "name": "pre-pr-qa-toolkit",
       "source": "./plugins/pre-pr-qa-toolkit",
-      "description": "Browser QA recordings and audits, PR review triage and stacked splits, UI/UX and frontend guidance, prompt authoring and CityCatalyst demos."
+      "description": "Browser QA recordings and audits, PR review triage and stacked splits, UI/UX and frontend guidance, and prompt authoring."
+    },
+    {
+      "name": "citycatalyst-toolkit",
+      "source": "./plugins/citycatalyst-toolkit",
+      "description": "Optional CityCatalyst demos, Climate Advisor dependency checks and OEF workflows; install pre-pr-qa-toolkit alongside it for browser recording."
     }
   ]
 }

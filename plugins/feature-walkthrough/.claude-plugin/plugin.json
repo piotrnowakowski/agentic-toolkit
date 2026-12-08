@@ -1,10 +1,19 @@
 {
   "name": "feature-walkthrough",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Record real application features with step-by-step captions, a visible cursor, highlighted controls and verified playable MP4 output.",
-  "author": { "name": "Piotr Nowakowski", "url": "https://github.com/piotrnowakowski" },
+  "author": {
+    "name": "Piotr Nowakowski",
+    "url": "https://github.com/piotrnowakowski"
+  },
   "homepage": "https://github.com/piotrnowakowski/agentic-toolkit/tree/main/plugins/feature-walkthrough",
   "repository": "https://github.com/piotrnowakowski/agentic-toolkit",
   "license": "MIT",
-  "keywords": ["feature-walkthrough", "browser-demo", "playwright", "captions", "ffmpeg"]
+  "keywords": [
+    "feature-walkthrough",
+    "browser-demo",
+    "playwright",
+    "captions",
+    "ffmpeg"
+  ]
 }

@@ -23,7 +23,7 @@ Use `expect-cli` to generate and execute browser test plans against a live app. 
    - Do not substitute it for `pytest`, lint, or repo-specific smoke scripts.
 2. Ensure the target app is reachable.
    - Start required local servers or use a deployed URL.
-   - If the flow will trigger paid APIs or external side effects, confirm that the user wants a live run.
+   - Check the existing authorization before paid API calls or external side effects; ask only when the necessary action has not already been authorized.
 3. Run Expect with an explicit instruction.
    - Ad hoc run: `npx -y expect-cli@latest tui -a <agent> -m "<instruction>" -t changes -u <url> -y --browser-mode headless`
    - Full branch run: same command with `-t branch`.
@@ -38,26 +38,18 @@ Use `expect-cli` to generate and execute browser test plans against a live app. 
 
 ## Prompt Examples
 
-- Good: `Open http://127.0.0.1:3000, ask "What initiatives exist for Munich?", wait for completion, verify the answer renders, citations are clickable, and "Chat About the Answer" opens without UI errors.`
-- Good: `Open http://127.0.0.1:3000 in dev mode, generate an answer for Munich and Leipzig, switch to chat, ask a follow-up, and verify citation chips remain clickable.`
-- Weak: `test the app`
+- `Open <app-url>, create a disposable item with the supplied values, reload, and verify those exact values remain visible. Inspect any downloaded export and report discrepancies.`
+- `Open <app-url> at desktop and phone widths, complete the changed flow with keyboard input, and report blocked actions, unexpected errors or clipped controls.`
 
-## Query Mechanism Urbind Defaults
+## Discover the target setup
 
-- Backend from repo root: `uv sync --group dev`, then `uv run python -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000`
-- Frontend from `frontend/`: `npm install`, then `npm run dev`
-- Optional frontend env: `NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000`
-- Default local URLs: frontend `http://127.0.0.1:3000`, backend `http://127.0.0.1:8000`
-- High-value flows:
-  - build a document with one or more cities
-  - verify citations open the source quote
-  - open `Chat About the Answer`
-  - in dev mode, verify assumptions or context-management controls render
-- This app can trigger real LLM and API usage. Ask before running flows that will spend tokens or depend on live provider behavior.
+Read the target repository's instructions and package/task manifests for its actual startup commands, service dependencies and test environment. Reuse healthy services and user-supplied URLs. Do not assume a framework, directory layout, port, environment variable or city/chat workflow. When a command or URL is not established by those sources, inspect the available configuration before asking for the missing detail.
+
+Use existing authorization for live calls and disposable test data. Ask only if the requested flow needs consequential actions not already authorized. Keep provider credentials in the target environment.
 
 ## Guardrails
 
 - Keep prompts focused on changed behavior. Do not ask Expect to explore the whole app unless the user wants exploratory testing.
 - Prefer `-t changes` during active development.
-- Do not add `expect-cli` to repo dependencies or CI by default. Use ephemeral `npx` first because this repo does not currently run browser tests in CI.
+- Do not add `expect-cli` to repo dependencies or CI by default. Use ephemeral `npx` first unless the user requests adopting it.
 - Expect is licensed as `FSL-1.1-MIT`, not plain MIT today. Do not vendor or adopt it as a default repo dependency without explicit approval.
