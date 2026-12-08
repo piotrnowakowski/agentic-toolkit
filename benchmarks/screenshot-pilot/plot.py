@@ -5,7 +5,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
 
 bench = Path(__file__).resolve().parent
 runs = json.loads((bench / 'results.json').read_text())['runs']
@@ -35,3 +34,7 @@ fig.text(.04,.04,'Both passed the four output checks. Synthetic fixture; warm de
 fig.subplots_adjust(left=.12,right=.98,top=.83,bottom=.19,hspace=.6,wspace=.32)
 fig.savefig(bench.parents[1]/'docs/assets/pilot.svg',metadata={'Date':None,'Description':'Measured single-pair screenshot pilot. Total tokens and tool calls increased for the helper.'})
 plt.close(fig)
+
+# Keep generated SVG diffs whitespace-clean.
+svg = bench.parents[1] / 'docs/assets/pilot.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')
