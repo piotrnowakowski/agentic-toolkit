@@ -1,0 +1,13 @@
+{
+  "source": "<ISOLATED_RUN>/out/take1/capture/raw/page@b95eda19acc4b74231fc4e797007b683.webm",
+  "speed": 1.15,
+  "seconds": 33.07826086956522,
+  "segments": [
+    {
+      "rawFrom": 0,
+      "rawTo": 38.04,
+      "finalFrom": 0,
+      "finalTo": 33.07826086956522
+    }
+  ]
+}

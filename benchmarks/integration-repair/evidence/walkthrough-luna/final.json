@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_0358878b5e01bb83016b17d83e0f1887d2ae5ca6be2da35ced",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "![Feature walkthrough](<ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4)\n\n[Walkthrough report](<ISOLATED_RUN>/out/take-02/REPORT.md) lists the observed CSV fields, final caption timecodes, verification, and preserved retry evidence.",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25521-bf25-7a92-ae03-4cc0f49edb05",
+    "create_time": 1796724798.062277,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

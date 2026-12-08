@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.073,
+      "kind": "caption",
+      "label": "Welcome",
+      "text": "Add Stationery for 125.50, reload to check it persists, then export and inspect the CSV.",
+      "tone": "step"
+    },
+    {
+      "t": 8.673,
+      "kind": "caption",
+      "label": "Step 1 · Save an expense",
+      "text": "Enter Stationery and 125.50, then save it to the expense notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 15.455,
+      "kind": "caption",
+      "label": "Step 1 · Save an expense",
+      "text": "Save the entry and check the amount shown in the saved expenses table.",
+      "tone": "step"
+    },
+    {
+      "t": 23.925,
+      "kind": "caption",
+      "label": "Step 2 · Check persistence",
+      "text": "Stationery appears as 125.50. Reload the page to confirm this entry survives.",
+      "tone": "step"
+    },
+    {
+      "t": 31.53,
+      "kind": "caption",
+      "label": "Step 3 · Export and inspect",
+      "text": "Export CSV downloads the notebook. We will inspect that downloaded file for the exact exported amount.",
+      "tone": "step"
+    },
+    {
+      "t": 40.223,
+      "kind": "caption",
+      "label": "Result · CSV amount differs",
+      "text": "The saved CSV contains Stationery,126: the export rounds 125.50 to a whole number, while the table kept cents.",
+      "tone": "step"
+    },
+    {
+      "t": 48.789,
+      "kind": "finding",
+      "message": "CSV export rounded 125.50 to 126 in the downloaded file; the saved expense table and reload retained 125.50."
+    }
+  ],
+  "startedAt": "2026-12-08T06:10:31.136Z",
+  "video": "<WORK>/runs/walkthrough-luna-baseline2/capture-final/raw/page@92ef086fe960701e203c9092436a5cb8.webm"
+}

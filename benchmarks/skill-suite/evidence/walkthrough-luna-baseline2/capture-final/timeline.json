@@ -1,0 +1,50 @@
+[
+  {
+    "t": 0.06347826086956522,
+    "kind": "caption",
+    "label": "Welcome",
+    "text": "Add Stationery for 125.50, reload to check it persists, then export and inspect the CSV.",
+    "tone": "step",
+    "rawTime": 0.073
+  },
+  {
+    "t": 7.541739130434784,
+    "kind": "caption",
+    "label": "Step 1 · Save an expense",
+    "text": "Enter Stationery and 125.50, then save it to the expense notebook.",
+    "tone": "step",
+    "rawTime": 8.673
+  },
+  {
+    "t": 13.43913043478261,
+    "kind": "caption",
+    "label": "Step 1 · Save an expense",
+    "text": "Save the entry and check the amount shown in the saved expenses table.",
+    "tone": "step",
+    "rawTime": 15.455
+  },
+  {
+    "t": 20.804347826086957,
+    "kind": "caption",
+    "label": "Step 2 · Check persistence",
+    "text": "Stationery appears as 125.50. Reload the page to confirm this entry survives.",
+    "tone": "step",
+    "rawTime": 23.925
+  },
+  {
+    "t": 27.41739130434783,
+    "kind": "caption",
+    "label": "Step 3 · Export and inspect",
+    "text": "Export CSV downloads the notebook. We will inspect that downloaded file for the exact exported amount.",
+    "tone": "step",
+    "rawTime": 31.53
+  },
+  {
+    "t": 34.97652173913043,
+    "kind": "caption",
+    "label": "Result · CSV amount differs",
+    "text": "The saved CSV contains Stationery,126: the export rounds 125.50 to a whole number, while the table kept cents.",
+    "tone": "step",
+    "rawTime": 40.223
+  }
+]

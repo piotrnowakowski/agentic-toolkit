@@ -1,0 +1,15 @@
+{
+  "source": "final cumulative Codex token_count",
+  "at": "2026-12-08T05:26:03.210Z",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "usage": {
+    "input_tokens": 202927,
+    "cached_input_tokens": 198016,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1200,
+    "reasoning_output_tokens": 95,
+    "total_tokens": 204127,
+    "uncached_input_tokens": 4911
+  }
+}

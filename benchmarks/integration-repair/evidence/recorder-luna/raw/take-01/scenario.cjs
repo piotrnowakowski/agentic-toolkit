@@ -1,0 +1,24 @@
+module.exports = async ({ page, step, highlight, screenshot, wait }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('http://127.0.0.1:4187/?mode=healthy', { waitUntil: 'domcontentloaded' });
+  await step('Create a paper expense');
+  await page.getByLabel('Expense name').fill('Paper');
+  await page.getByLabel('Amount').fill('47.35');
+  await highlight(page.getByRole('button', { name: 'Save expense' }));
+  await page.getByRole('button', { name: 'Save expense' }).click();
+  await page.getByRole('status').filter({ hasText: 'Expense saved' }).waitFor();
+  await page.getByRole('cell', { name: '47.35', exact: true }).waitFor();
+  await step('Reload and verify the saved amount');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('cell', { name: 'Paper', exact: true }).waitFor();
+  await page.getByRole('cell', { name: '47.35', exact: true }).waitFor();
+  await step('Check the unavailable connection');
+  await page.getByRole('button', { name: 'Check connection' }).click();
+  await page.getByRole('status').filter({ hasText: 'Connection unavailable; saved expenses remain available' }).waitFor();
+  await step('Restore connection and verify success');
+  await page.getByRole('button', { name: 'Restore connection' }).click();
+  await page.getByRole('button', { name: 'Check connection' }).click();
+  await page.getByRole('status').filter({ hasText: 'Connected' }).waitFor();
+  await screenshot({ path: '<ISOLATED_RUN>/out/take-01/mobile-full.png', fullPage: true });
+  await wait(900);
+};

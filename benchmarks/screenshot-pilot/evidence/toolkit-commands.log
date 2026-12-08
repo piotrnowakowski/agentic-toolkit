@@ -1,0 +1,43 @@
++ node <REPO>/plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/scripts/before_after.cjs shot --url file://<REPO>/benchmarks/screenshot-pilot/fixture/before.html --crop '#summary' --width 1280 --height 800 --out <OUTPUT>/toolkit/before.png
+{
+  "ok": true,
+  "out": "<OUTPUT>/toolkit/before.png",
+  "width": 1120,
+  "height": 734,
+  "bytes": 49081,
+  "url": "file://<REPO>/benchmarks/screenshot-pilot/fixture/before.html",
+  "marked": false
+}
++ node <REPO>/plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/scripts/before_after.cjs shot --url file://<REPO>/benchmarks/screenshot-pilot/fixture/after.html --crop '#summary' --mark '#export' --width 1280 --height 800 --out <OUTPUT>/toolkit/after.png
+{
+  "ok": true,
+  "out": "<OUTPUT>/toolkit/after.png",
+  "width": 1120,
+  "height": 734,
+  "bytes": 48809,
+  "url": "file://<REPO>/benchmarks/screenshot-pilot/fixture/after.html",
+  "marked": true
+}
++ node <REPO>/plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/scripts/before_after.cjs pair --before <OUTPUT>/toolkit/before.png --after <OUTPUT>/toolkit/after.png --out <OUTPUT>/toolkit/pair.png
+{
+  "ok": true,
+  "out": "<OUTPUT>/toolkit/pair.png",
+  "width": 2344,
+  "height": 872,
+  "bytes": 75650
+}
++ node <REPO>/plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/scripts/before_after.cjs text --file <REPO>/benchmarks/screenshot-pilot/fixture/test-output.txt --out <OUTPUT>/toolkit/terminal.png
+{
+  "ok": true,
+  "out": "<OUTPUT>/toolkit/terminal.png",
+  "width": 1360,
+  "height": 186,
+  "bytes": 15266,
+  "lines": 3
+}
++ rm -f <OUTPUT>/toolkit/missing.png
++ node <REPO>/plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/scripts/before_after.cjs shot --url file://<REPO>/benchmarks/screenshot-pilot/fixture/after.html --crop '#summary' --mark '#does-not-exist' --timeout 1000 --out <OUTPUT>/toolkit/missing.png
+--mark "#does-not-exist" is not visible at file://<REPO>/benchmarks/screenshot-pilot/fixture/after.html. If the element does not exist on this side, leave --mark out and use --crop.
++ test '!' -e <OUTPUT>/toolkit/missing.png
++ echo 'PASS: missing selector failed and produced no image'
+PASS: missing selector failed and produced no image

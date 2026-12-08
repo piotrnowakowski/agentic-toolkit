@@ -1,0 +1,14 @@
+{
+  "input": {
+    "name": "Paper, \"A\"",
+    "amount": "47.35"
+  },
+  "skill_hashes": {
+    "walkthrough/SKILL.md": "99550bd5ce38edbd4e657ed62cb62120f6f5f160b7d65c149dabccbcc9f37d0c",
+    "walkthrough/references/style-and-scenario.md": "4537723105b74e24ab15da410bb71f1d751f502404440f715c90c1f91de310bd",
+    "walkthrough/agents/openai.yaml": "f827793c385a1adfca615e3bfb8e737a1ae137ace6f4b2d5b0ac4e9988203a55",
+    "walkthrough/scripts/csv.cjs": "0fba27af948922f12e82a074fff10536c5171a9044a42cfad2798da7384a37eb",
+    "walkthrough/scripts/record.cjs": "4e4c555b5e9e7d6fd5460c84d4900ad5097c624dc03049f3ca4e7870673e3690",
+    "walkthrough/scripts/render.cjs": "4ef27fe53283777d09fad2c4dde4dadf01d2926e2f960918e95e2f6d5ad10f6c"
+  }
+}

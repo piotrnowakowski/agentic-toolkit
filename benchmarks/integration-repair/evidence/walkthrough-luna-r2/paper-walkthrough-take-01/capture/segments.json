@@ -1,0 +1,13 @@
+{
+  "source": "<ISOLATED_RUN>/out/paper-walkthrough-take-01/capture/raw/page@1f7188e8fa48caf7b4123eba26c1b96b.webm",
+  "speed": 1.15,
+  "seconds": 35.33913043478261,
+  "segments": [
+    {
+      "rawFrom": 0,
+      "rawTo": 40.64,
+      "finalFrom": 0,
+      "finalTo": 35.33913043478261
+    }
+  ]
+}

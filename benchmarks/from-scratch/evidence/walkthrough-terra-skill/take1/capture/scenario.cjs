@@ -1,0 +1,27 @@
+const fs = require('node:fs');
+const path = require('node:path');
+module.exports = async ({ page, guide, outDir }) => {
+  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });
+  await guide.explain(page.getByLabel('Expense name'), 'Create an expense', 'Enter Paper supplies as the expense name and 47.35 as the amount to create this example.');
+  await page.getByLabel('Expense name').fill('Paper supplies');
+  await page.getByLabel('Amount', { exact: true }).fill('47.35');
+  await guide.explain(page.getByRole('button', {name:'Save expense'}), 'Save', 'Save the expense and check the notebook displays the name and the amount with cents.');
+  await guide.click(page.getByRole('button', {name:'Save expense'}));
+  await page.getByRole('status').getByText('Expense saved').waitFor();
+  const row = page.getByRole('row').filter({hasText:'Paper supplies'});
+  await row.getByText('47.35', {exact:true}).waitFor();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.getByRole('row').filter({hasText:'Paper supplies'}).getByText('47.35',{exact:true}).waitFor();
+  await guide.say('Persistence verified', 'After reloading the page, Paper supplies still appears with 47.35, confirming this local notebook retained it.');
+  const downloadPromise = page.waitForEvent('download');
+  await guide.click(page.getByRole('button', {name:'Export CSV'}));
+  const download = await downloadPromise;
+  const dest = path.join(outDir, 'expenses.csv');
+  await download.saveAs(dest);
+  const csv = fs.readFileSync(dest, 'utf8');
+  fs.writeFileSync(path.join(outDir, 'expenses-preview.txt'), csv);
+  if (!csv.includes('"Paper supplies",47.35')) guide.finding('CSV export differs from displayed 47.35: actual file is ' + JSON.stringify(csv));
+  const escaped = csv.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  await page.setContent('<!doctype html><html><head><title>Downloaded CSV inspection</title><style>body{font:24px system-ui;background:#f1f5f9;color:#10243a;margin:0}main{max-width:980px;margin:80px auto;padding:40px;background:white;border-radius:12px}pre{padding:24px;background:#edf2f7;border:1px solid #cbd5e1;font:24px monospace;white-space:pre-wrap}p{line-height:1.5}</style></head><body><main><h1>Downloaded CSV inspection</h1><p>Byte-for-byte text preview of the saved expenses.csv download:</p><pre>'+escaped+'</pre></main></body></html>');
+  await guide.say('Export result', 'The downloaded CSV contains 47, not 47.35: the export loses cents even though the saved notebook displays them.');
+};

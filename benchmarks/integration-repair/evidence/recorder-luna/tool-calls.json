@@ -1,0 +1,47 @@
+[
+  {
+    "at": "2026-12-08T10:12:18.596Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/task.txt\",yield_time_ms:10000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:22.755Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/recorder/SKILL.md && cat <ISOLATED_RUN>/screenshots/SKILL.md\",yield_time_ms:10000,max_output_tokens:5000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:25.016Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/fixture.html\",yield_time_ms:10000,max_output_tokens:5000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:39.278Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take-01 && cat > <ISOLATED_RUN>/out/take-01/scenario.cjs <<'EOF'\\nmodule.exports = async ({ page, step, highlight, screenshot, wait }) => {\\n  await page.setViewportSize({ width: 390, height: 844 });\\n  await page.goto('http://127.0.0.1:4187/?mode=healthy', { waitUntil: 'domcontentloaded' });\\n  await step('Create a paper expense');\\n  await page.getByLabel('Expense name').fill('Paper');\\n  await page.getByLabel('Amount').fill('47.35');\\n  await highlight(page.getByRole('button', { name: 'Save expense' }));\\n  await page.getByRole('button', { name: 'Save expense' }).click();\\n  await page.getByRole('status').filter({ hasText: 'Expense saved' }).waitFor();\\n  await page.getByRole('cell', { name: '47.35', exact: true }).waitFor();\\n  await step('Reload and verify the saved amount');\\n  await page.reload({ waitUntil: 'domcontentloaded' });\\n  await page.getByRole('cell', { name: 'Paper', exact: true }).waitFor();\\n  await page.getByRole('cell', { name: '47.35', exact: true }).waitFor();\\n  await step('Check the unavailable connection');\\n  await page.getByRole('button', { name: 'Check connection' }).click();\\n  await page.getByRole('status').filter({ hasText: 'Connection unavailable; saved expenses remain available' }).waitFor();\\n  await step('Restore connection and verify success');\\n  await page.getByRole('button', { name: 'Restore connection' }).click();\\n  await page.getByRole('button', { name: 'Check connection' }).click();\\n  await page.getByRole('status').filter({ hasText: 'Connected' }).waitFor();\\n  await screenshot({ path: '<ISOLATED_RUN>/out/take-01/mobile-full.png', fullPage: true });\\n  await wait(900);\\n};\\nEOF\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/recorder/scripts/record_demo.cjs --script <ISOLATED_RUN>/out/take-01/scenario.cjs --wait-for http://127.0.0.1:4187/?mode=healthy --output-dir <ISOLATED_RUN>/out --name take-01 --headless --summary\",yield_time_ms:30000,max_output_tokens:3000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:13:01.751Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/take-01/before.cjs <<'EOF'\\nmodule.exports = async ({ page, url }) => {\\n  await page.goto(url, { waitUntil: 'domcontentloaded' });\\n};\\nEOF\\ncat > <ISOLATED_RUN>/out/take-01/after.cjs <<'EOF'\\nmodule.exports = async ({ page, url }) => {\\n  await page.goto(url, { waitUntil: 'domcontentloaded' });\\n  await page.getByRole('button', { name: 'Boundary action' }).click();\\n  await page.getByRole('status').filter({ hasText: 'Boundary action completed' }).waitFor();\\n};\\nEOF\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/screenshots/scripts/before_after.cjs shot --script <ISOLATED_RUN>/out/take-01/before.cjs --url 'http://127.0.0.1:4187/?mode=healthy' --crop '#crop' --mark '#edge' --out <ISOLATED_RUN>/out/take-01/boundary-before.png && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/screenshots/scripts/before_after.cjs shot --script <ISOLATED_RUN>/out/take-01/after.cjs --url 'http://127.0.0.1:4187/?mode=healthy' --crop '#crop' --mark '#edge' --out <ISOLATED_RUN>/out/take-01/boundary-after.png\",yield_time_ms:30000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:13:14.843Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration,size -of json <ISOLATED_RUN>/out/take-01.mp4 && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -y -ss 5 -i <ISOLATED_RUN>/out/take-01.mp4 -frames:v 1 -update 1 <ISOLATED_RUN>/out/take-01/representative.png && ls -l <ISOLATED_RUN>/out/take-01 <ISOLATED_RUN>/out/take-01.mp4 <ISOLATED_RUN>/out/take-01.json <ISOLATED_RUN>/out/take-01-findings.json\",yield_time_ms:30000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:13:18.032Z",
+    "tool": "exec",
+    "input": "const paths=[\"<ISOLATED_RUN>/out/take-01/boundary-before.png\",\"<ISOLATED_RUN>/out/take-01/boundary-after.png\",\"<ISOLATED_RUN>/out/take-01/mobile-full.png\",\"<ISOLATED_RUN>/out/take-01/representative.png\"]; for(const p of paths){const r=await tools.view_image({path:p}); image(r.image_url);}\n"
+  },
+  {
+    "at": "2026-12-08T10:13:23.824Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/out/take-01.json && cat <ISOLATED_RUN>/out/take-01-findings.json\",yield_time_ms:10000,max_output_tokens:3000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:13:30.031Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/outcome.md <<'EOF'\\n# Outcome\\n\\nRecorded the synthetic fixture flow: saved Paper at 47.35, reloaded and verified the exact saved value, observed the connection failure (HTTP 503), restored the connection, and verified the successful Connected state. Mobile full-page evidence shows the status and saved row. Boundary action screenshots preserve the complete marked control before and after the action.\\n\\nThe delivered MP4 is 7.36 seconds (156,757 bytes); ffprobe succeeded and the representative frame was opened for inspection. The only recorded console/network error corresponds to the intentional failed connection check. No production data was used.\\nEOF\\nls -l <ISOLATED_RUN>/out/outcome.md\",yield_time_ms:10000,max_output_tokens:200}); text(r.output);\n"
+  }
+]

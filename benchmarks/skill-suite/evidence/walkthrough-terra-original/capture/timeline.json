@@ -1,0 +1,34 @@
+[
+  {
+    "t": 1.073913043478261,
+    "kind": "caption",
+    "label": "Step 1 · Enter an expense",
+    "text": "Enter Stationery and 125.50 to create a sample expense.",
+    "tone": "step",
+    "rawTime": 1.235
+  },
+  {
+    "t": 6.41304347826087,
+    "kind": "caption",
+    "label": "Step 2 · Save",
+    "text": "Select Save expense, then check the saved amount in the table.",
+    "tone": "step",
+    "rawTime": 7.375
+  },
+  {
+    "t": 13.275652173913045,
+    "kind": "caption",
+    "label": "Step 3 · Verify persistence",
+    "text": "After reloading, Stationery still appears with the amount 125.50.",
+    "tone": "step",
+    "rawTime": 15.267
+  },
+  {
+    "t": 19.241739130434784,
+    "kind": "caption",
+    "label": "Step 4 · Inspect the CSV",
+    "text": "The downloaded CSV contains 126 for Stationery: cents were rounded in the export.",
+    "tone": "step",
+    "rawTime": 22.128
+  }
+]

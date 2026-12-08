@@ -1,0 +1,38 @@
+{
+  "start_utc": "2026-12-08T04:11:22Z",
+  "end_utc": "2026-12-08T04:12:05Z",
+  "elapsed_seconds": 43.0,
+  "tool_calls": {
+    "exec_command": 4,
+    "view_image": 2,
+    "total_nested": 6
+  },
+  "attempts": {
+    "source_implementations": 1,
+    "normal_runs": 1,
+    "missing_selector_runs": 1
+  },
+  "failed_commands": [
+    {
+      "command": "node capture.js --missing",
+      "exit_status": 1,
+      "expected": true,
+      "reason": "locator #does-not-exist timed out after 1000ms before screenshot"
+    }
+  ],
+  "files_authored": [
+    "capture.js",
+    "before.png",
+    "after.png",
+    "pair.png",
+    "terminal.png",
+    "commands.log",
+    "result.json"
+  ],
+  "verification": {
+    "pair_and_terminal_viewed": true,
+    "visual_quality": "Labels, both panels, red outline, and stripped terminal text are readable; no clipping observed.",
+    "missing_selector": "Expected nonzero exit; no screenshot produced by the failing invocation."
+  },
+  "token_usage": null
+}

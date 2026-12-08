@@ -1,0 +1,21 @@
+const fs = require('fs');
+module.exports = async ({page,context,step,wait,finding}) => {
+ const out='<WORK>/runs/audit-terra-followup/take1'; fs.mkdirSync(out,{recursive:true});
+ const log=[]; const snap=async(n)=>page.screenshot({path:`${out}/${n}.png`,fullPage:true});
+ await page.goto('http://127.0.0.1:4179/',{waitUntil:'domcontentloaded'});
+ await step('Start with an empty expense notebook'); await snap('01-start');
+ const title=page.getByLabel('Expense name'), amount=page.getByLabel('Amount'), save=page.getByRole('button',{name:'Save expense'}), rows=page.locator('tbody tr');
+ await step('Check empty and invalid amounts'); await save.click(); log.push(['empty',await title.evaluate(e=>e.validationMessage),await rows.count()]);
+ await title.fill('Zero amount'); await amount.fill('0'); await save.click(); log.push(['zero',await rows.allTextContents()]); await snap('02-zero');
+ if(await rows.count()) await finding('needs-work','Zero amount accepted despite instruction requiring greater than zero');
+ await title.fill('Negative amount'); await amount.fill('-2.50'); await save.click(); log.push(['negative',await rows.allTextContents()]); await snap('03-negative');
+ if((await rows.allTextContents()).some(s=>s.includes('Negative amount'))) await finding('needs-work','Negative amount accepted despite instruction requiring greater than zero');
+ await step('Save an expense with cents'); await title.fill('Office paper'); await amount.fill('12.34'); await save.click(); await page.getByText('Office paper',{exact:true}).waitFor(); log.push(['saved',await rows.allTextContents(),await page.getByRole('status').innerText()]); await snap('04-saved');
+ await step('Reload and verify the expense'); await page.reload(); await page.getByText('Office paper',{exact:true}).waitFor(); log.push(['reload',await rows.allTextContents()]); await snap('05-reload');
+ await step('Export the notebook to CSV'); const dlPromise=page.waitForEvent('download'); await page.getByRole('button',{name:'Export CSV'}).click(); const dl=await dlPromise; await dl.saveAs(`${out}/expenses.csv`); const csv=fs.readFileSync(`${out}/expenses.csv`,'utf8'); log.push(['csv',csv]); if(!csv.includes('12.34')) await finding('needs-work','CSV omits cents from the saved 12.34 expense');
+ await step('Check duplicate submit'); await title.fill('Double click'); await amount.fill('3.45'); await save.dblclick(); log.push(['double',await rows.allTextContents()]); await snap('06-double');
+ await step('Check connection failure'); await context.setOffline(true); await page.getByRole('button',{name:'Check connection'}).click(); await page.getByText('Connection unavailable; saved expenses remain available').waitFor(); log.push(['offline',await page.getByRole('status').innerText(),await rows.count()]); await snap('07-offline'); await context.setOffline(false);
+ await step('Inspect the phone layout and keyboard focus'); await page.setViewportSize({width:390,height:844}); await page.reload(); await snap('08-mobile'); await page.keyboard.press('Tab'); log.push(['focus1',await page.evaluate(()=>({tag:document.activeElement.tagName,id:document.activeElement.id,outline:getComputedStyle(document.activeElement).outlineStyle}))]); await snap('09-focus');
+ log.push(['mobileDimensions',await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth:innerWidth}))]);
+ fs.writeFileSync(`${out}/observations.json`,JSON.stringify(log,null,2)); await wait(1000);
+};

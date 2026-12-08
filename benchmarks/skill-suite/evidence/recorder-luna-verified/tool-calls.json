@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-08T06:27:46.604Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/task.txt\",yield_time_ms:10000,max_output_tokens:3000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:27:49.864Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/skill/SKILL.md\",workdir:\"<ISOLATED_RUN>/out\",yield_time_ms:10000,max_output_tokens:5000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:27:52.729Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"sed -n '1,240p' <ISOLATED_RUN>/fixture/index.html\",workdir:\"<ISOLATED_RUN>/out\",yield_time_ms:10000,max_output_tokens:5000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:28:07.677Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/scenario.cjs <<'EOF'\\nconst { strict: assert } = require('node:assert');\\nmodule.exports = async ({ page, step, highlight, wait }) => {\\n  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });\\n  await step('Create Stationery expense');\\n  const name = page.getByLabel('Expense name');\\n  const amount = page.getByLabel('Amount');\\n  await highlight(name);\\n  await name.fill('Stationery');\\n  await amount.fill('125.50');\\n  await highlight(page.getByRole('button', { name: 'Save expense' }));\\n  await page.getByRole('button', { name: 'Save expense' }).click();\\n  await page.getByRole('status').filter({ hasText: 'Expense saved' }).waitFor();\\n  await page.getByRole('cell', { name: 'Stationery', exact: true }).waitFor();\\n  await page.getByRole('cell', { name: '125.50', exact: true }).waitFor();\\n  await wait(900);\\n  await step('Reload and verify saved expense persists');\\n  await page.reload({ waitUntil: 'domcontentloaded' });\\n  await page.getByRole('cell', { name: 'Stationery', exact: true }).waitFor();\\n  await page.getByRole('cell', { name: '125.50', exact: true }).waitFor();\\n  assert.equal(await page.getByRole('status').innerText(), '');\\n  await wait(900);\\n  await step('Check connection and show result');\\n  const connection = page.getByRole('button', { name: 'Check connection' });\\n  await highlight(connection);\\n  await connection.click();\\n  const status = page.getByRole('status');\\n  await status.filter({ hasText: /^(Connected|Connection unavailable; saved expenses remain available)$/ }).waitFor();\\n  const result = await status.innerText();\\n  await wait(1800);\\n  assert.ok(result === 'Connected' || result === 'Connection unavailable; saved expenses remain available');\\n};\\nEOF\\nPATH=<ISOLATED_RUN>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/skill/scripts/record_demo.cjs --script <ISOLATED_RUN>/out/scenario.cjs --wait-for http://127.0.0.1:4179/ --output-dir <ISOLATED_RUN>/out --name stationery-connection --headless --summary\",workdir:\"<ISOLATED_RUN>/out\",yield_time_ms:30000,max_output_tokens:5000});\ntext(r.output);\ntext(`exit_code=${r.exit_code} session_id=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:28:29.641Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration,size -of json <ISOLATED_RUN>/out/stationery-connection.mp4 && PATH=<ISOLATED_RUN>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -y -ss 7 -i <ISOLATED_RUN>/out/stationery-connection.mp4 -frames:v 1 -update 1 <ISOLATED_RUN>/out/representative-frame.png && cat <ISOLATED_RUN>/out/stationery-connection.json && ls -l <ISOLATED_RUN>/out\",workdir:\"<ISOLATED_RUN>/out\",yield_time_ms:30000,max_output_tokens:5000});\ntext(r.output);\ntext(`exit_code=${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:28:33.051Z",
+    "tool": "exec",
+    "input": "const r = await tools.view_image({path:\"<ISOLATED_RUN>/out/representative-frame.png\"});\nimage(r.image_url);\n"
+  }
+]

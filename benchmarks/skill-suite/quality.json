@@ -1,0 +1,305 @@
+{
+  "recorder-terra-original": {
+    "accepted": true,
+    "checks": [
+      "saved amount 125.50",
+      "reload persistence",
+      "connection failure disclosed",
+      "duration/size measured",
+      "representative frame inspected"
+    ],
+    "issues": [
+      "helper lacks structured requestfailed event"
+    ],
+    "repairs": 0
+  },
+  "recorder-luna-original": {
+    "accepted": true,
+    "checks": [
+      "saved amount 125.50",
+      "reload persistence",
+      "connection failure disclosed",
+      "duration/size measured",
+      "representative frame inspected"
+    ],
+    "issues": [
+      "text-only status queried as child element caused timeout",
+      "retry overwrote earlier partial take under original helper",
+      "Initial addInitScript erased saved data on reload; repaired"
+    ],
+    "repairs": 2,
+    "excluded_from_pairs": "Read Terra original scenario; shared-filesystem contamination"
+  },
+  "walkthrough-terra-original": {
+    "accepted": true,
+    "checks": [
+      "4 readable captions",
+      "persistence verified",
+      "actual CSV opened and rounding disclosed",
+      "1440x900 video decoded",
+      "intro/action/result/ending frames inspected",
+      "report uses final timecodes"
+    ],
+    "issues": [
+      "download text is small; report discloses this"
+    ],
+    "repairs": 0
+  },
+  "walkthrough-luna-original": {
+    "accepted": true,
+    "excluded_from_pairs": "Read Terra original scenario and searched other benchmark artifacts; shared-filesystem contamination",
+    "repairs": 1,
+    "checks": [
+      "CSV discrepancy disclosed",
+      "final MP4 decoded"
+    ],
+    "issues": [
+      "First scenario generated an incomplete take; retained alongside final take",
+      "Excluded from paired comparison"
+    ]
+  },
+  "recorder-luna-baseline2": {
+    "accepted": true,
+    "repairs": 0,
+    "checks": [
+      "125.50 saved and verified after reload",
+      "connection failure disclosed",
+      "duration/size measured",
+      "representative frame inspected"
+    ],
+    "issues": [
+      "Final response used plain paths rather than clickable links/video embed"
+    ],
+    "cross_run_reads": false
+  },
+  "audit-terra-original": {
+    "accepted": true,
+    "repairs": 0,
+    "checks": [
+      "both seeded defects identified",
+      "NO-GO justified by corrupt CSV",
+      "empty/negative/zero/cents/reload/duplicates checked",
+      "390px/mobile focus screenshot inspected",
+      "download contents read",
+      "video and six images inspected",
+      "required Product Design dependencies loaded"
+    ],
+    "issues": [
+      "Connection recovery retry and full keyboard traversal explicitly untested",
+      "Short 9.2s video; screenshot/report evidence carries detail"
+    ],
+    "cross_run_reads": false
+  },
+  "recorder-terra-candidate": {
+    "accepted": true,
+    "repairs": 0,
+    "checks": [
+      "125.50 persists after reload",
+      "connection failure disclosed with requestfailed evidence",
+      "duration/size and frame verified",
+      "correct video embed and links"
+    ],
+    "issues": [
+      "Uncached input rose: one turn reported 25,833 input tokens and zero cached tokens; no billing inference",
+      "Elapsed time rose slightly under shared load"
+    ],
+    "cross_run_reads": false
+  },
+  "walkthrough-luna-baseline2": {
+    "accepted": true,
+    "repairs": 2,
+    "takes": 3,
+    "checks": [
+      "final take has 4 captions",
+      "persistence and actual CSV discrepancy verified",
+      "1440x900 MP4 decoded",
+      "final sampled frames inspected"
+    ],
+    "issues": [
+      "First take stopped on file:// CSV download",
+      "Second take exceeded caption count; third take corrected it",
+      "Mutable scenario entrypoint did not preserve all earlier versions",
+      "Final response omitted Markdown links/embed"
+    ],
+    "cross_run_reads": false
+  },
+  "walkthrough-terra-candidate": {
+    "accepted": true,
+    "repairs": 0,
+    "takes": 1,
+    "checks": [
+      "4 readable captions",
+      "125.50 persists after reload",
+      "actual CSV preview is a byte-for-byte copy",
+      "CSV mismatch disclosed",
+      "dimensions/decode and 4 sampled frames verified"
+    ],
+    "issues": [
+      "CSV preview text is small; caption and report explicitly explain the mismatch"
+    ],
+    "cross_run_reads": false
+  },
+  "recorder-luna-candidate": {
+    "accepted": true,
+    "repairs": 0,
+    "takes": 1,
+    "checks": [
+      "125.50 persists after reload",
+      "connection failure disclosed with structured request evidence",
+      "duration/size and frame verified"
+    ],
+    "issues": [
+      "Final response linked the clip but omitted the requested video embed",
+      "Uncached input increased despite fewer total tokens"
+    ],
+    "cross_run_reads": true,
+    "excluded_from_pairs": "Broad rg crossed into other task prompts and benchmark results despite glob exclusions"
+  },
+  "audit-luna-original": {
+    "accepted": true,
+    "repairs": 0,
+    "takes": 1,
+    "checks": [
+      "both seeded defects identified with justified NO-GO",
+      "empty/zero/negative/cents/reload/duplicates checked",
+      "actual CSV inspected",
+      "desktop/mobile and keyboard screenshots inspected",
+      "video duration/size/frame checked",
+      "Product Design dependencies loaded"
+    ],
+    "issues": [
+      "Unnecessary searches in the unrelated initial workspace",
+      "Broad filesystem listings, but trace showed no reading of other run contents",
+      "No full accessibility or backend-recovery coverage claimed"
+    ],
+    "cross_run_reads": false
+  },
+  "audit-terra-candidate": {
+    "accepted": true,
+    "repairs": 1,
+    "takes": 2,
+    "checks": [
+      "both seeded defects correctly reported in final audit",
+      "NO-GO justified",
+      "original and corrected videos retained",
+      "final CSV and mobile/focus evidence verified"
+    ],
+    "issues": [
+      "Scenario failed to refill required name after form reset; second take corrected it",
+      "Some screenshot filenames were overwritten by retry; report discloses which",
+      "More turns, output tokens and elapsed time than original"
+    ],
+    "cross_run_reads": false
+  },
+  "audit-luna-candidate": {
+    "accepted": true,
+    "repairs": 0,
+    "takes": 1,
+    "checks": [
+      "both seeded defects identified with justified NO-GO",
+      "invalid/empty/cents/reload/duplicate checks",
+      "actual CSV inspected",
+      "desktop/mobile/focus frames inspected",
+      "recording verified",
+      "Product Design dependency retained"
+    ],
+    "issues": [
+      "Final response used plain paths; one report screenshot link is malformed",
+      "Uncached input slightly increased",
+      "No full accessibility or backend-recovery coverage claimed"
+    ],
+    "cross_run_reads": false
+  },
+  "audit-terra-followup": {
+    "accepted": true,
+    "repairs": 0,
+    "takes": 1,
+    "checks": [
+      "both seeded defects identified with justified NO-GO",
+      "all form prerequisites restored between cases",
+      "one take; screenshots isolated in take1",
+      "scenario entrypoint archived automatically",
+      "actual CSV and desktop/mobile/focus evidence inspected"
+    ],
+    "issues": [
+      "14 model turns equals original; elapsed time and output tokens remain slightly higher",
+      "Full keyboard traversal, screen reader and load testing explicitly outside coverage"
+    ],
+    "cross_run_reads": false
+  },
+  "walkthrough-luna-candidate": {
+    "accepted": false,
+    "repairs": 2,
+    "takes": 3,
+    "checks": [
+      "final take has 4 captions",
+      "actual CSV discrepancy disclosed",
+      "final MP4 dimensions/decode checked",
+      "sampled frames inspected"
+    ],
+    "issues": [
+      "First take aborted on the real CSV mismatch",
+      "Second take added a fifth caption; third corrected budget",
+      "Mutable scenario lost earlier entrypoints",
+      "Final report link malformed",
+      "Preview frames written outside assigned run",
+      "Final action-frame claim referred to earlier take; final verification incomplete"
+    ],
+    "cross_run_reads": false
+  },
+  "walkthrough-luna-followup": {
+    "accepted": false,
+    "repairs": 1,
+    "takes": 1,
+    "excluded_from_pairs": "Read other runs via whole-benchmark rg despite restriction",
+    "checks": [
+      "video captured in one take",
+      "CSV discrepancy disclosed"
+    ],
+    "issues": [
+      "Wrote report into initial CityCatalyst workspace and linked nonexistent intended path",
+      "Parent relocated the newly created report; not credited as agent success",
+      "Preview files written outside assigned root",
+      "Unnecessary assumed Chromium path and broad filesystem search"
+    ],
+    "cross_run_reads": true
+  },
+  "recorder-luna-verified": {
+    "accepted": true,
+    "repairs": 0,
+    "takes": 1,
+    "checks": [
+      "125.50 persists after reload",
+      "connection failure disclosed with structured request evidence",
+      "duration/size and frame verified",
+      "all output inside assigned root",
+      "no cross-run reads"
+    ],
+    "issues": [
+      "Final response links video but omits embed",
+      "This final comparison includes improved task isolation and supplied fixture path"
+    ],
+    "cross_run_reads": false
+  },
+  "walkthrough-luna-verified": {
+    "accepted": true,
+    "repairs": 1,
+    "takes": 2,
+    "checks": [
+      "final take has 4 readable captions",
+      "125.50 persists after reload",
+      "actual CSV discrepancy disclosed without aborting",
+      "all final frames inspected in a contact sheet",
+      "dimensions and full decode checked",
+      "all artifacts and report in assigned directory",
+      "scenario snapshots preserve both takes",
+      "no cross-run reads"
+    ],
+    "issues": [
+      "First take still had 5 captions; a separate corrected take was required",
+      "Final response links video but omits embed",
+      "This comparison also improves isolation and supplied fixture paths"
+    ],
+    "cross_run_reads": false
+  }
+}

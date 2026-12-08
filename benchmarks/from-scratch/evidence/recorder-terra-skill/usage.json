@@ -1,0 +1,89 @@
+{
+  "source": "final cumulative Codex token_count",
+  "at": "2026-12-08T06:43:19.298Z",
+  "model": "gpt-6.1-terra",
+  "effort": "low",
+  "usage": {
+    "input_tokens": 214338,
+    "cached_input_tokens": 206592,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1485,
+    "reasoning_output_tokens": 31,
+    "total_tokens": 215823,
+    "uncached_input_tokens": 7746
+  },
+  "turn_usage": [
+    {
+      "at": "2026-12-08T06:42:30.230Z",
+      "input_tokens": 23416,
+      "cached_input_tokens": 22400,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 92,
+      "reasoning_output_tokens": 8,
+      "total_tokens": 23508
+    },
+    {
+      "at": "2026-12-08T06:42:33.768Z",
+      "input_tokens": 24112,
+      "cached_input_tokens": 23296,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 100,
+      "reasoning_output_tokens": 8,
+      "total_tokens": 24212
+    },
+    {
+      "at": "2026-12-08T06:42:36.260Z",
+      "input_tokens": 25761,
+      "cached_input_tokens": 24064,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 63,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 25824
+    },
+    {
+      "at": "2026-12-08T06:42:51.459Z",
+      "input_tokens": 26626,
+      "cached_input_tokens": 25600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 692,
+      "reasoning_output_tokens": 15,
+      "total_tokens": 27318
+    },
+    {
+      "at": "2026-12-08T06:43:05.557Z",
+      "input_tokens": 27401,
+      "cached_input_tokens": 27136,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 45,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 27446
+    },
+    {
+      "at": "2026-12-08T06:43:13.046Z",
+      "input_tokens": 27858,
+      "cached_input_tokens": 27264,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 297,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 28155
+    },
+    {
+      "at": "2026-12-08T06:43:15.170Z",
+      "input_tokens": 28995,
+      "cached_input_tokens": 28032,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 46,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 29041
+    },
+    {
+      "at": "2026-12-08T06:43:19.298Z",
+      "input_tokens": 30169,
+      "cached_input_tokens": 28800,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 150,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 30319
+    }
+  ]
+}

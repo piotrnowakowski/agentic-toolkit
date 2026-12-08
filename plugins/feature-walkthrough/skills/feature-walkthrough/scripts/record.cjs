@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { createRequire } = require('node:module');
+const { parseCSV } = require('./csv.cjs');
 
 function safe(text) {
   return String(text).replace(/Bearer\s+[^\s"']+/gi, 'Bearer [REDACTED]')
@@ -37,12 +38,15 @@ async function main() {
   const { chromium } = loadPlaywright();
   const outDir = path.resolve(outArg);
   fs.mkdirSync(outDir); // Refuse to overwrite a take or its raw evidence.
+  // Keep the exact entrypoint even if the author edits it for a later take.
+  const scenarioSnapshot = path.join(outDir, 'scenario.cjs');
+  fs.copyFileSync(path.resolve(scenarioArg), scenarioSnapshot, fs.constants.COPYFILE_EXCL);
   const headless = process.env.GUIDE_HEADED !== '1';
   const browser = await chromium.launch({ headless, executablePath: systemChromium(),
     args: !headless && process.env.WAYLAND_DISPLAY ? ['--ozone-platform-hint=auto'] : [] });
   let context, page, failure;
   const events = [];
-  const evidence = { ok: false, rehearsal: process.env.GUIDE_REHEARSAL === '1', speed, width: 1440, height: 792, barHeight: 108, events };
+  const evidence = { ok: false, rehearsal: process.env.GUIDE_REHEARSAL === '1', scenarioSnapshot, speed, width: 1440, height: 792, barHeight: 108, events };
   try {
     context = await browser.newContext({ viewport: { width: 1440, height: 792 }, acceptDownloads: true,
       recordVideo: { dir: path.join(outDir, 'raw'), size: { width: 1440, height: 792 } } });
@@ -98,7 +102,7 @@ async function main() {
       },
       finding: message => log('finding', { message: safe(message) }),
     };
-    await scenario({ page, context, guide, outDir, rehearsal: evidence.rehearsal });
+    await scenario({ page, context, guide, outDir, readCSV: file => parseCSV(fs.readFileSync(file, 'utf8')), rehearsal: evidence.rehearsal });
     await page.waitForTimeout(1000);
     evidence.ok = true;
   } catch (e) {

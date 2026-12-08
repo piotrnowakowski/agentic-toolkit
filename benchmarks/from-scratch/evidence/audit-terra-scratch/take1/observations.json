@@ -1,0 +1,82 @@
+{
+  "empty": {
+    "valid": false,
+    "message": "Please fill out this field."
+  },
+  "zero": "Zero\t0.00",
+  "negative": "Zero\t0.00\nNegative\t-1.25",
+  "cents": "Zero\t0.00\nNegative\t-1.25\nTaxi, \"office\"\t12.34",
+  "reload": "Zero\t0.00\nNegative\t-1.25\nTaxi, \"office\"\t12.34",
+  "csv": "Expense,Amount\n\"Zero\",0\n\"Negative\",-1\n\"Taxi, \"\"office\"\"\",12\n",
+  "doubleClick": "Zero\t0.00\nNegative\t-1.25\nTaxi, \"office\"\t12.34\nDuplicate check\t7.89",
+  "connectionNormal": "Connection unavailable; saved expenses remain available",
+  "connectionAbort": "Connection unavailable; saved expenses remain available",
+  "afterAbort": "Zero\t0.00\nNegative\t-1.25\nTaxi, \"office\"\t12.34\nDuplicate check\t7.89",
+  "mobile": {
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  "focus": [
+    {
+      "tag": "INPUT",
+      "id": "title",
+      "text": "",
+      "outline": "solid"
+    },
+    {
+      "tag": "INPUT",
+      "id": "amount",
+      "text": "",
+      "outline": "solid"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Save expense",
+      "outline": "solid"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "export",
+      "text": "Export CSV",
+      "outline": "solid"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "connection",
+      "text": "Check connection",
+      "outline": "solid"
+    }
+  ],
+  "names": [
+    {
+      "id": "title",
+      "labels": [
+        "Expense name"
+      ],
+      "text": ""
+    },
+    {
+      "id": "amount",
+      "labels": [
+        "Amount"
+      ],
+      "text": ""
+    },
+    {
+      "id": "",
+      "labels": [],
+      "text": "Save expense"
+    },
+    {
+      "id": "export",
+      "labels": [],
+      "text": "Export CSV"
+    },
+    {
+      "id": "connection",
+      "labels": [],
+      "text": "Check connection"
+    }
+  ]
+}

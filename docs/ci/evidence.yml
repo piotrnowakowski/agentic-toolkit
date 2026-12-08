@@ -1,0 +1,45 @@
+name: Evidence helpers
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-contracts:
+    name: Browser contracts (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      VERIFY_MP4: "1"
+      PLAYWRIGHT_MODULE: ${{ github.workspace }}/.test-deps/node_modules/playwright
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install test dependencies
+        run: npm install --prefix .test-deps --no-audit --no-fund playwright@1.63.0 @ffmpeg-installer/ffmpeg@1.1.0 @ffprobe-installer/ffprobe@2.1.2
+      - name: Add video tools to PATH
+        run: node -e "const fs=require('fs'),p=require('path'); for(const m of ['ffmpeg','ffprobe']) fs.appendFileSync(process.env.GITHUB_PATH,p.dirname(require('./.test-deps/node_modules/@'+m+'-installer/'+m).path)+'\n')"
+      - name: Install Chromium
+        run: node .test-deps/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Parse real CSV fields
+        run: node --test tests/audit-csv.test.cjs
+      - name: Crop borders and clean mobile evidence
+        run: node tests/evidence-helpers/run.cjs
+      - name: Navigation and archived walkthrough takes
+        run: node tests/walkthrough-navigation.cjs
+      - name: Partial evidence and independent recorder takes
+        run: node tests/recording-contracts.cjs
+      - name: Project-plugin packaging
+        if: runner.os == 'Linux'
+        run: python3 tests/packaging/check_install_layout.py

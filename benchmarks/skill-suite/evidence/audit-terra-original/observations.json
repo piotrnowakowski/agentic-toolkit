@@ -1,0 +1,48 @@
+{
+  "emptyValid": false,
+  "rows": "Office supplies\t-1.00\nZero test\t0.00\nPrinter paper\t12.49",
+  "duplicateRows": "Office supplies\t-1.00\nZero test\t0.00\nPrinter paper\t12.49\nDuplicate test\t2.25",
+  "csv": "Expense,Amount\n\"Office supplies\",-1\n\"Zero test\",0\n\"Printer paper\",12\n",
+  "focus": {
+    "tag": "INPUT",
+    "id": "title",
+    "scroll": 390,
+    "viewport": 390
+  },
+  "names": [
+    {
+      "tag": "INPUT",
+      "id": "title",
+      "text": "",
+      "labels": [
+        "Expense name"
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "id": "amount",
+      "text": "",
+      "labels": [
+        "Amount"
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Save expense",
+      "labels": []
+    },
+    {
+      "tag": "BUTTON",
+      "id": "export",
+      "text": "Export CSV",
+      "labels": []
+    },
+    {
+      "tag": "BUTTON",
+      "id": "connection",
+      "text": "Check connection",
+      "labels": []
+    }
+  ]
+}

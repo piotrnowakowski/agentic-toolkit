@@ -1,0 +1,26 @@
+[
+  {
+    "at": "2026-12-08T05:26:40.494Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <WORK>/08-interactive-batched-prompt.txt\",max_output_tokens:12000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:26:42.490Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <WORK>/batched/SKILL.md\",max_output_tokens:20000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:26:45.229Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <WORK>/batched/references/advanced.md\",max_output_tokens:16000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:26:47.554Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <REPO>/benchmarks/instruction-ablation/fixtures/interactive.html\",max_output_tokens:10000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:27:00.733Z",
+    "code": "const r = await tools.exec_command({cmd:\"mkdir -p <WORK>/runs/08-interactive-batched\\ncat > <WORK>/runs/08-interactive-batched/scenario.cjs <<'EOF'\\nmodule.exports = async ({ page, url }) => {\\n  await page.goto(url);\\n  await page.getByLabel('Project').fill('Harbor');\\n  await page.getByRole('button', { name: 'Open summary' }).click();\\n  await page.locator('#summary').waitFor({ state: 'visible' });\\n  const heading = await page.locator('#summary h2').textContent();\\n  if (heading !== 'Harbor') throw new Error(`Expected Harbor heading, got ${JSON.stringify(heading)}`);\\n};\\nEOF\\ncat > <WORK>/runs/08-interactive-batched/reproduce.sh <<'EOF'\\n#!/usr/bin/env bash\\nset -euo pipefail\\nout=<WORK>/runs/08-interactive-batched\\nshot=<WORK>/batched/scripts/before_after.cjs\\nexport PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>\\nurl=file://<REPO>/benchmarks/instruction-ablation/fixtures/interactive.html\\nrm -f \\\"$out/after.png\\\" \\\"$out/missing.png\\\" \\\"$out/missing-error.log\\\"\\nnode \\\"$shot\\\" shot --script \\\"$out/scenario.cjs\\\" --url \\\"$url\\\" --width 1280 --height 800 --crop '#summary' --mark '#export' --out \\\"$out/after.png\\\"\\nif node \\\"$shot\\\" shot --script \\\"$out/scenario.cjs\\\" --url \\\"$url\\\" --width 1280 --height 800 --crop '#does-not-exist' --timeout 1000 --out \\\"$out/missing.png\\\" 2>&1 | tee \\\"$out/missing-error.log\\\"; then\\n  echo 'ERROR: missing selector unexpectedly succeeded' >&2\\n  exit 1\\nfi\\ntest ! -e \\\"$out/missing.png\\\"\\necho 'Expected missing-selector failure observed; missing.png was not created.'\\nEOF\\nchmod +x <WORK>/runs/08-interactive-batched/reproduce.sh\\n<WORK>/runs/08-interactive-batched/reproduce.sh\",yield_time_ms:10000,max_output_tokens:5000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:27:08.454Z",
+    "code": "const r = await tools.view_image({path:\"<WORK>/runs/08-interactive-batched/after.png\"}); image(r.image_url);\n"
+  }
+]

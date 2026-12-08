@@ -1,0 +1,72 @@
+[
+  {
+    "path": "take-1.json",
+    "bytes": 1136,
+    "sha256": "b6bdade264efa4ceafe8dab6dbde32ac9510a23dd1041fe3546e48bcbe7761f1"
+  },
+  {
+    "path": "take-2-findings.json",
+    "bytes": 274,
+    "sha256": "428ae633340cff38ba13382486da9b863cde8650328ee94243380e275086ffd4"
+  },
+  {
+    "path": "take-2.mp4",
+    "bytes": 11251,
+    "sha256": "14bb3b761d044563ef5cc5fc8beeb247d5ef40c4f350095dc14edc08814a2f22"
+  },
+  {
+    "path": "take-2.json",
+    "bytes": 948,
+    "sha256": "ebae74561ae1e2b29632aca31f0f9cb67c8ddebac712b7baba20eb74b8910ef2"
+  },
+  {
+    "path": "take-1-findings.json",
+    "bytes": 452,
+    "sha256": "d9cdf81a871dc6e6c10745a82fa2d194c64e544457f230a3910cfd9237d6ee19"
+  },
+  {
+    "path": "failed.cjs",
+    "bytes": 171,
+    "sha256": "62a726a5a0cdb6cd45761701f153785d5996e53de64ddcfdacad1bbf5ed1e785"
+  },
+  {
+    "path": "take-1.webm",
+    "bytes": 40195,
+    "sha256": "2aaa8fdc97b66d40b1acabececb57c7ea9ac58c3c0eb35ba97c7aefff1098878"
+  },
+  {
+    "path": "good.cjs",
+    "bytes": 136,
+    "sha256": "0af0e3664cf4f4007dce8aaae8e9ed10f05850310782321fa6b4448e3bc009ad"
+  },
+  {
+    "path": "take-1.mp4",
+    "bytes": 18122,
+    "sha256": "9823c222d49181b21d225e4d08840b0ca75cb8194b36fcfdebe67662140467c4"
+  },
+  {
+    "path": "take-2.webm",
+    "bytes": 16982,
+    "sha256": "abe510e6f0d9c2e7aca52c649ae1dbffd3b3d2cd0f82562abf71eb1056eed99f"
+  },
+  {
+    "path": "raw/take-2/scenario.cjs",
+    "bytes": 136,
+    "sha256": "0af0e3664cf4f4007dce8aaae8e9ed10f05850310782321fa6b4448e3bc009ad"
+  },
+  {
+    "path": "raw/take-2/page@f9ded82197f029995c51fd25fad55145.webm",
+    "bytes": 16982,
+    "sha256": "abe510e6f0d9c2e7aca52c649ae1dbffd3b3d2cd0f82562abf71eb1056eed99f"
+  },
+  {
+    "path": "raw/take-1/scenario.cjs",
+    "bytes": 171,
+    "sha256": "62a726a5a0cdb6cd45761701f153785d5996e53de64ddcfdacad1bbf5ed1e785"
+  },
+  {
+    "path": "raw/take-1/page@20ca328424c3292af1834fd4dbda2a4d.webm",
+    "bytes": 40195,
+    "sha256": "2aaa8fdc97b66d40b1acabececb57c7ea9ac58c3c0eb35ba97c7aefff1098878"
+  }
+]

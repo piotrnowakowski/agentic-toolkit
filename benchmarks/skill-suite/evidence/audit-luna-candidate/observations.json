@@ -1,0 +1,36 @@
+{
+  "emptyBlocked": true,
+  "zeroValid": true,
+  "zeroAdded": 1,
+  "negativeValid": true,
+  "negativeAdded": 2,
+  "afterReload": [
+    "Zero test0.00",
+    "Negative test-2.50",
+    "Office supplies12.34"
+  ],
+  "rowsAfterDouble": [
+    "Zero test0.00",
+    "Negative test-2.50",
+    "Office supplies12.34",
+    "Taxi8.75"
+  ],
+  "taxiCount": 1,
+  "csv": "Expense,Amount\n\"Zero test\",0\n\"Negative test\",-2\n\"Office supplies\",12\n\"Taxi\",9\n",
+  "connectionStatus": "Connection unavailable; saved expenses remain available",
+  "focus1": {
+    "tag": "INPUT",
+    "id": "title",
+    "aria": null,
+    "label": "Expense name"
+  },
+  "focus2": {
+    "tag": "INPUT",
+    "id": "amount",
+    "aria": null,
+    "label": "Amount"
+  },
+  "errors": [
+    "console: Failed to load resource: net::ERR_EMPTY_RESPONSE"
+  ]
+}

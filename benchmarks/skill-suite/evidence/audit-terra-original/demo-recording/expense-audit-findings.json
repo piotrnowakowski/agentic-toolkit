@@ -1,0 +1,58 @@
+{
+  "recorderVersion": "1.2.0",
+  "startedAt": "2026-12-08T06:10:54.917Z",
+  "finishedAt": "2026-12-08T06:11:07.333Z",
+  "elapsed": "00:12",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Open the empty notebook"
+    },
+    {
+      "at": "00:00",
+      "message": "Check required fields and negative amounts"
+    },
+    {
+      "at": "00:01",
+      "message": "Save zero and a cent-accurate expense"
+    },
+    {
+      "at": "00:02",
+      "message": "Reload and export CSV"
+    },
+    {
+      "at": "00:03",
+      "message": "Check duplicate submission"
+    },
+    {
+      "at": "00:04",
+      "message": "Test connection failure"
+    },
+    {
+      "at": "00:04",
+      "message": "Inspect phone layout and keyboard focus"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:04",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "findings": [
+    {
+      "at": "00:01",
+      "category": "needs-work",
+      "message": "Negative amount saved despite greater-than-zero instruction",
+      "details": "Office supplies -1 appears in saved expenses."
+    },
+    {
+      "at": "00:03",
+      "category": "needs-work",
+      "message": "CSV rounds away cents",
+      "details": "Expense,Amount\n\"Office supplies\",-1\n\"Zero test\",0\n\"Printer paper\",12\n"
+    }
+  ]
+}

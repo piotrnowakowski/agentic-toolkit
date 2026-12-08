@@ -1,0 +1,29 @@
+[
+  {
+    "at": "2026-12-08T06:44:04.606Z",
+    "action": "Loaded expense notebook",
+    "url": "http://127.0.0.1:4179/"
+  },
+  {
+    "at": "2026-12-08T06:44:05.076Z",
+    "action": "Entered expense",
+    "title": "Paper supplies",
+    "amount": 47.35
+  },
+  {
+    "at": "2026-12-08T06:44:05.199Z",
+    "action": "Saved expense",
+    "visibleRow": "Paper supplies\t47.35"
+  },
+  {
+    "at": "2026-12-08T06:44:06.877Z",
+    "action": "Reloaded and verified persistence",
+    "visibleRow": "Paper supplies\t47.35",
+    "localStorage": "[{\"title\":\"Paper supplies\",\"amount\":47.35}]"
+  },
+  {
+    "at": "2026-12-08T06:44:08.575Z",
+    "action": "Checked connection",
+    "result": "Connection unavailable; saved expenses remain available"
+  }
+]

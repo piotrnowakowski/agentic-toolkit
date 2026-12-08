@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 1.162,
+      "kind": "caption",
+      "label": "Step 1 · Add an expense",
+      "text": "Enter Stationery and 125.50, then save it to the expense list.",
+      "tone": "step"
+    },
+    {
+      "t": 7.84,
+      "kind": "caption",
+      "label": "Step 2 · Save and reload",
+      "text": "Save the entry, then reload to check that the name and cents remain stored.",
+      "tone": "step"
+    },
+    {
+      "t": 16.55,
+      "kind": "caption",
+      "label": "Step 3 · Export the list",
+      "text": "The reloaded table keeps 125.50. Export CSV to check whether the downloaded amount matches.",
+      "tone": "step"
+    },
+    {
+      "t": 24.945,
+      "kind": "finding",
+      "message": "CSV amount differs from the saved table: \"Stationery\",126; table showed 125.50."
+    },
+    {
+      "t": 24.945,
+      "kind": "caption",
+      "label": "Result · Inspect the CSV",
+      "text": "The downloaded CSV shows \"Stationery\",126; the table showed 125.50, so the export rounded the cents.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:04:42.298Z",
+  "video": "<WORK>/runs/walkthrough-luna-original/capture-final/raw/page@73199b5368f81a5194c57d655725c30b.webm"
+}

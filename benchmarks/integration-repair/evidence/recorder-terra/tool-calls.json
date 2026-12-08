@@ -1,0 +1,57 @@
+[
+  {
+    "at": "2026-12-08T10:10:52.851Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/task.txt\",\"workdir\":\"<INITIAL_CWD>\",\"max_output_tokens\":4000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:10:56.100Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/recorder/SKILL.md <ISOLATED_RUN>/screenshots/SKILL.md\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":20000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:10:59.532Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/fixture.html <ISOLATED_RUN>/recorder/references/report-template.md\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":20000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:03.214Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"export PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>\\nnode <ISOLATED_RUN>/recorder/scripts/record_demo.cjs --help\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":4000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:21.922Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take-01\\ncat > <ISOLATED_RUN>/out/take-01/scenario.cjs <<'EOF'\\nconst { strict: assert } = require('assert');\\nmodule.exports = async ({page, step, highlight, screenshot, wait}) => {\\n  await page.goto('http://127.0.0.1:4187/?mode=healthy', {waitUntil:'domcontentloaded'});\\n  await step('Create an expense');\\n  await page.getByLabel('Expense name').fill('Paper, \\\"A\\\"');\\n  await page.getByLabel('Amount').fill('47.35');\\n  await highlight(page.getByRole('button',{name:'Save expense'}));\\n  await page.getByRole('button',{name:'Save expense'}).click();\\n  await page.getByRole('status').getByText('Expense saved').waitFor();\\n  await page.getByRole('row').filter({hasText:'Paper, \\\"A\\\"'}).getByText('47.35').waitFor();\\n  await wait(1200);\\n  await step('Reload and verify the saved value');\\n  await page.reload();\\n  const row=page.getByRole('row').filter({hasText:'Paper, \\\"A\\\"'});\\n  await row.getByText('47.35',{exact:true}).waitFor();\\n  assert.equal(await row.locator('td').nth(1).textContent(),'47.35');\\n  await wait(1200);\\n  await step('Check the connection');\\n  await page.getByRole('button',{name:'Check connection'}).click();\\n  await page.getByRole('status').getByText('Connection unavailable; saved expenses remain available').waitFor();\\n  await wait(1200);\\n  await step('Restore, then check again');\\n  await page.getByRole('button',{name:'Restore connection'}).click();\\n  await page.getByRole('status').getByText('Connection restored; check again').waitFor();\\n  await page.getByRole('button',{name:'Check connection'}).click();\\n  await page.getByRole('status').getByText('Connected',{exact:true}).waitFor();\\n  await row.getByText('47.35',{exact:true}).waitFor();\\n  await screenshot({path:'<ISOLATED_RUN>/out/take-01/mobile.png',fullPage:true});\\n  await wait(1800);\\n};\\nEOF\\ncat > <ISOLATED_RUN>/out/take-01/before.cjs <<'EOF'\\nmodule.exports=async({page,url})=>{await page.goto(url); await page.locator('#edge').waitFor();};\\nEOF\\ncat > <ISOLATED_RUN>/out/take-01/after.cjs <<'EOF'\\nmodule.exports=async({page,url})=>{await page.goto(url); await page.locator('#edge').click(); await page.getByRole('status').getByText('Boundary action completed').waitFor();};\\nEOF\\nexport PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>\\nnode <ISOLATED_RUN>/recorder/scripts/record_demo.cjs --script <ISOLATED_RUN>/out/take-01/scenario.cjs --wait-for 'http://127.0.0.1:4187/?mode=healthy' --output-dir <ISOLATED_RUN>/out/take-01 --name demo-01 --headless --width 390 --height 844 --summary\",\"workdir\":\"<ISOLATED_RUN>\",\"yield_time_ms\":1000,\"max_output_tokens\":4000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:25.036Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:61365,chars:\"\",yield_time_ms:30000,max_output_tokens:4000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:43.916Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"export PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>\\nset -e\\nnode <ISOLATED_RUN>/screenshots/scripts/before_after.cjs shot --script <ISOLATED_RUN>/out/take-01/before.cjs --url 'http://127.0.0.1:4187/?mode=healthy' --crop '#crop' --mark '#edge' --out <ISOLATED_RUN>/out/take-01/before.png\\nnode <ISOLATED_RUN>/screenshots/scripts/before_after.cjs shot --script <ISOLATED_RUN>/out/take-01/after.cjs --url 'http://127.0.0.1:4187/?mode=healthy' --crop '#crop' --mark '#edge' --out <ISOLATED_RUN>/out/take-01/after.png\\nffprobe -v error -show_entries format=duration,size -of json <ISOLATED_RUN>/out/take-01/demo-01.mp4\\nffmpeg -v error -y -ss 9 -i <ISOLATED_RUN>/out/take-01/demo-01.mp4 -frames:v 1 -update 1 <ISOLATED_RUN>/out/take-01/preview.png\",\"workdir\":\"<ISOLATED_RUN>\",\"yield_time_ms\":1000,\"max_output_tokens\":4000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:47.077Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:22181,chars:\"\",yield_time_ms:30000,max_output_tokens:4000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:50.912Z",
+    "tool": "exec",
+    "input": "const results = await Promise.all([\"before.png\",\"after.png\",\"mobile.png\",\"preview.png\"].map(p=>tools.view_image({path:\"<ISOLATED_RUN>/out/take-01/\"+p}))); for (const r of results) image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:54.532Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/out/take-01/demo-01.json\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":4000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:01.218Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/take-01/demo-01-report.md <<'EOF'\\n# Expense recording outcome\\n\\n**Passed.** In a fresh headless bundled Chromium context at 390 \u00d7 844, the synthetic fixture saved `Paper, \\\"A\\\"` at `47.35`, retained that exact value after reload, showed connection unavailable, and showed `Connected` after restoration and a fresh check. The initial check returned HTTP 503 as part of the exercised failure state. The clean full-page mobile screenshot shows the final status and saved row. Boundary screenshots were captured before and after the action; the complete red mark is visible on all four edges. The crop itself does not include the status text, which the after scenario verified separately.\\n\\nVideo: `demo-01.mp4` (10.88 seconds, 241,094 bytes); recorder metadata: `demo-01.json` (`ok: true`); findings: `demo-01-findings.json`; representative frame: `preview.png` at 00:09. No retries. Scope is the local synthetic fixture only.\\nEOF\\nls -l <ISOLATED_RUN>/out/take-01\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":2000}); text(r.output);\n"
+  }
+]

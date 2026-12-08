@@ -1,0 +1,35 @@
+{
+  "ok": false,
+  "rehearsal": false,
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/take-01/capture/scenario.cjs",
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.953,
+      "kind": "caption",
+      "label": "Step 1 · Enter expense",
+      "text": "Enter Paper as the expense name and 47.35 as its amount before saving this disposable example.",
+      "tone": "step"
+    },
+    {
+      "t": 10.019,
+      "kind": "caption",
+      "label": "Step 2 · Save",
+      "text": "Choose Save expense to add Paper; the saved row should remain available after reloading this page.",
+      "tone": "step"
+    },
+    {
+      "t": 20.012,
+      "kind": "caption",
+      "label": "Step 3 · Export after reload",
+      "text": "After reload, Paper and 47.35 are still listed; choose Export CSV to inspect the downloaded expense fields.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T10:10:49.766Z",
+  "error": "Unexpected CSV bytes: \"Expense,Amount\\r\\n\\\"Paper\\\",47.35\\r\\n\"",
+  "video": "<ISOLATED_RUN>/out/take-01/capture/raw/page@5c58e0c8b92ea3892c8bcd9768a4e909.webm"
+}

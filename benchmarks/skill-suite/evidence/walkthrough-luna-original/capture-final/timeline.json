@@ -1,0 +1,34 @@
+[
+  {
+    "t": 1.0104347826086957,
+    "kind": "caption",
+    "label": "Step 1 · Add an expense",
+    "text": "Enter Stationery and 125.50, then save it to the expense list.",
+    "tone": "step",
+    "rawTime": 1.162
+  },
+  {
+    "t": 6.817391304347827,
+    "kind": "caption",
+    "label": "Step 2 · Save and reload",
+    "text": "Save the entry, then reload to check that the name and cents remain stored.",
+    "tone": "step",
+    "rawTime": 7.84
+  },
+  {
+    "t": 14.391304347826088,
+    "kind": "caption",
+    "label": "Step 3 · Export the list",
+    "text": "The reloaded table keeps 125.50. Export CSV to check whether the downloaded amount matches.",
+    "tone": "step",
+    "rawTime": 16.55
+  },
+  {
+    "t": 21.69130434782609,
+    "kind": "caption",
+    "label": "Result · Inspect the CSV",
+    "text": "The downloaded CSV shows \"Stationery\",126; the table showed 125.50, so the export rounded the cents.",
+    "tone": "step",
+    "rawTime": 24.945
+  }
+]

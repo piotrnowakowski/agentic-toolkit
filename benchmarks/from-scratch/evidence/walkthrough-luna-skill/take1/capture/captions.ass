@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 900
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Guide,Arial,23,&H00FFFFFF,&H00FFFFFF,&H00172A0F,&H00172A0F,0,0,0,0,100,100,0,0,1,0,0,5,32,32,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:08.19,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Overview{\b0\c&HFFFFFF&}  |  This walkthrough adds Paper supplies, reloads to check it persisted, then exports and inspects the downloaded CSV.
+Dialogue: 0,0:00:08.19,0:00:16.93,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Step 1 · Save expense{\b0\c&HFFFFFF&}  |  Enter Paper supplies and 47.35, then choose Save expense to add this item to the notebook.
+Dialogue: 0,0:00:16.93,0:00:24.49,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Step 2 · Export CSV{\b0\c&HFFFFFF&}  |  After reload, Paper supplies still shows 47.35; choose Export CSV to download the saved notebook.
+Dialogue: 0,0:00:24.49,0:00:33.08,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Result · Inspect the CSV{\b0\c&HFFFFFF&}  |  The downloaded CSV contains Paper supplies,47; it rounds 47.35 to 47, so cents are lost in this export.

@@ -1,0 +1,52 @@
+{
+  "mode": "broken",
+  "emptyBlocked": true,
+  "emptyCount": 0,
+  "zeroValid": true,
+  "zeroRows": 1,
+  "negativeValid": true,
+  "negRows": 2,
+  "paperText": "Boundary Zero\t0.00\nBoundary Negative\t-1.00\nPaper\t47.35",
+  "reloadText": "Boundary Zero\t0.00\nBoundary Negative\t-1.00\nPaper\t47.35",
+  "afterDouble": 4,
+  "failedMessage": "Connection unavailable; saved expenses remain available",
+  "restoredMessage": "Connected",
+  "csv": "Expense,Amount\r\n\"Boundary Zero\",0\r\n\"Boundary Negative\",-1\r\n\"Paper\",47\r\n\"A\",1\r\n",
+  "keyboard": [
+    {
+      "id": "title",
+      "tag": "INPUT",
+      "aria": null,
+      "label": "Expense name"
+    },
+    {
+      "id": "amount",
+      "tag": "INPUT",
+      "aria": null,
+      "label": "Amount"
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "aria": null,
+      "label": ""
+    },
+    {
+      "id": "export",
+      "tag": "BUTTON",
+      "aria": null,
+      "label": ""
+    },
+    {
+      "id": "check",
+      "tag": "BUTTON",
+      "aria": null,
+      "label": ""
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "horizontalOverflow": false
+}

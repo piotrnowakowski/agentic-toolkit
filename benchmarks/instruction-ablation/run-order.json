@@ -1,0 +1,65 @@
+[
+  {
+    "run": "01-single-original",
+    "scenario": "single",
+    "variant": "original"
+  },
+  {
+    "run": "02-single-concise",
+    "scenario": "single",
+    "variant": "concise"
+  },
+  {
+    "run": "03-single-batched",
+    "scenario": "single",
+    "variant": "batched"
+  },
+  {
+    "run": "04-bundle-batched",
+    "scenario": "bundle",
+    "variant": "batched"
+  },
+  {
+    "run": "05-bundle-original",
+    "scenario": "bundle",
+    "variant": "original"
+  },
+  {
+    "run": "06-bundle-concise",
+    "scenario": "bundle",
+    "variant": "concise"
+  },
+  {
+    "run": "07-interactive-concise",
+    "scenario": "interactive",
+    "variant": "concise"
+  },
+  {
+    "run": "08-interactive-batched",
+    "scenario": "interactive",
+    "variant": "batched"
+  },
+  {
+    "run": "09-interactive-original",
+    "scenario": "interactive",
+    "variant": "original"
+  },
+  {
+    "run": "10-single-contract",
+    "scenario": "single",
+    "variant": "contract",
+    "phase": "targeted follow-up after initial nine runs"
+  },
+  {
+    "run": "11-bundle-contract",
+    "scenario": "bundle",
+    "variant": "contract",
+    "phase": "targeted follow-up after initial nine runs"
+  },
+  {
+    "run": "12-interactive-contract",
+    "scenario": "interactive",
+    "variant": "contract",
+    "phase": "targeted follow-up after initial nine runs"
+  }
+]

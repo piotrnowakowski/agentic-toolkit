@@ -1,0 +1,4 @@
+Original download: expenses.csv
+Byte-for-byte text preview of downloaded file:
+Expense,Amount
+"Paper",47.35

@@ -1,26 +1,26 @@
-# Lease-report presentation style
+# Walkthrough presentation and scenario reference
 
-The reference is a six-minute Vite lease-report walkthrough recorded on 11 November 2026: silent real-app footage, captions below the app, highlighted controls, source review and Word export. This package describes the presentation without bundling private footage, input documents or generated reports. An original recording is not required to use the skill. Historical statuses/findings are not current product requirements.
+Use silent real-app footage, captions below the app, highlighted controls and inspected outputs. Adapt the flow to the current application; no private recording or project-specific setup is required.
 
 ## Commentary
 
 Dark navy strip, white text, amber step label; green for tips, blue for waiting. Move the visible amber cursor to the target and frame it before clicking. Hold the frame while explaining. Preserve a readable app view; no marketing transitions or unrequested music.
 
-Shape: outcome and compact overview, numbered feature-specific actions, visible result and how to check it, output, relevant tips. A small feature may need 45–90 seconds; a longer workflow 3–7 minutes. Do not force the original duration or five steps.
+Shape: outcome and compact overview, numbered feature-specific actions, visible result and how to check it, output, relevant tips. A small feature may need 45–90 seconds; a longer workflow 3–7 minutes. Use the duration and steps the current task needs.
 
 Each caption makes one point, usually 12–28 words; split long text. Explain what to do and why, then the observed result. Use exact UI labels. Patterns, only when supported by the actual feature:
 
-- `Welcome`: “This guide shows how to turn a lease into a report, check its answers against the source, and download a Word copy.”
+- `Welcome`: “This guide shows how to create a report, check its contents against the source, and download a copy.”
 - `Step 1 · Add your file`: “Choose the document you want to work with. Click its name to check that you have the right version.”
 - `Step 2 · Review`: “The counter shows how many answers you have reviewed. Open an answer's sources before marking it reviewed.”
 - `Please wait`: “The report is being prepared. This takes a few minutes, so we will skip the waiting time.”
 - `Tip`: “If a detail is missing, ask for the source document before relying on that answer.”
 
-Do not infer expected waits from an old recording. Describe limitations candidly, only after observing them. In the original film two captions were corrected because they claimed highlights absent on screen: check words against footage.
+Do not infer expected waits from an old recording. Describe limitations candidly, only after observing them. Check every claim about highlights or completion against the captured footage.
 
 ## Runtime API
 
-The recorder loads your exported scenario with Playwright `page`, `context`, `outDir`, `rehearsal` and `guide`:
+The recorder loads your exported scenario with Playwright `page`, `context`, `outDir`, `rehearsal`, `guide` and `readCSV(file)` (parsed rows with header):
 
 - `say(label, text, {kind, ms} = {})`: append caption and hold for reading; kind is `step`, `tip` or `wait`. The strip is composed after capture, not visible in the live browser.
 - `explain(locator, label, text, options)`: cursor, frame and explanation; fail if target is not visible. Use unique locators.
@@ -72,3 +72,7 @@ ffmpeg -v error -threads 0 -i "$run_dir/capture/walkthrough.mp4" -f null -
 Optional: `GUIDE_SPEED` (default 1.15), `GUIDE_HEADED=1` (adds `--ozone-platform-hint=auto` under Wayland/Hyprland), `GUIDE_REHEARSAL=1`, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `FFMPEG_X264_PRESET`. Headless recording needs no display and never touches the Hyprland desktop. Rehearsal does not technically block network calls; author the stopping point deliberately and label its metadata as rehearsal.
 
 For multi_doc_query follow current AGENTS.md: frontend port 5173, ask before stopping another app using that port, and AUTH_REQUIRED=false only in the local main backend/converter when auth is not under test. Do not apply this app's settings to unrelated projects.
+
+## Windows (PowerShell)
+
+The capture/render commands in SKILL.md are shell-neutral. Use a new capture directory and quoted paths. Set an existing module with `$env:PLAYWRIGHT_MODULE = 'C:\path\to\node_modules\playwright'`; Chromium can be selected with `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Put FFmpeg and ffprobe on PATH and check `ffmpeg -filters` includes `subtitles` and the build has libx264. Windows must have a usable Arial-compatible font. Set overrides as `$env:GUIDE_SPEED = '1.15'`, not Bash assignments. Windows PowerShell 5.1 needs explicit `$LASTEXITCODE` checks after native commands; `$ErrorActionPreference` alone does not enforce them. PowerShell 7 supports `&&`. Report Windows runtime validation separately; Linux success does not establish it.

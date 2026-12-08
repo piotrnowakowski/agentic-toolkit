@@ -1,0 +1,42 @@
+{
+  "console": [
+    {
+      "text": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+      "at": "2026-12-08T06:43:29.275Z"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:4179/offline",
+      "method": "GET",
+      "error": "net::ERR_EMPTY_RESPONSE",
+      "at": "2026-12-08T06:43:29.272Z"
+    }
+  ],
+  "badResponses": [],
+  "steps": [
+    {
+      "label": "Initial notebook",
+      "at": "2026-12-08T06:43:23.896Z"
+    },
+    {
+      "label": "Expense form filled",
+      "at": "2026-12-08T06:43:26.498Z"
+    },
+    {
+      "label": "Expense saved",
+      "at": "2026-12-08T06:43:26.861Z"
+    },
+    {
+      "label": "Expense persisted after reload",
+      "at": "2026-12-08T06:43:27.511Z"
+    },
+    {
+      "label": "Connection check result",
+      "at": "2026-12-08T06:43:30.304Z"
+    }
+  ],
+  "connectionResult": "Connection unavailable; saved expenses remain available",
+  "recordedAt": "2026-12-08T06:43:30.427Z"
+}

@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/take1/capture/scenario.cjs",
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.346,
+      "kind": "caption",
+      "label": "Overview",
+      "text": "This walkthrough adds Paper supplies, reloads to check it persisted, then exports and inspects the downloaded CSV.",
+      "tone": "step"
+    },
+    {
+      "t": 9.413,
+      "kind": "caption",
+      "label": "Step 1 · Save expense",
+      "text": "Enter Paper supplies and 47.35, then choose Save expense to add this item to the notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 19.466,
+      "kind": "caption",
+      "label": "Step 2 · Export CSV",
+      "text": "After reload, Paper supplies still shows 47.35; choose Export CSV to download the saved notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 28.165,
+      "kind": "finding",
+      "message": "CSV amount is 47, while the saved row and input were 47.35; the downloaded file omits cents."
+    },
+    {
+      "t": 28.165,
+      "kind": "caption",
+      "label": "Result · Inspect the CSV",
+      "text": "The downloaded CSV contains Paper supplies,47; it rounds 47.35 to 47, so cents are lost in this export.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:47:45.916Z",
+  "video": "<ISOLATED_RUN>/out/take1/capture/raw/page@b95eda19acc4b74231fc4e797007b683.webm"
+}

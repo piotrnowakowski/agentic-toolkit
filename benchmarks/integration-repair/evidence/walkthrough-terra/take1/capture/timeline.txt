@@ -1,0 +1,4 @@
+00:00  Expense notebook | This walkthrough saves a disposable expense, checks it after reloading, and inspects the actual CSV download.
+00:07  Enter expense | Enter Paper, "A" as the expense name and 47.35 as the amount, then save the expense.
+00:18  Reload and export | After reloading, the saved row still shows Paper, "A" and 47.35; select Export CSV to inspect its fields.
+00:26  Inspect the download | The downloaded CSV contains Expense and Amount columns; the quoted name preserves its comma and quotation marks, with 47.35.

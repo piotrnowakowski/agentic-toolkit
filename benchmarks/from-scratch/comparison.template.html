@@ -1,0 +1,44 @@
+<style>
+#scratch-comparison{color:var(--foreground);font-family:var(--font-sans);line-height:1.5}
+#scratch-comparison .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+#scratch-comparison select{font:inherit;color:var(--foreground);background:var(--secondary);border:1px solid var(--border);border-radius:var(--radius);padding:8px;max-width:100%}
+#scratch-comparison .plot{width:100%;height:auto;display:block;margin:12px 0}
+#scratch-comparison .limits{color:var(--muted-foreground);margin:8px 0}
+#scratch-comparison details{border-top:1px solid var(--border);padding:12px 0}
+#scratch-comparison summary{font-weight:500;cursor:pointer}
+#scratch-comparison table{border-collapse:collapse;width:100%;margin:12px 0}
+#scratch-comparison th,#scratch-comparison td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+#scratch-comparison th:first-child,#scratch-comparison td:first-child{text-align:left}
+#scratch-comparison ul{padding-left:22px;margin:10px 0}
+#scratch-comparison .scope{margin-top:12px;padding:12px 0;border-top:1px solid var(--border)}
+</style>
+<div id="scratch-comparison">
+  <div class="controls"><label for="scratch-model">Model</label><select id="scratch-model" class="form-select"><option value="terra">Terra</option><option value="luna">Luna</option></select></div>
+  <p class="limits">From scratch = no loaded skill or toolkit helper. One run per task and approach; Linux only.</p>
+  <img id="scratch-plot" class="plot" alt="Recorded total tokens, in thousands, for three workflows: from scratch versus current skill">
+  <p class="limits">Totals include cached input, not billed cost. Skill runs used more total tokens in all six pairs; output quality differed.</p>
+  <div id="scratch-details" aria-live="polite"></div>
+  <div class="scope"><strong>Platform status:</strong> Linux executed. Windows guidance updated; Windows execution and installed copies unverified.</div>
+</div>
+<script>
+(() => {
+const data=__DATA__;
+const root=document.getElementById('scratch-comparison');
+const model=root.querySelector('#scratch-model');
+const titles={recorder:'Browser recorder',walkthrough:'Captioned walkthrough',audit:'Feature audit'};
+const metrics=[['model_turns','Model turns'],['tool_call_count','Tool calls'],['total_tokens','Total tokens'],['uncached_input_tokens','Uncached input'],['output_tokens','Output tokens'],['seconds','Seconds']];
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const fmt=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:1});
+function render(){
+ const m=model.value;
+ root.querySelector('#scratch-plot').src=data.images[m];
+ root.querySelector('#scratch-plot').alt=m+' recorded total tokens in thousands: '+Object.entries(titles).map(([k,t])=>t+' '+fmt(data.runs[k+'-'+m+'-scratch'].tokens.total_tokens)+' from scratch; '+fmt(data.runs[k+'-'+m+'-skill'].tokens.total_tokens)+' with skill').join('. ');
+ root.querySelector('#scratch-details').innerHTML=Object.entries(titles).map(([k,t])=>{
+  const a=data.runs[k+'-'+m+'-scratch'],b=data.runs[k+'-'+m+'-skill'];
+  const qa=data.quality[a.run],qb=data.quality[b.run];
+  return `<details><summary>${t}: ${qa.status} → ${qb.status}</summary><table><thead><tr><th>Metric</th><th>From scratch</th><th>Current skill</th></tr></thead><tbody>${metrics.map(([key,label])=>`<tr><td>${label}</td><td>${fmt(a.tokens[key]??a[key])}</td><td>${fmt(b.tokens[key]??b[key])}</td></tr>`).join('')}</tbody></table><strong>From-scratch caveats</strong><ul>${(qa.issues.length?qa.issues:['No additional issue observed in the sampled evidence.']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><strong>Current-skill caveats</strong><ul>${(qb.issues.length?qb.issues:['No additional issue observed in the sampled evidence.']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
+ }).join('');
+}
+model.addEventListener('change',render);render();
+})();
+</script>

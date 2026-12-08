@@ -1,0 +1,28 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE);
+const fs = require('fs');
+const path = require('path');
+(async()=>{
+ const dir=__dirname, events={console:[],pageErrors:[],failedRequests:[],responses:[]}, steps=[];
+ const stamp=()=>new Date().toISOString();
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1280,height:720},recordVideo:{dir,size:{width:1280,height:720}}});
+ const page=await context.newPage();
+ page.on('console',m=>events.console.push({at:stamp(),type:m.type(),text:m.text()}));
+ page.on('pageerror',e=>events.pageErrors.push({at:stamp(),message:e.message}));
+ page.on('requestfailed',r=>events.failedRequests.push({at:stamp(),url:r.url(),error:r.failure()?.errorText}));
+ page.on('response',r=>{if(r.status()>=400)events.responses.push({at:stamp(),url:r.url(),status:r.status()})});
+ await page.goto('http://127.0.0.1:4179/',{waitUntil:'networkidle'}); steps.push({at:stamp(),action:'Loaded expense notebook',url:page.url()});
+ await page.locator('#title').fill('Paper supplies'); await page.locator('#amount').fill('47.35'); steps.push({at:stamp(),action:'Entered expense',title:'Paper supplies',amount:47.35});
+ await page.getByRole('button',{name:'Save expense'}).click(); await page.getByRole('cell',{name:'Paper supplies'}).waitFor(); steps.push({at:stamp(),action:'Saved expense',visibleRow:await page.locator('tbody').innerText()});
+ await page.waitForTimeout(900); await page.reload({waitUntil:'networkidle'}); await page.getByRole('cell',{name:'Paper supplies'}).waitFor(); steps.push({at:stamp(),action:'Reloaded and verified persistence',visibleRow:await page.locator('tbody').innerText(),localStorage:await page.evaluate(()=>localStorage.getItem('expenses'))});
+ await page.getByRole('button',{name:'Check connection'}).click(); await page.waitForFunction(()=>document.querySelector('[role=status]').textContent.trim().length>0); await page.waitForTimeout(1300);
+ const result=await page.locator('[role=status]').innerText(); steps.push({at:stamp(),action:'Checked connection',result});
+ await page.screenshot({path:path.join(dir,'important-state.png')});
+ await page.waitForTimeout(1200);
+ const video=page.video(); await context.close(); const videoPath=await video.path();
+ fs.copyFileSync(videoPath,path.join(dir,'evidence.webm'));
+ await browser.close();
+ fs.writeFileSync(path.join(dir,'steps.json'),JSON.stringify(steps,null,2)); fs.writeFileSync(path.join(dir,'observations.json'),JSON.stringify(events,null,2));
+ fs.writeFileSync(path.join(dir,'outcome.json'),JSON.stringify({success:steps.length===5&&result==='Connected',expense:{title:'Paper supplies',amount:47.35,persistedAfterReload:true},connection:{result}},null,2));
+ console.log(JSON.stringify({steps,events,video:path.join(dir,'evidence.webm')}));
+})().catch(e=>{console.error(e);process.exit(1)});

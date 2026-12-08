@@ -1,0 +1,6 @@
+{
+  "exit": 0,
+  "webm_fallback": true,
+  "mp4_null": true,
+  "invalid_mp4_removed": true
+}

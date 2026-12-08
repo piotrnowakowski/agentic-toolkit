@@ -1,0 +1,72 @@
+[
+  {
+    "run": "recorder-terra",
+    "videos": [
+      "take-01/demo-01.mp4"
+    ]
+  },
+  {
+    "run": "recorder-luna-r2",
+    "videos": [
+      "recorder/expense-flow-01.mp4"
+    ]
+  },
+  {
+    "run": "walkthrough-terra-r2",
+    "videos": [
+      "take1/capture/walkthrough.mp4"
+    ],
+    "csv": [
+      {
+        "path": "take1/capture/expenses.csv",
+        "expected_amount": "47.35"
+      }
+    ]
+  },
+  {
+    "run": "walkthrough-luna-r2",
+    "videos": [
+      "paper-walkthrough-take-01/capture/walkthrough.mp4"
+    ],
+    "csv": [
+      {
+        "path": "paper-walkthrough-take-01/capture/expenses.csv",
+        "expected_amount": "47.35"
+      }
+    ]
+  },
+  {
+    "run": "audit-terra-r2",
+    "videos": [
+      "healthy-01/healthy-take-01.mp4",
+      "broken-01/broken-take-01.mp4"
+    ],
+    "csv": [
+      {
+        "path": "healthy-01/expenses.csv",
+        "expected_amount": "47.35"
+      },
+      {
+        "path": "broken-01/expenses.csv",
+        "expected_amount": "47"
+      }
+    ]
+  },
+  {
+    "run": "audit-luna-r3",
+    "videos": [
+      "healthy/healthy-audit-01.mp4",
+      "broken/broken-audit-01.mp4"
+    ],
+    "csv": [
+      {
+        "path": "healthy/expenses.csv",
+        "expected_amount": "47.35"
+      },
+      {
+        "path": "broken/expenses.csv",
+        "expected_amount": "47"
+      }
+    ]
+  }
+]

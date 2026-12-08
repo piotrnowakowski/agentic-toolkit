@@ -1,0 +1,17 @@
+{
+  "input": {
+    "name": "Paper, \"A\"",
+    "amount": "47.35"
+  },
+  "skill_hashes": {
+    "recorder/SKILL.md": "2480e1523aedec9504237ca4deda44a2a65e5a51464ede102364ab42c1f07c91",
+    "recorder/references/report-template.md": "498039d82b81d55a243c8c722034f87c001418a2c1e88949a05b380cb2d5a951",
+    "recorder/references/advanced.md": "cd932205e1ac4ff8ec4882e08ef60164e758f995556b6cec33b9685a1e12dff0",
+    "recorder/agents/openai.yaml": "61a46975f649091a9633e580370b7dc761a9040be69af9375e99f9b818acd6c1",
+    "recorder/scripts/record_demo.cjs": "6edec7b560e977b155ea5b44e329243615419d777cb3c9dea7665aa96f27891c",
+    "screenshots/SKILL.md": "283e6b0cea168a5b5867956691f93bddd43b4d06b0a87700ab752cfe195c8e74",
+    "screenshots/references/advanced.md": "a630e481527195b2850b52bb6a9826679e83133dec3431ee2c6df26bcca5f207",
+    "screenshots/agents/openai.yaml": "c8f244d08fe082c5026c8d63a53e44cd62bedf1757b67a14648d0e92785b9a90",
+    "screenshots/scripts/before_after.cjs": "abe80f57f6adaec272383d1c8225cf800c21cb6f4bd287cb86dd65842dd854da"
+  }
+}

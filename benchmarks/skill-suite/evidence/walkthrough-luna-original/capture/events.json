@@ -1,0 +1,41 @@
+{
+  "ok": false,
+  "rehearsal": false,
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 1.035,
+      "kind": "caption",
+      "label": "Step 1 · Add an expense",
+      "text": "Enter Stationery and 125.50, then save it to the expense list.",
+      "tone": "step"
+    },
+    {
+      "t": 7.921,
+      "kind": "caption",
+      "label": "Step 2 · Save and reload",
+      "text": "Save the entry, then reload to check that the name and cents remain stored.",
+      "tone": "step"
+    },
+    {
+      "t": 16.761,
+      "kind": "caption",
+      "label": "Step 3 · Confirm persistence",
+      "text": "After reloading, the table still shows Stationery at 125.50.",
+      "tone": "step"
+    },
+    {
+      "t": 22.806,
+      "kind": "caption",
+      "label": "Step 4 · Export and inspect",
+      "text": "Export the CSV and open the downloaded file to compare its amount with the table.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:03:17.171Z",
+  "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('\"Stationery\",126', { exact: true }) to be visible\u001b[22m\n",
+  "video": "<WORK>/runs/walkthrough-luna-original/capture/raw/page@11b40247ce01e99f909cf28c5e99e935.webm"
+}

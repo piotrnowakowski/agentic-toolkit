@@ -1,0 +1,4 @@
+00:00  Step 1 · Save the expense | Enter Stationery and 125.50, then save it in the expense notebook.
+00:07  Step 2 · Check persistence | After reloading, Stationery remains listed at 125.50, confirming the saved entry persisted.
+00:13  Step 3 · Export the notebook | Export CSV downloads the notebook; inspect that saved file to compare its amount with the table.
+00:21  Result · CSV differs | The downloaded CSV rounds Stationery to 126, while the saved table retains 125.50.

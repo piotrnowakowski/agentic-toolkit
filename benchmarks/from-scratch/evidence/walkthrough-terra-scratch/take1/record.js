@@ -1,0 +1,21 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE);
+const fs = require('fs');
+(async()=>{
+ const dir='<ISOLATED_RUN>/out/take1';
+ const browser=await chromium.launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:792},recordVideo:{dir, size:{width:1440,height:792}},acceptDownloads:true});
+ const page=await context.newPage();
+ await page.addInitScript(()=>{addEventListener('DOMContentLoaded',()=>{let c=document.createElement('div');c.id='demo-cursor'; Object.assign(c.style,{position:'fixed',left:'20px',top:'20px',width:'16px',height:'16px',borderRadius:'50%',background:'#ffbf00',border:'3px solid #10243a',boxShadow:'0 0 0 5px #ffbf0066',zIndex:'99999',pointerEvents:'none',transform:'translate(-50%,-50%)'});document.body.append(c);document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'})})});
+ await page.goto('http://127.0.0.1:4179/');
+ await page.evaluate(()=>localStorage.removeItem('expenses')); await page.reload();
+ const video=page.video();
+ const mark=async(sel)=>page.evaluate(s=>{document.querySelectorAll('[data-demo-highlight]').forEach(e=>{e.style.outline='';e.style.outlineOffset='';e.removeAttribute('data-demo-highlight')});let e=document.querySelector(s);e.setAttribute('data-demo-highlight','');e.style.outline='4px solid #e49a00';e.style.outlineOffset='4px'},sel);
+ const move=async(sel)=>{let b=await page.locator(sel).boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:20})};
+ await mark('#title'); await move('#title'); await page.waitForTimeout(4700);
+ await page.click('#title'); await page.type('#title','Paper supplies',{delay:80}); await mark('#amount'); await move('#amount'); await page.click('#amount'); await page.type('#amount','47.35',{delay:120}); await mark('form button'); await move('form button'); await page.click('form button'); await page.waitForTimeout(3200);
+ await page.reload(); await page.waitForSelector('tbody tr'); await mark('tbody tr'); await move('tbody tr'); await page.waitForTimeout(5200);
+ await mark('#export');await move('#export');const [download]=await Promise.all([page.waitForEvent('download'),page.click('#export')]);await download.saveAs(dir+'/expenses.csv'); const csv=fs.readFileSync(dir+'/expenses.csv','utf8');
+ await page.evaluate(csv=>{const box=document.createElement('div');Object.assign(box.style,{position:'fixed',right:'35px',top:'30px',width:'390px',padding:'22px',border:'3px solid #d88a00',borderRadius:'10px',background:'#fffdf5',boxShadow:'0 8px 30px #0004',zIndex:'9999',font:'18px system-ui',color:'#10243a'});const title=document.createElement('strong');title.textContent='Downloaded expenses.csv';const pre=document.createElement('pre');pre.textContent=csv;pre.style.cssText='font: 19px monospace; white-space: pre-wrap; line-height:1.6';box.append(title,pre);document.body.append(box)},csv);
+ await page.waitForTimeout(6000);
+ await context.close(); const path=await video.path();fs.writeFileSync(dir+'/raw-path.txt',path); await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});

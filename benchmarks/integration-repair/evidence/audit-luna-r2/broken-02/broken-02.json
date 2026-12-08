@@ -1,0 +1,30 @@
+{
+  "recorderVersion": "1.4.0",
+  "ok": false,
+  "error": "Identifier 'negativeValid' has already been declared",
+  "url": "about:blank",
+  "webm": "<ISOLATED_RUN>/out/broken-02/broken-02.webm",
+  "mp4": "<ISOLATED_RUN>/out/broken-02/broken-02.mp4",
+  "video": "<ISOLATED_RUN>/out/broken-02/broken-02.mp4",
+  "rawVideo": "<ISOLATED_RUN>/out/broken-02/raw/broken-02/page@d4c55adf41cc1946a32c8ce6173fbf4c.webm",
+  "metadata": "<ISOLATED_RUN>/out/broken-02/broken-02.json",
+  "findingsFile": "<ISOLATED_RUN>/out/broken-02/broken-02-findings.json",
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/broken-02/raw/broken-02/scenario.cjs",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T10:20:56.144Z",
+  "finishedAt": "2026-12-08T10:20:59.315Z",
+  "elapsed": "00:03",
+  "steps": [],
+  "observations": [],
+  "findings": [
+    {
+      "at": "00:00",
+      "category": "blocker",
+      "message": "Recording stopped before the requested flow completed",
+      "details": "Identifier 'negativeValid' has already been declared"
+    }
+  ]
+}

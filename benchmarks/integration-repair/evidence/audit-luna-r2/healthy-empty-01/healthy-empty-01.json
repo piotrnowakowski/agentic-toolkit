@@ -1,0 +1,32 @@
+{
+  "recorderVersion": "1.4.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4187/",
+  "webm": "<ISOLATED_RUN>/out/healthy-empty-01/healthy-empty-01.webm",
+  "mp4": "<ISOLATED_RUN>/out/healthy-empty-01/healthy-empty-01.mp4",
+  "video": "<ISOLATED_RUN>/out/healthy-empty-01/healthy-empty-01.mp4",
+  "rawVideo": "<ISOLATED_RUN>/out/healthy-empty-01/raw/healthy-empty-01/page@8f7c64fbc3b69998dca0b5b65e9cad22.webm",
+  "metadata": "<ISOLATED_RUN>/out/healthy-empty-01/healthy-empty-01.json",
+  "findingsFile": "<ISOLATED_RUN>/out/healthy-empty-01/healthy-empty-01-findings.json",
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/healthy-empty-01/raw/healthy-empty-01/scenario.cjs",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T10:22:33.602Z",
+  "finishedAt": "2026-12-08T10:22:38.864Z",
+  "elapsed": "00:05",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Attempt to save with both fields empty"
+    },
+    {
+      "at": "00:01",
+      "message": "Verify required fields block an empty submission"
+    }
+  ],
+  "observations": [],
+  "findings": []
+}

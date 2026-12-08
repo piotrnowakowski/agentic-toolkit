@@ -1,0 +1,34 @@
+[
+  {
+    "t": 1.7217391304347827,
+    "kind": "caption",
+    "label": "Step 1 · Save",
+    "text": "Enter Stationery and 125.50, then save to add this disposable expense to the notebook.",
+    "tone": "step",
+    "rawTime": 1.98
+  },
+  {
+    "t": 8.711304347826088,
+    "kind": "caption",
+    "label": "Step 2 · Verify reload",
+    "text": "After reloading, the table still shows Stationery at 125.50, confirming this local entry persisted.",
+    "tone": "step",
+    "rawTime": 10.018
+  },
+  {
+    "t": 15.600000000000003,
+    "kind": "caption",
+    "label": "Step 3 · Export",
+    "text": "Export the saved notebook, then inspect the downloaded file itself to check the amount it contains.",
+    "tone": "step",
+    "rawTime": 17.94
+  },
+  {
+    "t": 23.275652173913045,
+    "kind": "caption",
+    "label": "Export result",
+    "text": "The downloaded expenses.csv contains Stationery,126; it rounds the saved 125.50 amount to a whole number.",
+    "tone": "step",
+    "rawTime": 26.767
+  }
+]

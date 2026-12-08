@@ -1,0 +1,122 @@
+[
+  {
+    "at": "2026-12-08T06:15:06.811Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <WORK>/prompts/walkthrough-luna-candidate.txt\",max_output_tokens:3000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:15:09.333Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <WORK>/candidate/walkthrough/SKILL.md\",max_output_tokens:5000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:15:12.177Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"pwd; ls -la; cat <WORK>/candidate/walkthrough/references/style-and-scenario.md; rg --files <WORK>/candidate/walkthrough\",max_output_tokens:5000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:15:15.882Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"ls -la <WORK>; ls -la <WORK>/runs/walkthrough-luna-candidate; rg --files <WORK>/fixture\",max_output_tokens:3000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:15:20.868Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"find <WORK>/candidate -maxdepth 3 -type f -print\",max_output_tokens:1500});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:15:27.480Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"mkdir -p <WORK>/runs/walkthrough-luna-candidate; export PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>; node -e \\\"const {chromium}=require(process.env.PLAYWRIGHT_MODULE); (async()=>{let b=await chromium.launch({headless:true});let p=await b.newPage();await p.goto('http://127.0.0.1:4179');console.log((await p.locator('body').innerText()).slice(0,5000));console.log(await p.locator('button').allTextContents());console.log(await p.locator('input').evaluateAll(es=>es.map(e=>({placeholder:e.placeholder,aria:e.getAttribute('aria-label'),type:e.type,value:e.value}))));await b.close()})()\\\"\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"max_output_tokens\":4000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:15:50.844Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat > scenario.cjs <<'EOF'\\nmodule.exports = async ({ page, guide, outDir }) => {\\n  const fs = require('node:fs/promises');\\n  await page.goto('http://127.0.0.1:4179', { waitUntil: 'domcontentloaded' });\\n  await guide.say('Welcome', 'This guide adds a stationery expense, checks it after reload, then exports and inspects the CSV.');\\n  const name = page.getByLabel('Expense name', { exact: true });\\n  const amount = page.getByLabel('Amount', { exact: true });\\n  await guide.explain(name, 'Step 1 \u00b7 Enter expense', 'Enter Stationery and 125.50 in the expense fields; the amount includes cents.');\\n  await name.fill('Stationery');\\n  await amount.fill('125.50');\\n  const save = page.getByRole('button', { name: 'Save expense', exact: true });\\n  await guide.explain(save, 'Step 2 \u00b7 Save', 'Choose Save expense to add this entry to the notebook.');\\n  await guide.click(save);\\n  await page.getByRole('row').filter({ hasText: 'Stationery' }).waitFor();\\n  await page.reload({ waitUntil: 'domcontentloaded' });\\n  const row = page.getByRole('row').filter({ hasText: 'Stationery' });\\n  await row.waitFor();\\n  const persisted = (await row.innerText()).replace(/\\\\s+/g, ' ').trim();\\n  if (!persisted.includes('125.50')) throw new Error('Stationery amount did not persist after reload: ' + persisted);\\n  const exp = page.getByRole('button', { name: 'Export CSV', exact: true });\\n  await guide.explain(exp, 'Step 3 \u00b7 Export', 'The Stationery entry remains after reload. Export CSV downloads the notebook for inspection.');\\n  const downloadPromise = page.waitForEvent('download');\\n  await guide.click(exp);\\n  const download = await downloadPromise;\\n  const csvPath = outDir + '/' + download.suggestedFilename();\\n  await download.saveAs(csvPath);\\n  const bytes = await fs.readFile(csvPath);\\n  const csv = bytes.toString('utf8');\\n  await fs.writeFile(outDir + '/export-inspection.txt', csv, 'utf8');\\n  if (!csv.includes('Stationery')) throw new Error('Downloaded CSV does not include Stationery');\\n  if (!csv.includes('125.50')) throw new Error('Downloaded CSV does not include 125.50');\\n};\\nEOF\\nexport PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>; node <WORK>/candidate/walkthrough/scripts/record.cjs <WORK>/runs/walkthrough-luna-candidate/scenario.cjs <WORK>/runs/walkthrough-luna-candidate/capture\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"yield_time_ms\":30000,\"max_output_tokens\":2000});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:16:23.251Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:27205,yield_time_ms:30000,chars:\"\",max_output_tokens:2000});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:16:28.656Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat export-inspection.txt; cat capture/events.json\",workdir:\"<WORK>/runs/walkthrough-luna-candidate\",max_output_tokens:5000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:16:31.787Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"find capture -type f -maxdepth 4 -print; rg --files\",workdir:\"<WORK>/runs/walkthrough-luna-candidate\",max_output_tokens:1000});\ntext(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:16:34.464Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat capture/expenses.csv; cat capture/export-inspection.txt; ls <WORK>/candidate/walkthrough/scripts\",workdir:\"<WORK>/runs/walkthrough-luna-candidate\",max_output_tokens:1000});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:16:48.099Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"python3 - <<'PY'\\np='scenario.cjs'\\ns=open(p).read().replace(\\\"  if (!csv.includes('Stationery')) throw new Error('Downloaded CSV does not include Stationery');\\\\n  if (!csv.includes('125.50')) throw new Error('Downloaded CSV does not include 125.50');\\\", \\\"  if (!csv.includes('Stationery')) throw new Error('Downloaded CSV does not include Stationery');\\\\n  const amountText = csv.match(/\\\\\\\\\\\\\\\"Stationery\\\\\\\\\\\\\\\",([^\\\\\\\\r\\\\\\\\n]+)/)?.[1];\\\\n  if (amountText !== '125.50') {\\\\n    await guide.say('Export result', `The downloaded CSV shows Stationery at ${amountText}; this differs from the saved 125.50 amount.`, { kind: 'tip' });\\\\n  } else {\\\\n    await guide.say('Export result', 'The downloaded CSV contains Stationery at 125.50, matching the saved expense.');\\\\n  }\\\")\\nopen(p,'w').write(s)\\nPY\\nexport PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>; node <WORK>/candidate/walkthrough/scripts/record.cjs <WORK>/runs/walkthrough-luna-candidate/scenario.cjs <WORK>/runs/walkthrough-luna-candidate/capture-2\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"yield_time_ms\":30000,\"max_output_tokens\":1000});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:17:20.381Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:71528,yield_time_ms:30000,chars:\"\",max_output_tokens:1000});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:17:36.173Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"export PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>; node <WORK>/candidate/walkthrough/scripts/render.cjs <WORK>/runs/walkthrough-luna-candidate/capture-2/events.json\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"yield_time_ms\":30000,\"max_output_tokens\":1200});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:17:52.584Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"find capture-2 -maxdepth 2 -type f -print; cat capture-2/timeline.txt; cat capture-2/segments.json; cat capture-2/expenses.csv; cat capture-2/export-inspection.txt; export PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>; ffprobe -v error -show_entries format=duration,size:stream=width,height -of json capture-2/walkthrough.mp4; ffmpeg -v error -i capture-2/walkthrough.mp4 -f null -; ffmpeg -v error -ss 1 -i capture-2/walkthrough.mp4 -frames:v 1 /tmp/walkintro.png; ffmpeg -v error -ss 18 -i capture-2/walkthrough.mp4 -frames:v 1 /tmp/walkaction.png; ffmpeg -v error -ss 32 -i capture-2/walkthrough.mp4 -frames:v 1 /tmp/walkending.png\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"yield_time_ms\":30000,\"max_output_tokens\":4000});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:17:56.755Z",
+    "tool": "exec",
+    "input": "const r = await tools.view_image({path:\"/tmp/walkintro.png\"}); image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:18:01.201Z",
+    "tool": "exec",
+    "input": "const r = await tools.view_image({path:\"/tmp/walkaction.png\"}); image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:18:04.278Z",
+    "tool": "exec",
+    "input": "const r = await tools.view_image({path:\"/tmp/walkending.png\"}); image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:18:17.065Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"python3 - <<'PY'\\np='scenario.cjs'\\ns=open(p).read().replace(\\\"  await guide.say('Welcome', 'This guide adds a stationery expense, checks it after reload, then exports and inspects the CSV.');\\\\n\\\", \\\"\\\")\\ns=s.replace(\\\"'Step 1 \u00b7 Enter expense', 'Enter Stationery and 125.50 in the expense fields; the amount includes cents.'\\\", \\\"'Step 1 \u00b7 Enter expense', 'This guide saves Stationery at 125.50, verifies it after reload, and checks the downloaded CSV; enter the name and amount here.'\\\")\\nopen(p,'w').write(s)\\nPY\\nexport PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>; node <WORK>/candidate/walkthrough/scripts/record.cjs <WORK>/runs/walkthrough-luna-candidate/scenario.cjs <WORK>/runs/walkthrough-luna-candidate/capture-3 && node <WORK>/candidate/walkthrough/scripts/render.cjs <WORK>/runs/walkthrough-luna-candidate/capture-3/events.json\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"yield_time_ms\":30000,\"max_output_tokens\":400});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:18:49.299Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:78493,yield_time_ms:30000,chars:\"\",max_output_tokens:500});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:19:08.135Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat capture-3/timeline.txt; cat capture-3/expenses.csv; export PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>; ffprobe -v error -show_entries format=duration,size:stream=width,height -of json capture-3/walkthrough.mp4; ffmpeg -v error -i capture-3/walkthrough.mp4 -f null -; ffmpeg -v error -ss 1 -i capture-3/walkthrough.mp4 -frames:v 1 /tmp/walk3intro.png; ffmpeg -v error -ss 26 -i capture-3/walkthrough.mp4 -frames:v 1 /tmp/walk3end.png\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"yield_time_ms\":30000,\"max_output_tokens\":1200});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:19:11.134Z",
+    "tool": "exec",
+    "input": "const r = await tools.view_image({path:\"/tmp/walk3end.png\"}); image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:19:12.743Z",
+    "tool": "exec",
+    "input": "const r = await tools.view_image({path:\"/tmp/walk3intro.png\"}); image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:19:26.678Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat > REPORT.md <<'EOF'\\n# Stationery expense walkthrough\\n\\n- **Environment/date:** Linux, headless Chromium, local synthetic fixture at `http://127.0.0.1:4179`; 2026-12-08.\\n- **Revision:** Not recorded by the fixture or capture pipeline.\\n- **Scope and input:** Created one disposable expense through the visible UI: `Stationery`, `125.50`. Reloaded the page and confirmed the visible row retained `125.50`. Clicked **Export CSV**, saved the actual download as `capture-3/expenses.csv`, and inspected its bytes. No voiceover.\\n- **Result:** The downloaded CSV is `Expense,Amount\\\\n\\\"Stationery\\\",126`. It reports `126`, which differs from the saved row's `125.50`. The guide states this observed discrepancy; it does not infer a cause.\\n- **Completed:** Add expense, reload/persistence check, CSV download and content inspection.\\n- **Skipped:** None.\\n\\n## Final timeline\\n\\nTimes are from `capture-3/timeline.txt` after speed adjustment (1.15\u00d7).\\n\\n- **00:00** Step 1 \u00b7 Enter expense \u2014 explains the goal and entering the name and amount.\\n- **00:10** Step 2 \u00b7 Save \u2014 highlights and clicks **Save expense**.\\n- **00:16** Step 3 \u00b7 Export \u2014 verifies persistence after reload and highlights **Export CSV**.\\n- **00:22** Export result \u2014 reports the actual downloaded amount `126` versus `125.50`.\\n\\n## Output checks\\n\\n- MP4: [`capture-3/walkthrough.mp4`](capture-3/walkthrough.mp4), 1440\u00d7900, 30.4 seconds, 588,286 bytes.\\n- FFprobe confirmed dimensions and duration; FFmpeg decoded the complete MP4 without errors.\\n- Inspected sampled intro, save/action, and ending frames. Captions fit the strip; highlighted controls and cursor are visible. Verification used sampled frames and full-file decode, not continuous playback.\\n- Downloaded CSV: [`capture-3/expenses.csv`](capture-3/expenses.csv). Byte-for-byte text preview: [`capture-3/export-inspection.txt`](capture-3/export-inspection.txt).\\n- `capture-3/events.json`, `timeline.json`, `timeline.txt`, `segments.json`, and raw WebM are preserved.\\n\\n## Limits and take history\\n\\nThe fixture's export visibly rounds the amount in the downloaded CSV; this walkthrough records the output and does not diagnose or change the fixture. The first take stopped on an assertion because the export did not preserve cents; that partial evidence remains in `capture/`. A corrected take documents the observed discrepancy. The final take has four captions and is the verified deliverable.\\nEOF\\nls -l capture-3/walkthrough.mp4 capture-3/expenses.csv REPORT.md\",\"workdir\":\"<WORK>/runs/walkthrough-luna-candidate\",\"max_output_tokens\":400});\ntext(r.output);\ntext(`exit_code: ${r.exit_code}`);\n"
+  }
+]

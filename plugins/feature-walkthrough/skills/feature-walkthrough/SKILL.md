@@ -1,38 +1,72 @@
 ---
 name: feature-walkthrough
-description: Record a real application feature as a guided, captioned video in the style of the Vite lease-report walkthrough. Use for requests to explain a new feature on video with step-by-step comments, a visible cursor, highlighted controls and a playable MP4. Comments mean on-screen captions by default, not voiceover.
+description: Record a real feature as a guided video with readable on-screen captions, a visible cursor, highlighted controls and a verified MP4. Use for tutorial or step-by-step feature walkthrough requests; captions are silent unless voiceover is requested.
+metadata:
+  version: "1.2.1"
 ---
 
 # Feature Walkthrough
 
-Make a user guide from a real feature, not a montage of clicks. The reference is the Vite lease-report walkthrough of 11 November 2026: explain the task, show each action, explain the result, check the output. Adapt the journey to the feature; do not force every feature into five steps or show unrelated parts of the app.
+Use this skill's `record.cjs` and `render.cjs`. Write only the scenario. The capture/render pipeline owns browser setup, cursor/highlights, captions, idle cuts and final timing. Common API and checks are below; read [style-and-scenario.md](references/style-and-scenario.md) only for additional style examples or setup. Do not load the generic recorder or Product Design for a walkthrough alone; this pipeline is self-contained. Load audit guidance only if an audit is also requested.
 
-Read [references/style-and-scenario.md](references/style-and-scenario.md) before authoring. Use the installed `browser-demo-recorder` skill for its real-stack, authorization, evidence and reporting guidance; this skill supplies a specialized capture/render pipeline instead of its generic recorder. If unavailable, follow the real-stack and reporting requirements below.
+Use one explicit absolute artifact root for every command and file; a command’s working directory does not persist to later calls. Inspect the known target URL or supplied source path before searching unrelated workspaces. Before delivery, check every linked file exists inside that artifact root.
 
-## Choose the demonstration
+## Boundaries and plan
 
-- Infer the feature, URL, branch/environment, language and representative input from the task and repository. Ask only for consequential missing information. Recording does not imply deploying, changing code, sending messages or publishing the video.
-- Follow repository instructions for accounts, local authentication, ports and data. Preserve existing services. Do not turn off deployed authentication or stop an occupied port.
-- Record the real frontend, backend, AI calls and final result. No fabricated responses, route mocks or invisible shortcuts to success. If blocked, preserve partial evidence and explain the blocker.
-- Match the user's chosen language, otherwise the recorded UI. The reference uses English. Use plain task-oriented language. Default to silent captions; voice or music only when requested.
-- Plan starting state, input, goal, actions, visible checks, output and ending. Add only relevant tips. For exports, open the actual downloaded artifact and inspect its contents. Keep source inputs distinct from reference/example outputs.
+Record the real frontend, backend, authentication, AI calls and output. No fabricated responses, mocks or invisible shortcuts unless explicitly requested. Preserve blockers and partial takes. Recording does not authorize production writes, deployment, code changes, messages or publication. Use disposable local data, preserve existing services, and keep secrets/private unrelated content out of view. Stop only processes you started.
 
-## Record
+Infer feature, URL, environment, language and input from the task; ask only for consequential missing choices. Plan goal → actions → visible result → inspected output. Use the UI's language unless specified. Preserve exact requested input values, including punctuation; assert them after entry and reload rather than shortening names for narration. Source inputs and example outputs must remain distinct. For exports, inspect the **actual downloaded artifact**. Describe only capabilities actually exercised; a visible control is not proof it works.
 
-1. Put the scenario and artifacts in a unique ignored `output/browser-demo-recording/<feature>-<timestamp>/` directory. Inspect the app or source to choose real locators. Never copy private reference documents into this skill.
-2. Write a CommonJS scenario exporting `async ({page, context, guide, outDir, rehearsal}) => { ... }`. Use the guide API in the reference and assertions on the actual UI. An optional rehearsal must explicitly stop before costly or consequential actions; it is a separate take, not evidence of completing them.
-3. Run `scripts/record.cjs <scenario.cjs> <new-capture-directory>`. Playwright resolves from the workspace, then `PLAYWRIGHT_MODULE`, then the shared cache `${XDG_CACHE_HOME:-$HOME/.cache}/agent-tools/playwright`. If none has it, install once into the cache with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --prefix "${XDG_CACHE_HOME:-$HOME/.cache}/agent-tools/playwright" playwright`; never change product dependencies. The recorder uses system Chromium (`PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CHROME_PATH`, `/usr/bin/chromium` on Omarchy, `/usr/bin/chromium-browser` on Fedora, then Google Chrome) and falls back to Playwright's bundled browser only when none exists.
-4. Run `scripts/render.cjs <capture/events.json>`. The 1440 × 792 capture gains a separate 108-pixel caption strip, producing 1440 × 900 MP4. Captions never cover the app or alter its CSS layout. Cursor/highlight overlays are recording aids, not product UI. Encoding uses libx264 `-preset veryfast -crf 20` on all cores; set `FFMPEG_X264_PRESET=slow` for a smaller final file.
-5. Default speed is 1.15×, matching the reference; reading holds account for it. Override `GUIDE_SPEED` before capture when needed. Cut only explicitly marked idle waits with a visible explanation. Preserve transitions, failures, raw footage, events, source-to-final segment map and final caption timeline.
-6. Correct mistaken captions in a copy of `events.json`, preserving the original and describing corrections in the report. Never claim a highlight, saved change or completion absent on screen. Report separate takes honestly; this renderer renders one take at a time.
+## Record and render
+
+Use a new ignored `output/browser-demo-recording/<feature>-<take>/` per take (or the task's chosen location). Create its parent; `record.cjs` creates the **new** capture directory and refuses existing ones.
+
+```text
+node "<skill-dir>/scripts/record.cjs" "<run>/scenario.cjs" "<run>/capture"
+node "<skill-dir>/scripts/render.cjs" "<run>/capture/events.json"
+ffprobe -v error -show_entries format=duration,size:stream=width,height -of json "<run>/capture/walkthrough.mp4"
+ffmpeg -v error -i "<run>/capture/walkthrough.mp4" -f null -
+```
+
+For captures/renders, use a command wait of about 30 seconds; if still running, wait around 30 seconds before checking again. Avoid one-second polling: every check adds another model turn without improving the video. Follow the tool’s running-task instructions and keep the user informed during long takes.
+
+These quoted commands work in Bash and PowerShell. Check each result before continuing. Bash: `set -e` for success-only sequences; PowerShell 7: `&&`; PowerShell 5.1: check `$LASTEXITCODE` after each native command and throw on nonzero. Capture exit 2 preserves a partial take: inspect `events.json`; rendering it does **not** make the scenario successful. A rehearsal must deliberately stop before costly/consequential actions and stays labelled rehearsal.
+
+```js
+module.exports = async ({ page, context, guide, outDir, readCSV, rehearsal }) => {
+  await page.goto('http://localhost:3000/', { waitUntil: 'domcontentloaded' });
+  await guide.say('Welcome', 'This guide shows how to save an item and check the result.');
+  const save = page.getByRole('button', { name: 'Save', exact: true });
+  await guide.explain(save, 'Save', 'Choose Save after checking the details.');
+  if (rehearsal) return; // Only when this is the intended rehearsal boundary.
+  await guide.click(save);
+  await page.getByText('Saved', { exact: true }).waitFor();
+  await guide.say('Result', 'The saved confirmation is now visible.');
+};
+```
+
+Guide methods:
+
+- `say(label, text, {kind, ms}?)`: caption and reading hold; kind `step`/`tip`/`wait`. Default holds account for playback speed. Do not shorten them merely to finish sooner.
+- `explain(locator, label, text, options?)`: visible cursor/highlight plus explanation; fails for invisible targets.
+- `click(locator)`: highlighted real click. Use unique role/label/test-ID locators and actual-state assertions.
+- `waitFor(label, text, asyncOperation)`: readable wait caption and explicitly marked idle cut. Assert completion inside the operation; failed waits stay visible.
+- `finding(message)`: observed issue at raw time, not an asserted root cause.
+
+When a nonblocking product discrepancy is observed, keep the evidence, log `guide.finding(...)`, and explain it in the reserved result caption. Do not abort only because an inspected value differs from the intended value when the requested task is to show and explain the actual outcome. Do not change an assertion to the known incorrect value and call the product correct. Stop and label partial only when further steps cannot be exercised truthfully.
+
+The scenario’s `readCSV(file)` returns parsed rows, including the header, preserving quoted names, embedded commas/newlines and exact field strings. Compare the intended row/column to the requested input; do not compare raw CSV line substrings.
+
+For downloads, start `page.waitForEvent('download')` before clicking, then save under `outDir` and inspect contents. CSV may download again when opened with `page.goto(fileURL)`; inspect its bytes directly, or display a labelled byte-for-byte `.txt` copy for the recording. If showing a derived text preview, use legible text (at least 24px at the capture resolution), not the browser’s tiny default plain-text view. Keep the original file and disclose the preview; never manufacture a replacement result. Count both `say` and `explain` toward the requested caption count. Write the caption plan before recording and reserve its **last caption for the inspected result**, including any discrepancy; do not append an extra result caption beyond the budget or narrate the same action twice. Use 12–28 words per caption, one point each. Explain action, purpose and observed result; do not claim an absent highlight/completion. Duration follows the flow, not a fixed chapter count.
 
 ## Verify and deliver
 
-- Check events outcome and final MP4 duration/dimensions/size with ffprobe; decode with FFmpeg. A generated file is not proof of completing the scenario.
-- Inspect rendered frames at intro, first action, main results, cut boundaries, export and ending. Check caption fit, reading time, synchronization, cursor, highlights and modals. Distinguish sampled frames from full playback verification.
-- Use edited timecodes from `timeline.json`/`timeline.txt` and map raw evidence through `segments.json`. Never publish raw timestamps as final timestamps after cuts/speed changes.
-- Save `REPORT.md`: environment/date/revision, actual scope and input provenance, completed/skipped steps, prompts/results, final chapters, outputs, findings with final timecodes, limits, editing/corrections/separate takes, and artifact checks. Distinguish mentioned controls from clicked-and-verified capabilities. Do not infer broad QA or deployment verification.
-- Keep credentials/tokens out of view and logs. Preserve readable task content; do not silently blur supplied documents. Publishing to GitHub, Drive or email requires the relevant authorization.
-- Embed the verified video in chat: `![Feature walkthrough](/absolute/path/walkthrough.mp4)`, link the report and give short chapters. A screenshot or file link does not replace a playable video. If the host requires an HTML player, use supported attachments, never an inaccessible local file URL.
+The 1440×792 capture gains a separate 108-pixel caption strip (1440×900 MP4); overlays are recording aids. Default speed is 1.15× (`GUIDE_SPEED` override); keep readable holds. Cut only marked idle waits with a visible explanation. The recorder snapshots the scenario entrypoint in the capture directory; preserve imported dependencies separately if they may change. Preserve raw video, events, `segments.json` and final timelines. Caption corrections belong in a copy of events, with a disclosed correction history; never rewrite source evidence.
 
-Creating this skill does not itself request a new product recording. On invocation, complete the requested recording or return the real partial take and specific blocker.
+Check events outcome, final duration/dimensions/size and FFmpeg decode. Batch these independent checks where practical. Extract and **inspect** frames at intro, action, result, cut boundaries, export and ending as applicable; check caption fit/timing, cursor, highlights and modals. Include a post-navigation/reload interaction in frame review when the flow navigates; use `guide.explain`/`guide.click` again on the new page so aids are recreated. State whether verification used sampled frames or full playback.
+
+Save `REPORT.md`: environment/date/revision, scope and input provenance; completed/skipped steps; prompts/results; chapters from **final** `timeline.json`/`.txt`; inspected outputs; findings with final timecodes; limitations/corrections/separate takes; artifact checks. Map raw evidence through `segments.json`; raw timecodes change after cuts/speedup. Deliver only the MP4 checked for the reported take; list earlier takes and verify the linked path matches the final timeline and inspected frames. Deliver the verified MP4 as `![Feature walkthrough](/absolute/path/walkthrough.mp4)` and link the report with Markdown. Upload/publish only when authorized. Preserve partial evidence and final artifacts; clean only your own disposable temporaries.
+
+## Setup only when needed
+
+Reuse installed Playwright (`PLAYWRIGHT_MODULE` can name its module directory), Chromium, FFmpeg and ffprobe. FFmpeg needs libx264 and libass/subtitles; fonts must be available. Do not change product dependencies automatically. Platform setup and overrides are in [style-and-scenario.md](references/style-and-scenario.md).

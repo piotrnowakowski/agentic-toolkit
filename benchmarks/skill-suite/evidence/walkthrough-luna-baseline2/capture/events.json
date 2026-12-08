@@ -1,0 +1,54 @@
+{
+  "ok": false,
+  "rehearsal": false,
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.167,
+      "kind": "caption",
+      "label": "Welcome",
+      "text": "Add Stationery for 125.50, reload to check it persists, then export and inspect the CSV.",
+      "tone": "step"
+    },
+    {
+      "t": 8.746,
+      "kind": "caption",
+      "label": "Step 1 · Save an expense",
+      "text": "Enter Stationery and 125.50, then save it to the expense notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 15.818,
+      "kind": "caption",
+      "label": "Step 1 · Save an expense",
+      "text": "Save the entry and check the amount shown in the saved expenses table.",
+      "tone": "step"
+    },
+    {
+      "t": 24.352,
+      "kind": "caption",
+      "label": "Step 2 · Check persistence",
+      "text": "Stationery appears as 125.50. Reload the page to confirm this entry survives.",
+      "tone": "step"
+    },
+    {
+      "t": 31.848,
+      "kind": "caption",
+      "label": "Step 3 · Export and inspect",
+      "text": "Export CSV downloads the notebook. We will inspect that downloaded file for the exact exported amount.",
+      "tone": "step"
+    },
+    {
+      "t": 40.588,
+      "kind": "requestfailed",
+      "url": "file://<WORK>/runs/walkthrough-luna-baseline2/capture/downloaded-expenses.csv",
+      "message": "net::ERR_ABORTED"
+    }
+  ],
+  "startedAt": "2026-12-08T06:09:32.509Z",
+  "error": "page.goto: Download is starting\nCall log:\n\u001b[2m  - navigating to \"file://<WORK>/runs/walkthrough-luna-baseline2/capture/downloaded-expenses.csv\", waiting until \"load\"\u001b[22m\n",
+  "video": "<WORK>/runs/walkthrough-luna-baseline2/capture/raw/page@9cc05c0c6447978f0347abaf96aba5de.webm"
+}

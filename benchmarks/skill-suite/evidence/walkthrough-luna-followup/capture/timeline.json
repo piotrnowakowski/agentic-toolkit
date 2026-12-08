@@ -1,0 +1,34 @@
+[
+  {
+    "t": 0.8573913043478262,
+    "kind": "caption",
+    "label": "Step 1 · Save the expense",
+    "text": "Enter Stationery and 125.50, then save it in the expense notebook.",
+    "tone": "step",
+    "rawTime": 0.986
+  },
+  {
+    "t": 7.614782608695652,
+    "kind": "caption",
+    "label": "Step 2 · Check persistence",
+    "text": "After reloading, Stationery remains listed at 125.50, confirming the saved entry persisted.",
+    "tone": "step",
+    "rawTime": 8.757
+  },
+  {
+    "t": 13.806956521739131,
+    "kind": "caption",
+    "label": "Step 3 · Export the notebook",
+    "text": "Export CSV downloads the notebook; inspect that saved file to compare its amount with the table.",
+    "tone": "step",
+    "rawTime": 15.878
+  },
+  {
+    "t": 21.291304347826088,
+    "kind": "caption",
+    "label": "Result · CSV differs",
+    "text": "The downloaded CSV rounds Stationery to 126, while the saved table retains 125.50.",
+    "tone": "step",
+    "rawTime": 24.485
+  }
+]

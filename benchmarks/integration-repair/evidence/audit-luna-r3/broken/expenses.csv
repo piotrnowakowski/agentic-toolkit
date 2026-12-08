@@ -1,0 +1,4 @@
+Expense,Amount
+"Zero boundary",0
+"Negative boundary",-1
+"Paper, ""A""",47

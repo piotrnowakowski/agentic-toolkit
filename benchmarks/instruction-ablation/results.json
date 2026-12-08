@@ -1,0 +1,514 @@
+{
+  "kind": "exploratory 3-scenario, 4-variant instruction ablation; n=1 per cell",
+  "scheduling": "sequential; first 3 variants rotated by scenario; contract variant tested afterward as a targeted follow-up",
+  "bootstrap": "Each fresh subagent reads the corresponding task file first. This common overhead is included.",
+  "runs": [
+    {
+      "run": "01-single-original",
+      "scenario": "single",
+      "variant": "original",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:20:57.158Z",
+      "final_answer_at": "2026-12-08T05:21:27.477Z",
+      "seconds": 30.319,
+      "model_turns": 6,
+      "tool_calls": {
+        "exec_command": 4,
+        "view_image": 1
+      },
+      "tool_call_count": 5,
+      "tokens": {
+        "input_tokens": 153321,
+        "cached_input_tokens": 147840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 822,
+        "reasoning_output_tokens": 17,
+        "total_tokens": 154143,
+        "uncached_input_tokens": 5481
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "02-single-concise",
+      "scenario": "single",
+      "variant": "concise",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:21:36.467Z",
+      "final_answer_at": "2026-12-08T05:22:04.358Z",
+      "seconds": 27.891,
+      "model_turns": 5,
+      "tool_calls": {
+        "exec_command": 3,
+        "view_image": 1
+      },
+      "tool_call_count": 4,
+      "tokens": {
+        "input_tokens": 123453,
+        "cached_input_tokens": 118144,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 806,
+        "reasoning_output_tokens": 43,
+        "total_tokens": 124259,
+        "uncached_input_tokens": 5309
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "03-single-batched",
+      "scenario": "single",
+      "variant": "batched",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:22:23.875Z",
+      "final_answer_at": "2026-12-08T05:22:49.320Z",
+      "seconds": 25.445,
+      "model_turns": 5,
+      "tool_calls": {
+        "exec_command": 3,
+        "view_image": 1
+      },
+      "tool_call_count": 4,
+      "tokens": {
+        "input_tokens": 123494,
+        "cached_input_tokens": 118528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 764,
+        "reasoning_output_tokens": 31,
+        "total_tokens": 124258,
+        "uncached_input_tokens": 4966
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "04-bundle-batched",
+      "scenario": "bundle",
+      "variant": "batched",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:22:59.816Z",
+      "final_answer_at": "2026-12-08T05:23:30.427Z",
+      "seconds": 30.611,
+      "model_turns": 5,
+      "tool_calls": {
+        "exec_command": 3,
+        "view_image": 2
+      },
+      "tool_call_count": 5,
+      "tokens": {
+        "input_tokens": 125976,
+        "cached_input_tokens": 120064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 889,
+        "reasoning_output_tokens": 35,
+        "total_tokens": 126865,
+        "uncached_input_tokens": 5912
+      },
+      "artifacts": {
+        "before.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "7a000f4d4f11bae2f6500d765f3d1ce9723d0b2afcd726808a4c0fb798f0a2fc"
+        },
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        },
+        "pair.png": {
+          "png": true,
+          "width": 2344,
+          "height": 872,
+          "sha256": "de826cd0ef7d0e6ba0bc2a71168494f6c61a616d5fc1ccc50e291b8bf35625d9"
+        },
+        "terminal.png": {
+          "png": true,
+          "width": 1360,
+          "height": 186,
+          "sha256": "e1d99935fe8c834fe56a11c7960566c36fd2af303ad2b759955ee2389f4b6877"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "05-bundle-original",
+      "scenario": "bundle",
+      "variant": "original",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:23:40.863Z",
+      "final_answer_at": "2026-12-08T05:24:22.021Z",
+      "seconds": 41.158,
+      "model_turns": 8,
+      "tool_calls": {
+        "exec_command": 6,
+        "view_image": 2
+      },
+      "tool_call_count": 8,
+      "tokens": {
+        "input_tokens": 210493,
+        "cached_input_tokens": 201600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1112,
+        "reasoning_output_tokens": 69,
+        "total_tokens": 211605,
+        "uncached_input_tokens": 8893
+      },
+      "artifacts": {
+        "before.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "7a000f4d4f11bae2f6500d765f3d1ce9723d0b2afcd726808a4c0fb798f0a2fc"
+        },
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        },
+        "pair.png": {
+          "png": true,
+          "width": 2344,
+          "height": 872,
+          "sha256": "de826cd0ef7d0e6ba0bc2a71168494f6c61a616d5fc1ccc50e291b8bf35625d9"
+        },
+        "terminal.png": {
+          "png": true,
+          "width": 1360,
+          "height": 186,
+          "sha256": "e1d99935fe8c834fe56a11c7960566c36fd2af303ad2b759955ee2389f4b6877"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": "negative check initially used a real selector; corrected and reran",
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "06-bundle-concise",
+      "scenario": "bundle",
+      "variant": "concise",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:24:39.981Z",
+      "final_answer_at": "2026-12-08T05:25:13.517Z",
+      "seconds": 33.536,
+      "model_turns": 5,
+      "tool_calls": {
+        "exec_command": 3,
+        "view_image": 2
+      },
+      "tool_call_count": 5,
+      "tokens": {
+        "input_tokens": 125882,
+        "cached_input_tokens": 117376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 907,
+        "reasoning_output_tokens": 27,
+        "total_tokens": 126789,
+        "uncached_input_tokens": 8506
+      },
+      "artifacts": {
+        "before.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "7a000f4d4f11bae2f6500d765f3d1ce9723d0b2afcd726808a4c0fb798f0a2fc"
+        },
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        },
+        "pair.png": {
+          "png": true,
+          "width": 2344,
+          "height": 872,
+          "sha256": "de826cd0ef7d0e6ba0bc2a71168494f6c61a616d5fc1ccc50e291b8bf35625d9"
+        },
+        "terminal.png": {
+          "png": true,
+          "width": 1360,
+          "height": 186,
+          "sha256": "e1d99935fe8c834fe56a11c7960566c36fd2af303ad2b759955ee2389f4b6877"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "07-interactive-concise",
+      "scenario": "interactive",
+      "variant": "concise",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:25:27.033Z",
+      "final_answer_at": "2026-12-08T05:26:03.173Z",
+      "seconds": 36.14,
+      "model_turns": 8,
+      "tool_calls": {
+        "exec_command": 6,
+        "view_image": 1
+      },
+      "tool_call_count": 7,
+      "tokens": {
+        "input_tokens": 202927,
+        "cached_input_tokens": 198016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1200,
+        "reasoning_output_tokens": 95,
+        "total_tokens": 204127,
+        "uncached_input_tokens": 4911
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 274,
+          "sha256": "136e23c5777a1d066ed43c59b7637f4a3381ee08f29f6dc5c4948fe1a62fd677"
+        }
+      },
+      "visual_acceptance": "fail: red outline clipped at left/bottom crop edges",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "08-interactive-batched",
+      "scenario": "interactive",
+      "variant": "batched",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:26:36.947Z",
+      "final_answer_at": "2026-12-08T05:27:13.513Z",
+      "seconds": 36.566,
+      "model_turns": 7,
+      "tool_calls": {
+        "exec_command": 5,
+        "view_image": 1
+      },
+      "tool_call_count": 6,
+      "tokens": {
+        "input_tokens": 176633,
+        "cached_input_tokens": 171776,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1152,
+        "reasoning_output_tokens": 91,
+        "total_tokens": 177785,
+        "uncached_input_tokens": 4857
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 274,
+          "sha256": "136e23c5777a1d066ed43c59b7637f4a3381ee08f29f6dc5c4948fe1a62fd677"
+        }
+      },
+      "visual_acceptance": "fail: red outline clipped at left/bottom crop edges",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "09-interactive-original",
+      "scenario": "interactive",
+      "variant": "original",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:27:22.493Z",
+      "final_answer_at": "2026-12-08T05:27:55.897Z",
+      "seconds": 33.404,
+      "model_turns": 6,
+      "tool_calls": {
+        "exec_command": 5,
+        "view_image": 1
+      },
+      "tool_call_count": 6,
+      "tokens": {
+        "input_tokens": 161389,
+        "cached_input_tokens": 153600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1161,
+        "reasoning_output_tokens": 141,
+        "total_tokens": 162550,
+        "uncached_input_tokens": 7789
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 274,
+          "sha256": "136e23c5777a1d066ed43c59b7637f4a3381ee08f29f6dc5c4948fe1a62fd677"
+        }
+      },
+      "visual_acceptance": "fail: red outline clipped at left/bottom crop edges",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "10-single-contract",
+      "scenario": "single",
+      "variant": "contract",
+      "phase": "targeted follow-up after initial nine runs",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:28:42.355Z",
+      "final_answer_at": "2026-12-08T05:29:06.193Z",
+      "seconds": 23.838,
+      "model_turns": 5,
+      "tool_calls": {
+        "exec_command": 3,
+        "view_image": 1
+      },
+      "tool_call_count": 4,
+      "tokens": {
+        "input_tokens": 123717,
+        "cached_input_tokens": 119680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 729,
+        "reasoning_output_tokens": 23,
+        "total_tokens": 124446,
+        "uncached_input_tokens": 4037
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "11-bundle-contract",
+      "scenario": "bundle",
+      "variant": "contract",
+      "phase": "targeted follow-up after initial nine runs",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:29:12.666Z",
+      "final_answer_at": "2026-12-08T05:29:43.992Z",
+      "seconds": 31.326,
+      "model_turns": 5,
+      "tool_calls": {
+        "exec_command": 3,
+        "view_image": 2
+      },
+      "tool_call_count": 5,
+      "tokens": {
+        "input_tokens": 126217,
+        "cached_input_tokens": 120064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 873,
+        "reasoning_output_tokens": 30,
+        "total_tokens": 127090,
+        "uncached_input_tokens": 6153
+      },
+      "artifacts": {
+        "before.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "7a000f4d4f11bae2f6500d765f3d1ce9723d0b2afcd726808a4c0fb798f0a2fc"
+        },
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 734,
+          "sha256": "0ee39fbba12fa7e98263cb4a147471088db8215c84984fbc001d0260a6b72423"
+        },
+        "pair.png": {
+          "png": true,
+          "width": 2344,
+          "height": 872,
+          "sha256": "de826cd0ef7d0e6ba0bc2a71168494f6c61a616d5fc1ccc50e291b8bf35625d9"
+        },
+        "terminal.png": {
+          "png": true,
+          "width": 1360,
+          "height": 186,
+          "sha256": "e1d99935fe8c834fe56a11c7960566c36fd2af303ad2b759955ee2389f4b6877"
+        }
+      },
+      "visual_acceptance": "pass",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    },
+    {
+      "run": "12-interactive-contract",
+      "scenario": "interactive",
+      "variant": "contract",
+      "phase": "targeted follow-up after initial nine runs",
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "started_at": "2026-12-08T05:29:55.100Z",
+      "final_answer_at": "2026-12-08T05:30:27.442Z",
+      "seconds": 32.342,
+      "model_turns": 5,
+      "tool_calls": {
+        "exec_command": 3,
+        "view_image": 1
+      },
+      "tool_call_count": 4,
+      "tokens": {
+        "input_tokens": 123722,
+        "cached_input_tokens": 117376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1042,
+        "reasoning_output_tokens": 143,
+        "total_tokens": 124764,
+        "uncached_input_tokens": 6346
+      },
+      "artifacts": {
+        "after.png": {
+          "png": true,
+          "width": 1120,
+          "height": 274,
+          "sha256": "136e23c5777a1d066ed43c59b7637f4a3381ee08f29f6dc5c4948fe1a62fd677"
+        }
+      },
+      "visual_acceptance": "fail: red outline clipped at left/bottom crop edges",
+      "workflow_repair": null,
+      "unexpected_missing_image_exists": false
+    }
+  ]
+}

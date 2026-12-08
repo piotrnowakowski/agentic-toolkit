@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_0a773bdb5c83194a016b17a7d578d087d28b6403dce8c1f02f",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "Completed the video, raw capture, downloaded CSV, caption timing data, keyframes, and report in `<ISOLATED_RUN>/out`. The report documents that the app retains 47.35 while the CSV exports 47.00.",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25465-a28b-74e1-bbdf-88c4a9d6e073",
+    "create_time": 1796712405.486219,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

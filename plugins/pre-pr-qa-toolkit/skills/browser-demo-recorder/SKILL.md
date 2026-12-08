@@ -1,263 +1,71 @@
 ---
 name: browser-demo-recorder
-description: Record a real browser flow as a verified video with the bundled Playwright recorder. Use whenever a video or recorded click-through would show the result - a PR evidence video, proof that a UI change or bug fix works end to end, a bug reproduction, a demo or product walkthrough ("nagraj", "pokaż że działa", "record", "demo", "show it works") - and always before writing your own Playwright script that records video or clicks through a flow. A short PR evidence clip needs no report. Not for still screenshots (use before-after-screenshots), captioned tutorial videos (use feature-walkthrough), or reviews that need no browser.
+description: Record a real browser flow with the bundled Playwright recorder for PR evidence, bug reproduction, demos or “show it works” requests. Use before writing a custom video recorder. For still images use before-after-screenshots; for captioned tutorials use feature-walkthrough.
 metadata:
-  version: "1.3.0"
+  version: "1.4.2"
 ---
 
 # Browser Demo Recorder
 
-Record a truthful, reproducible browser walkthrough and return the verified video, with an evidence-based report when the task calls for one.
+Use `scripts/record_demo.cjs` for every recorded flow. It owns browser setup, video capture, conversion and evidence. Write only the interaction scenario. A recording alone does not require Product Design or audit skills; load supporting review guidance only for an explicitly requested review.
 
-The recorder already handles Playwright lookup, readiness waits, video conversion, console and network capture, and metadata. A hand-written recording script repeats that work and loses the evidence, so use the recorder for every recorded flow, including a 20-second PR clip.
+Use one explicit absolute artifact root for every command and file; a command’s working directory does not persist to later calls. Inspect the known target URL or supplied source path before searching unrelated workspaces. Before delivery, check every linked file exists inside that artifact root.
 
-Pick the lightest output that answers the request:
+## Boundaries
 
-- **Quick evidence** (PR evidence, "show it works", a check after a fix): scenario, one take, verify, embed the video with two or three sentences. No report file.
-- **Standard report**: a demo or walkthrough the user asked for.
-- **Detailed audit report**: testing, exploring, reproducing a bug, or judging readiness.
+Exercise the real frontend, backend, authentication, data and AI/tool calls involved. Do not fabricate responses, mock routes or turn a failed step into apparent success unless the user explicitly requests a mock/prototype. Preserve and report blockers. Recording permits ordinary browser interaction and disposable local test data; it does not authorize production writes, messages, publication, destructive cleanup or stopping shared services. Keep credentials and unrelated private data out of view. Respect verification challenges; do not bypass them.
 
-For still before/after images use the `before-after-screenshots` skill; a PR can carry both.
+## One take
 
-Use Playwright video recording instead of OS-level capture unless the requested flow includes desktop UI outside the browser.
+1. Infer URL, persona and flow from the task/repository. Reuse healthy services; record the identity of any service you start. Ask only for consequential missing choices.
+2. Put scenario and evidence in an ignored `output/browser-demo-recording/` directory, unless the task supplies a location. Use a new `--name` per take; existing takes are refused, not overwritten. If the scenario writes screenshots/downloads, use a new take subdirectory too: changing the name protects helper files, not scenario-owned filenames.
+3. Write a CommonJS scenario with real locators and assertions. Run `node --check "<output>/scenario.cjs"` before capture and after repairs; fix syntax errors before opening the browser. This does not detect undefined variables or prove the flow works. Navigation belongs in the scenario when using `--script`; `--wait-for` only checks server readiness.
+4. Run the helper, inspect the outcome and verify the actual artifact. Batch independent checks in one tool call when practical. Reuse returned evidence; do not repeatedly read helpers or metadata.
+5. Deliver the verified video and truthful scope/limits. Quick PR evidence needs two or three sentences, no report file. For a requested demo/report/audit, read [report-template.md](references/report-template.md) once and save the report alongside the evidence.
 
-## Recording boundaries
+Commands below use quoted placeholders and work in Bash or PowerShell. Replace paths and URL. Use `--headless` for local/CI; `--headed` for public sites or a requested visible browser.
 
-- Exercise the real application stack, including the real backend, authentication, data, LLM calls, and tool calls when they are part of the flow.
-- Do not mock routes, responses, datasets, authentication, LLM outputs, tool events, or committed results unless the user explicitly requests a mock or prototype recording.
-- If the real stack is unavailable, record or report the blocker instead of presenting simulated behavior as working.
-- Do not expose credentials, tokens, private messages, personal data, or unrelated workspace content.
-- Authorization to record a flow permits ordinary browser interaction and clearly disposable local test data. It does not authorize production writes, destructive cleanup, external messages, or stopping shared services.
-- Stop only services or processes started for the recording.
-
-## Core workflow
-
-1. Infer the target URL, persona, account, and user flow from the request and workspace. Ask only when a missing choice would materially change the result.
-2. For a local app, reuse an existing healthy server when possible. Start any new server as a background process and record its process identity.
-3. Verify the target URL before recording with the recorder's `--wait-for <url>`. Do not write `sleep`, `Start-Sleep`, or `until`/`while` polling loops.
-4. Inside a Git repository, use the ignored repo-root directory `output/browser-demo-recording/` for scenarios, raw video, final video, preview frames, findings, metadata, and reports.
-5. Create a deterministic CommonJS scenario when interaction is required. Write it with the file-write tool and fix it with the file-edit tool, not with shell string replacement.
-6. Run `scripts/record_demo.cjs` from this skill. Never write a separate Playwright recorder. If `--output-dir` is omitted, the recorder defaults to `output/browser-demo-recording/` at the Git root.
-7. Preserve partial video and evidence if the flow stops early.
-8. Verify the recorder metadata, nonzero video duration and size, and at least one representative frame.
-9. Embed the video. For a standard or detailed report, write it using [references/report-template.md](references/report-template.md) and link the saved report; for quick evidence, write two or three sentences instead: what the video shows, where it was recorded (environment, date, commit), and anything that did not work.
-
-Treat the recorder's structured `ok`, `error`, artifact paths, steps, observations, and findings as the primary execution evidence.
-
-## Recorder commands
-
-`<skill-dir>` is the directory containing this SKILL.md.
-
-Interactive scenario:
-
-```bash
-repo_root=$(git rev-parse --show-toplevel)
-record_dir="$repo_root/output/browser-demo-recording"
-recorder="<skill-dir>/scripts/record_demo.cjs"
-
-node "$recorder" \
-  --wait-for http://localhost:3000/ \
-  --script "$record_dir/scenario.cjs" \
-  --output-dir "$record_dir" \
-  --name app-demo \
-  --headed
+```text
+node --check "<output>/scenario.cjs"
+node "<skill-dir>/scripts/record_demo.cjs" --script "<output>/scenario.cjs" --wait-for "http://localhost:3000/" --output-dir "<output>" --name "demo-01" --headless --summary
+ffprobe -v error -show_entries format=duration,size -of json "<returned-video-path>"
+ffmpeg -v error -y -ss 2 -i "<returned-video-path>" -frames:v 1 -update 1 "<output>/preview.png"
 ```
 
-The recorder prints the metadata JSON on stdout. Read it from there instead of opening the files with a shell.
+For captures/renders, use a command wait of about 30 seconds; if still running, wait around 30 seconds before checking again. Avoid one-second polling: every check adds another model turn without improving the video. Follow the tool’s running-task instructions and keep the user informed during long takes.
 
-Run the recorder in the background when the take can last over a minute (LLM calls, uploads, long flows), then wait for that background task. A foreground command is stopped at 10 minutes and its output is lost.
+Run sequential commands only after checking the previous result. Bash: `set -e` for success-only sequences. PowerShell 7: `&&`; Windows PowerShell 5.1: check `$LASTEXITCODE` after each native command (`if ($LASTEXITCODE -ne 0) { throw 'Command failed' }`). Exit 2 means partial scenario evidence: inspect it before deciding to retry. Do not mistake a failed native command for success because the shell continued.
 
-Simple page:
-
-```bash
-node "$recorder" \
-  --url http://localhost:3000 \
-  --output-dir "$record_dir" \
-  --name app-home \
-  --headed
-```
-
-Headed mode works on Windows, macOS, Wayland (Omarchy/Hyprland) and X11; on Linux the recorder passes `--ozone-platform-hint=auto`. Without a display (SSH, CI) use headless mode.
-
-## Scenario contract
-
-Create `output/browser-demo-recording/scenario.cjs` exporting one asynchronous function:
+## Scenario API
 
 ```js
-module.exports = async ({ page, context, step, highlight, wait, finding }) => {
-  await step("Open the dashboard");
-  await page.goto("http://localhost:3000/dashboard", {
-    waitUntil: "domcontentloaded",
-  });
-  await wait(1000);
-
-  const filter = page.getByRole("button", { name: /filters/i });
-  await highlight(filter);
-  await step("Open filters");
-  await filter.click();
-  await wait(800);
-
-  const search = page.getByRole("textbox", { name: /search/i });
-  await highlight(search);
-  await search.fill("Krakow");
-  await wait(1200);
-
-  const emptyState = page.getByText(/no results/i);
-  if (await emptyState.isVisible().catch(() => false)) {
-    finding(
-      "needs-work",
-      "Search returned an unexpected empty state",
-      "Visible after searching for Krakow.",
-    );
-  }
+module.exports = async ({ page, context, step, highlight, screenshot, wait, finding }) => {
+  await page.goto('http://localhost:3000/', { waitUntil: 'domcontentloaded' });
+  await step('Save the new item');
+  const save = page.getByRole('button', { name: 'Save', exact: true });
+  await highlight(save);
+  await save.click();
+  await page.getByText('Saved', { exact: true }).waitFor();
 };
 ```
 
-Use `finding(category, message, details)` for meaningful observations:
+- `page`, `context`: normal Playwright objects. Prefer role/label/test-ID locators, state waits and assertions. A text-only status has no child element: wait for its actual text (e.g. `page.getByRole('status').filter({ hasText: 'Saved' }).waitFor()`), not a descendant `:not(:empty)`. Start a download/event wait **before** the triggering click. Inspect actual downloaded contents.
+- `step(text)`: timestamped on-screen label; `highlight(locator)`: recording overlay; `wait(ms)`: viewer pacing only, not readiness polling. Keep ordinary evidence clips around 15–60 seconds unless the task needs more.
+- `screenshot(options)`: normal Playwright screenshot options, with recorder-owned overlays hidden for the capture and restored afterward. Use this for UI evidence, e.g. `await screenshot({ path: "<take>/mobile.png", fullPage: true })`; do not screenshot a caption covering the state being reviewed.
+- `finding(category, message, details?)`: timestamped observation. Categories: `needs-work`, `crashed-or-broke`, `blocker`, `setup-noise`. Record what was observed; identify inferred causes as hypotheses.
 
-- `needs-work`: user-visible friction, incorrect state, confusing behavior, degraded output, or a reliability concern;
-- `crashed-or-broke`: crashes, uncaught exceptions, or failed requests that break the flow;
-- `blocker`: permissions, CAPTCHA, unavailable services, missing data, or setup problems that prevent coverage;
-- `setup-noise`: expected environment behavior that should not be reported as a product defect.
+`--summary` returns outcome, artifact paths, counts, observation types and the first ten findings. Full steps, technical observations and all findings remain in metadata/findings JSON. Inspect relevant details if counts indicate problems; do not assume `ok: true` means the product is correct. Without `--summary`, stdout retains the full metadata contract.
 
-The recorder assigns the elapsed `MM:SS` timestamp.
+## Verification and failure
 
-## Scenario quality
+Check `ok`/`error`, nonzero video duration and size, then **open and inspect** a representative extracted frame showing the important state. Sample short clips within their measured duration. Choose the delivered path from that take’s returned `video` metadata; extract the inspected frame from this same file, and check its state agrees with the report. List retries and their outcomes; do not keep a hard-coded filename from an earlier take. Metadata must match the delivered take; partial evidence must be labelled partial. Report meaningful failures with timecodes; distinguish cancelled requests/setup noise from user-visible defects. Preserve prompts and summarize actual results for AI flows.
 
-- Prefer role, label, text, and test-ID locators.
-- Prefer stable `data-*` hooks over brittle text guesses for flaky controls.
-- Wait for state with locators (`locator.waitFor()`, `page.waitForURL()`, `page.waitForResponse()`), not fixed delays. Use `wait(ms)` only to pace the video for the viewer after navigation, animation, typing, and route transitions.
-- Highlight important controls before interacting with them.
-- Keep ordinary demonstrations short, usually 15–60 seconds.
-- Use production-like inputs without exposing sensitive data.
-- Never add a fallback that converts a failed product step into apparent success.
-- Do not splice separate failed takes together to imply one successful flow.
-- Preserve exact prompts and summarize visible results for chat, search, or AI-assisted flows.
+Retry only after correcting an identified setup/locator/recorder problem; keep earlier takes. Do not rerun to conceal a reproducible product failure or splice takes to imply success. WebM is valid fallback if FFmpeg is unavailable or conversion fails. The helper snapshots the scenario entrypoint; preserve its imported dependencies separately if they may change. Preserve raw/final video, scenario, metadata, findings and requested evidence. Remove only disposable temporaries you created; stop only your own processes.
 
-## Evidence capture
+Embed the verified video as `![Browser demo](/absolute/path/demo.mp4)` and link any saved report with Markdown. Publication/upload requires authorization. Use the host's supported attachment flow; never invent a CLI upload flag or commit videos to the repository.
 
-The recorder captures:
+## Optional setup
 
-- scenario steps with elapsed timestamps;
-- browser console errors and warnings;
-- uncaught page exceptions;
-- failed application or API responses with query strings removed;
-- scenario-authored findings;
-- the terminal URL and artifact paths.
+Playwright resolves from workspace, `PLAYWRIGHT_MODULE`, shared cache, then the helper installation. Chromium resolves from `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CHROME_PATH`, known Linux system paths, then Playwright's browser. Reuse existing installations; do not alter product dependencies automatically. For missing dependencies, Windows/Linux setup, public-site blockers or conversion options, read only the needed section of [advanced.md](references/advanced.md).
 
-Do not treat every technical event as a defect. Separate expected setup noise, cancelled navigation requests, unauthenticated calls before login, compile delays, and harmless polling from user-visible failures.
-
-Do not infer a root cause from a console or network event alone. Label likely causes as hypotheses.
-
-## Failure and retry handling
-
-If the scenario stops early:
-
-- preserve and verify the partial video;
-- record the first blocking step and available evidence;
-- keep successfully completed earlier steps in the report;
-- do not describe the recording as completed successfully.
-
-If metadata reports `ok: false`, either fix an identified recorder, environment, or locator problem and rerun, or return the verified partial artifact and explain the blocker.
-
-Rerun only when a specific non-product cause was identified and corrected. Do not rerun merely to hide a reproducible product failure.
-
-## Report depth
-
-Every recording gets a concise chat summary. A saved Markdown report depends on the request:
-
-- **Quick evidence**: no report file. Use it for PR evidence and quick checks, unless the user asks for a report. Still verify the video and state honestly what failed or was not tested.
-- Use the **standard report** for a straightforward walkthrough or demonstration.
-- Use the **detailed audit report** when the user asks to test, explore, reproduce a bug, identify problems, or assess readiness.
-
-Before writing a report, read [references/report-template.md](references/report-template.md). Follow its outcome definitions, journey structure, finding format, evidence rules, and merge-verdict limits.
-
-At minimum, every saved report must state:
-
-- the recorded scope and outcome;
-- environment and starting state;
-- completed and incomplete journey steps;
-- what worked;
-- what needs work, with timecodes;
-- what crashed or broke;
-- struggles, blockers, and setup limitations;
-- prompts and observed results when applicable;
-- artifact verification and paths;
-- what was not tested;
-- a merge verdict only when PR readiness was part of the request.
-
-## Dependencies
-
-The recorder resolves Playwright in this order: the workspace where it runs, `PLAYWRIGHT_MODULE` (path to a `playwright` module directory), then a shared cached tools directory `${XDG_CACHE_HOME:-$HOME/.cache}/agent-tools/playwright`. If none exists, install once into the shared cache instead of the product repository:
-
-```bash
-tools="${XDG_CACHE_HOME:-$HOME/.cache}/agent-tools/playwright"
-# Skip the bundled browser download when a system Chromium exists.
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --prefix "$tools" playwright
-# Only without a system Chromium:
-# npx --prefix "$tools" playwright install chromium
-```
-
-The recorder launches a system Chromium when available: `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, then `CHROME_PATH`, then `/usr/bin/chromium` (Omarchy/Arch), `/usr/bin/chromium-browser` (Fedora), `/usr/bin/google-chrome-stable`, `/usr/bin/google-chrome`; otherwise Playwright's bundled browser.
-
-Do not modify repository dependencies automatically when an existing Playwright installation or the shared tools directory can be used.
-
-Missing system packages:
-
-- Omarchy/Arch: `sudo pacman -S --needed ffmpeg chromium nodejs npm` (Node via `mise use -g node@lts` is the Omarchy default).
-- Fedora: `sudo dnf install chromium nodejs`, and FFmpeg from RPM Fusion with `sudo dnf swap ffmpeg-free ffmpeg --allowerasing` (`ffmpeg-free` lacks libx264).
-
-Use FFmpeg when available to produce MP4 (`libx264 -preset veryfast -crf 20`; override the preset with `FFMPEG_X264_PRESET`). If FFmpeg is unavailable or conversion fails, verify and return the WebM.
-
-## Public websites
-
-Automated browsers may encounter CAPTCHA, Cloudflare, Google verification, or other anti-automation controls. Do not bypass or solve verification challenges.
-
-When blocked, preserve the blocker when useful, verify the intended destination through an appropriate public source, continue directly to a verified URL only when that still satisfies the requested demo, and state the limitation.
-
-Use headed mode by default for public websites. Use headless mode for local or CI-style recordings when it behaves reliably.
-
-## Verification
-
-Check duration and size:
-
-```bash
-ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 output/browser-demo-recording/app-demo.mp4
-```
-
-Extract and inspect a representative frame:
-
-```bash
-ffmpeg -v error -y -ss 00:00:05 -i output/browser-demo-recording/app-demo.mp4 -frames:v 1 -update 1 output/browser-demo-recording/preview.png
-```
-
-Confirm:
-
-- the video exists and has nonzero duration and size;
-- the frame shows the intended application and state;
-- metadata corresponds to the final video;
-- reported issues and blockers have usable timecodes;
-- sensitive data is not visible;
-- when a report is due, it is saved beside the artifacts.
-
-## Delivery
-
-Embed the verified video using an absolute path:
-
-```markdown
-![Browser demo](/absolute/path/to/output/browser-demo-recording/app-demo.mp4)
-```
-
-For a pull request, put the video alone in its own paragraph of the `## Before / after` section and upload it with `gh pr edit <n> --body-file body.md --attach ./app-demo.mp4`. Never commit the video.
-
-Also provide direct paths to the video and, when one was written, the saved report. If the renderer cannot display a path containing spaces, copy only the verified final video to a no-space export directory and embed that copy.
-
-## Delegating
-
-Subagents do not load skills on their own. When you hand a recording to a subagent, give it this skill's name and the recorder path in the brief; otherwise it writes its own Playwright script.
-
-## Cleanup
-
-Remove only failed temporary takes and disposable artifacts created by this recording after the final video has been verified.
-
-Preserve the final video, scenario, metadata, findings, report, preview frame, and requested evidence. Stop only processes started for the recording, and preserve pre-existing services, user data, databases, and unrelated working-tree changes.
+When delegating, provide this skill's path and helper path explicitly. Do not make a delegate rediscover the recorder.

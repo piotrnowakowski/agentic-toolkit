@@ -1,0 +1,13 @@
+{
+  "skill_hashes": {
+    "audit/SKILL.md": "a1a0da7907f0db56635e2838b8b7d21649a054c50bcd3e2c8b261036c2dc1642",
+    "audit/references/report-template.md": "2caf52af837afe320c962f25885d400edb45762801f84460db94ce0f1024a354",
+    "audit/agents/openai.yaml": "05db40a72b571b53d896ed43fbb4546220391cbf3d56b655d50a4b39f33fd368",
+    "audit/scripts/csv.cjs": "0fba27af948922f12e82a074fff10536c5171a9044a42cfad2798da7384a37eb",
+    "recorder/SKILL.md": "2480e1523aedec9504237ca4deda44a2a65e5a51464ede102364ab42c1f07c91",
+    "recorder/references/report-template.md": "498039d82b81d55a243c8c722034f87c001418a2c1e88949a05b380cb2d5a951",
+    "recorder/references/advanced.md": "cd932205e1ac4ff8ec4882e08ef60164e758f995556b6cec33b9685a1e12dff0",
+    "recorder/agents/openai.yaml": "61a46975f649091a9633e580370b7dc761a9040be69af9375e99f9b818acd6c1",
+    "recorder/scripts/record_demo.cjs": "6edec7b560e977b155ea5b44e329243615419d777cb3c9dea7665aa96f27891c"
+  }
+}

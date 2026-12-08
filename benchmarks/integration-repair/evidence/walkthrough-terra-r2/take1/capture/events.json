@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/take1/capture/scenario.cjs",
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 1.224,
+      "kind": "caption",
+      "label": "Enter expense",
+      "text": "Enter the complete expense name and amount, then save the expense in the notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 11.439,
+      "kind": "caption",
+      "label": "Check persistence",
+      "text": "The saved row shows the exact name and amount; reload the page to check persistence.",
+      "tone": "step"
+    },
+    {
+      "t": 19.879,
+      "kind": "caption",
+      "label": "Export",
+      "text": "After reloading, the same saved expense remains visible; select Export CSV to download its data.",
+      "tone": "step"
+    },
+    {
+      "t": 28.506,
+      "kind": "caption",
+      "label": "Inspect CSV",
+      "text": "The downloaded CSV contains Expense and Amount fields, with the exact saved name and 47.35 amount.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T10:17:16.772Z",
+  "video": "<ISOLATED_RUN>/out/take1/capture/raw/page@6422e1a9776bcd0f82f871921daf9c2e.webm"
+}

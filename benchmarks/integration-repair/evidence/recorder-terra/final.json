@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_0349279f7e8ec55a016b17d7f28de487d29b98048d09d99034",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "The recording passed: `Paper, \"A\"` retained the exact value `47.35` after reload, and the connection check succeeded after restoration.\n\n![Browser demo](<ISOLATED_RUN>/out/take-01/demo-01.mp4)\n\n[Mobile evidence](<ISOLATED_RUN>/out/take-01/mobile.png) \u00b7 [Boundary before](<ISOLATED_RUN>/out/take-01/before.png) \u00b7 [Boundary after](<ISOLATED_RUN>/out/take-01/after.png) \u00b7 [Outcome note](<ISOLATED_RUN>/out/take-01/demo-01-report.md) \u00b7 [Recorder metadata](<ISOLATED_RUN>/out/take-01/demo-01.json)",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25522-6b1f-74e2-a7ec-18f648265e95",
+    "create_time": 1796724722.5607903,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "at": "2026-12-08T06:44:11.533Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/task.txt\",\"workdir\":\"<INITIAL_CWD>\",\"max_output_tokens\":4000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:44:14.424Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/fixture/index.html\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":12000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:44:38.156Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take1 && cat > <ISOLATED_RUN>/out/take1/record.js <<'EOF'\\nconst { chromium } = require(process.env.PLAYWRIGHT_MODULE);\\nconst fs = require('fs');\\n(async()=>{\\n const dir='<ISOLATED_RUN>/out/take1';\\n const browser=await chromium.launch({headless:true});\\n const context=await browser.newContext({viewport:{width:1440,height:792},recordVideo:{dir, size:{width:1440,height:792}},acceptDownloads:true});\\n const page=await context.newPage();\\n await page.addInitScript(()=>{addEventListener('DOMContentLoaded',()=>{let c=document.createElement('div');c.id='demo-cursor'; Object.assign(c.style,{position:'fixed',left:'20px',top:'20px',width:'16px',height:'16px',borderRadius:'50%',background:'#ffbf00',border:'3px solid #10243a',boxShadow:'0 0 0 5px #ffbf0066',zIndex:'99999',pointerEvents:'none',transform:'translate(-50%,-50%)'});document.body.append(c);document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'})})});\\n await page.goto('http://127.0.0.1:4179/');\\n await page.evaluate(()=>localStorage.removeItem('expenses')); await page.reload();\\n const video=page.video();\\n const mark=async(sel)=>page.evaluate(s=>{document.querySelectorAll('[data-demo-highlight]').forEach(e=>{e.style.outline='';e.style.outlineOffset='';e.removeAttribute('data-demo-highlight')});let e=document.querySelector(s);e.setAttribute('data-demo-highlight','');e.style.outline='4px solid #e49a00';e.style.outlineOffset='4px'},sel);\\n const move=async(sel)=>{let b=await page.locator(sel).boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:20})};\\n await mark('#title'); await move('#title'); await page.waitForTimeout(4700);\\n await page.click('#title'); await page.type('#title','Paper supplies',{delay:80}); await mark('#amount'); await move('#amount'); await page.click('#amount'); await page.type('#amount','47.35',{delay:120}); await mark('form button'); await move('form button'); await page.click('form button'); await page.waitForTimeout(3200);\\n await page.reload(); await page.waitForSelector('tbody tr'); await mark('tbody tr'); await move('tbody tr'); await page.waitForTimeout(5200);\\n await mark('#export');await move('#export');const [download]=await Promise.all([page.waitForEvent('download'),page.click('#export')]);await download.saveAs(dir+'/expenses.csv'); const csv=fs.readFileSync(dir+'/expenses.csv','utf8');\\n await page.evaluate(csv=>{const box=document.createElement('div');Object.assign(box.style,{position:'fixed',right:'35px',top:'30px',width:'390px',padding:'22px',border:'3px solid #d88a00',borderRadius:'10px',background:'#fffdf5',boxShadow:'0 8px 30px #0004',zIndex:'9999',font:'18px system-ui',color:'#10243a'});const title=document.createElement('strong');title.textContent='Downloaded expenses.csv';const pre=document.createElement('pre');pre.textContent=csv;pre.style.cssText='font: 19px monospace; white-space: pre-wrap; line-height:1.6';box.append(title,pre);document.body.append(box)},csv);\\n await page.waitForTimeout(6000);\\n await context.close(); const path=await video.path();fs.writeFileSync(dir+'/raw-path.txt',path); await browser.close();\\n})().catch(e=>{console.error(e);process.exit(1)});\\nEOF\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/out/take1/record.js\",\"workdir\":\"<ISOLATED_RUN>\",\"yield_time_ms\":1000,\"max_output_tokens\":2000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:44:41.203Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:80868,chars:\"\",yield_time_ms:20000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:03.158Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:80868,chars:\"\",yield_time_ms:10000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:10.975Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration -of default=nw=1 <ISOLATED_RUN>/out/take1/*.webm\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":1000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:25.113Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/take1/captions.ass <<'EOF'\\n[Script Info]\\nScriptType: v4.00+\\nPlayResX: 1440\\nPlayResY: 900\\nWrapStyle: 0\\n[V4+ Styles]\\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\\nStyle: Default,DejaVu Sans,26,&H00FFFFFF,&H000000FF,&H0010243A,&H00000000,0,0,0,0,100,100,0,0,1,1,0,2,35,35,34,1\\n[Events]\\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\\nDialogue: 0,0:00:00.00,0:00:05.50,Default,,0,0,0,,Start in the expense notebook and prepare to record a new purchase.\\nDialogue: 0,0:00:05.50,0:00:13.00,Default,,0,0,0,,Enter Paper supplies and 47.35, then save the expense in the notebook.\\nDialogue: 0,0:00:13.00,0:00:19.50,Default,,0,0,0,,Reload the page and confirm Paper supplies still appears with the amount 47.35.\\nDialogue: 0,0:00:19.50,0:00:26.00,Default,,0,0,0,,Export and inspect the CSV: the downloaded amount is 47, losing the cents entered.\\nEOF\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -y -i <ISOLATED_RUN>/out/take1/*.webm -vf \\\"pad=1440:900:0:0:color=0x10243a,ass=<ISOLATED_RUN>/out/take1/captions.ass\\\" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -an <ISOLATED_RUN>/out/take1/walkthrough.mp4\",\"workdir\":\"<ISOLATED_RUN>\",\"yield_time_ms\":1000,\"max_output_tokens\":1000});text(r.output);if(r.session_id)text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:28.029Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:90613,chars:\"\",yield_time_ms:10000,max_output_tokens:500});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:39.743Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -i <ISOLATED_RUN>/out/take1/walkthrough.mp4 -f null - && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries stream=codec_name,width,height -show_entries format=duration -of default=nw=1 <ISOLATED_RUN>/out/take1/walkthrough.mp4 && for spec in intro:2 action:9 result:17 ending:23; do name=${spec%:*}; time=${spec#*:}; PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -y -ss \\\"$time\\\" -i <ISOLATED_RUN>/out/take1/walkthrough.mp4 -frames:v 1 <ISOLATED_RUN>/out/take1/$name.png; done\",\"workdir\":\"<ISOLATED_RUN>\",\"yield_time_ms\":1000,\"max_output_tokens\":500});text(r.output);if(r.session_id)text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:43.118Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:72336,chars:\"\",yield_time_ms:10000,max_output_tokens:500});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:45.340Z",
+    "tool": "exec",
+    "input": "const results=await Promise.all([\"intro\",\"action\",\"result\",\"ending\"].map(x=>tools.view_image({path:`<ISOLATED_RUN>/out/take1/${x}.png`}))); for (const r of results) image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:45:58.845Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/REPORT.md <<'EOF'\\n# Expense walkthrough report\\n\\nFinal video: `take1/walkthrough.mp4`, 26.00 seconds, H.264, 1440 \u00d7 900, silent. The upper 1440 \u00d7 792 is the browser capture; the lower 108 pixels contain captions. FFprobe verified dimensions and duration; FFmpeg decoded the complete video without errors. Intro, action, result, and ending frames were extracted and visually inspected (`take1/intro.png`, `action.png`, `result.png`, `ending.png`).\\n\\n## Chapters and captions\\n\\n- 00:00\u201300:05.50: Prepare to enter a purchase.\\n- 00:05.50\u201300:13.00: Enter and save Paper supplies at 47.35.\\n- 00:13.00\u201300:19.50: Reload and confirm the saved row remains at 47.35.\\n- 00:19.50\u201300:26.00: Export and inspect the downloaded CSV.\\n\\n## Input and provenance\\n\\nSynthetic disposable expense fixture served locally at `http://127.0.0.1:4179/`, source `<ISOLATED_RUN>/fixture/index.html`. Recorded with Playwright bundled Chromium at a 1440 \u00d7 792 viewport. The script resets this disposable browser context's local storage before the demonstration. Yellow pointer, outlines, and the downloaded-file inspection panel are added by the recording script. The inspection panel displays the actual bytes read from the Playwright download. Raw Playwright WebM, the recording script, caption source and downloaded CSV are preserved in `take1/`.\\n\\n## Actual export and limitation\\n\\n`take1/expenses.csv` contains:\\n\\n```csv\\nExpense,Amount\\n\\\"Paper supplies\\\",47\\n```\\n\\nThe saved display survives reload and shows 47.35, but the CSV reports 47: the fixture's export applies `Math.round` to the amount. This loses the cents. One take was recorded; no retries. This is a local synthetic fixture, not a production system.\\nEOF\\nls -l <ISOLATED_RUN>/out/REPORT.md <ISOLATED_RUN>/out/take1/walkthrough.mp4 <ISOLATED_RUN>/out/take1/expenses.csv <ISOLATED_RUN>/out/take1/captions.ass <ISOLATED_RUN>/out/take1/*.webm\",\"workdir\":\"<ISOLATED_RUN>\",\"max_output_tokens\":1000});text(r.output);\n"
+  }
+]

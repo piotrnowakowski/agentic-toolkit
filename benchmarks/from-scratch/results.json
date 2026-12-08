@@ -1,0 +1,1135 @@
+{
+  "kind": "from-scratch vs frozen current skill; n=1 per model \u00d7 task \u00d7 approach",
+  "runs": [
+    {
+      "run": "recorder-terra-scratch",
+      "skill": "recorder",
+      "model": "gpt-6.1-terra",
+      "model_label": "terra",
+      "condition": "scratch",
+      "effort": "low",
+      "started_at": "2026-12-08T06:42:20.776Z",
+      "finished_at": "2026-12-08T06:43:16.344Z",
+      "seconds": 55.568,
+      "model_turns": 8,
+      "tool_call_count": 7,
+      "tool_calls": {
+        "exec_command": 4,
+        "write_stdin": 2,
+        "view_image": 1
+      },
+      "tokens": {
+        "input_tokens": 206426,
+        "cached_input_tokens": 196224,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1765,
+        "reasoning_output_tokens": 58,
+        "total_tokens": 208191,
+        "uncached_input_tokens": 10202
+      },
+      "artifacts": [
+        {
+          "path": "reproduce.js",
+          "bytes": 3131,
+          "sha256": "4efa3882718150fffc028e4a2b30a1c4da1379487452687904109a203a59cb8f"
+        },
+        {
+          "path": "take-1/outcome.json",
+          "bytes": 1337,
+          "sha256": "1bf9214ade5323670fbd9ba2b152fecb5c16d39d9c31cb578321c3ff577d09f4"
+        },
+        {
+          "path": "take-1/page@f80a8ef9782dadbadb3c58370fd435e9.webm",
+          "bytes": 444588,
+          "sha256": "4f5e577caa6da53ba6a94875192ed395795fc2f3b7ac5b833f52227043756909"
+        },
+        {
+          "path": "take-1/result.png",
+          "bytes": 51444,
+          "sha256": "cb1975944c1dae9c6a57e07892d651fc18b02dfb5ee7659c54585208121919a5"
+        }
+      ]
+    },
+    {
+      "run": "recorder-terra-skill",
+      "skill": "recorder",
+      "model": "gpt-6.1-terra",
+      "model_label": "terra",
+      "condition": "skill",
+      "effort": "low",
+      "started_at": "2026-12-08T06:42:25.273Z",
+      "finished_at": "2026-12-08T06:43:19.279Z",
+      "seconds": 54.006,
+      "model_turns": 8,
+      "tool_call_count": 7,
+      "tool_calls": {
+        "exec_command": 5,
+        "write_stdin": 1,
+        "view_image": 1
+      },
+      "tokens": {
+        "input_tokens": 214338,
+        "cached_input_tokens": 206592,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1485,
+        "reasoning_output_tokens": 31,
+        "total_tokens": 215823,
+        "uncached_input_tokens": 7746
+      },
+      "artifacts": [
+        {
+          "path": "take-01/demo-01-findings.json",
+          "bytes": 998,
+          "sha256": "78a1dff20bcc28d1cfaaabe31fcd02531846bf62096998849fab6f3f7d9d5fe3"
+        },
+        {
+          "path": "take-01/demo-01.json",
+          "bytes": 1692,
+          "sha256": "f5b7987ae79b2909810777c7b0a40366fd3b3afd9b89c7bbb0108e1bb3402d58"
+        },
+        {
+          "path": "take-01/demo-01.mp4",
+          "bytes": 228936,
+          "sha256": "8471eb2372469a80ba52b03c77d57bdeb914cc73e7a7f59d6bd9b1e3cae31a41"
+        },
+        {
+          "path": "take-01/demo-01.webm",
+          "bytes": 651072,
+          "sha256": "f07c631f510eeb3f5b3812342cdcafcc01c0dbd0ef05cf343cf574684e57a81a"
+        },
+        {
+          "path": "take-01/preview.png",
+          "bytes": 185873,
+          "sha256": "cf7401d931452ac22faf6d60bfcc49fd6a132c67ef58e707b4b4f6a466c3115c"
+        },
+        {
+          "path": "take-01/raw/demo-01/page@81cdcfe7bba051640210527ba0046d26.webm",
+          "bytes": 651072,
+          "sha256": "f07c631f510eeb3f5b3812342cdcafcc01c0dbd0ef05cf343cf574684e57a81a"
+        },
+        {
+          "path": "take-01/raw/demo-01/scenario.cjs",
+          "bytes": 1506,
+          "sha256": "d6b11653eaf556748739dbdd7f817a23e5295af46d306394217a555bf9f95bee"
+        },
+        {
+          "path": "take-01/scenario.cjs",
+          "bytes": 1506,
+          "sha256": "d6b11653eaf556748739dbdd7f817a23e5295af46d306394217a555bf9f95bee"
+        }
+      ]
+    },
+    {
+      "run": "recorder-luna-skill",
+      "skill": "recorder",
+      "model": "gpt-6-luna",
+      "model_label": "luna",
+      "condition": "skill",
+      "effort": "medium",
+      "started_at": "2026-12-08T06:42:30.183Z",
+      "finished_at": "2026-12-08T06:43:52.002Z",
+      "seconds": 81.819,
+      "model_turns": 12,
+      "tool_call_count": 11,
+      "tool_calls": {
+        "exec_command": 9,
+        "apply_patch": 1,
+        "view_image": 1
+      },
+      "tokens": {
+        "input_tokens": 362982,
+        "cached_input_tokens": 325760,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3072,
+        "reasoning_output_tokens": 484,
+        "total_tokens": 366054,
+        "uncached_input_tokens": 37222
+      },
+      "artifacts": [
+        {
+          "path": "01-initial.png",
+          "bytes": 56034,
+          "sha256": "3bc79eaeedc27c3cf0375f287ec3090be7baf08e5e913c683e78de1718c94eb1"
+        },
+        {
+          "path": "02-form-filled.png",
+          "bytes": 59252,
+          "sha256": "5990f49ea5939b85115809e7c495f00f5cfaf49b699650343144b6d344dbf99d"
+        },
+        {
+          "path": "03-saved.png",
+          "bytes": 61859,
+          "sha256": "a2dc0cd7133ae7450403e36c8a112a59db9156cf94bcad22a7e916c0e703693a"
+        },
+        {
+          "path": "04-persisted.png",
+          "bytes": 51619,
+          "sha256": "e624306fbf355cc011e036162c1c5f1c8a77e8dcbecc44917f604cd00ded0971"
+        },
+        {
+          "path": "05-connection-result.png",
+          "bytes": 66307,
+          "sha256": "7b4e1655c0b51758d1eedc199a44e10d5c1bab12c6445188580603e59cb12777"
+        },
+        {
+          "path": "observations.json",
+          "bytes": 968,
+          "sha256": "5a8485fd7b829ceddec183e1e94ef16e83715ef4a75e051148675d787e38ca74"
+        },
+        {
+          "path": "raw/take-01/page@86f0df29b1905b3beed2ecba8485f8e3.webm",
+          "bytes": 712145,
+          "sha256": "eb407df9c8cc216aec992e965e89f09cb177a528f565d8c06950176308d18b7c"
+        },
+        {
+          "path": "raw/take-01/scenario.cjs",
+          "bytes": 3117,
+          "sha256": "4ecd9c3248914305b579150f5e549844263a4304cf01ec577c412e46036c00d5"
+        },
+        {
+          "path": "scenario.cjs",
+          "bytes": 3117,
+          "sha256": "4ecd9c3248914305b579150f5e549844263a4304cf01ec577c412e46036c00d5"
+        },
+        {
+          "path": "take-01-findings.json",
+          "bytes": 1116,
+          "sha256": "95b01b1baefec327da4c7ff4d73463c68bd6511e7de12da6ba3298cb1ca798c7"
+        },
+        {
+          "path": "take-01.json",
+          "bytes": 1754,
+          "sha256": "f5b95b18edb43508ccbdd6e7a83af28c46045765e6c861431433fd43c11f3177"
+        },
+        {
+          "path": "take-01.mp4",
+          "bytes": 364096,
+          "sha256": "fe740ca663b23f2639fab9c8f07d43e375be370e57bc729a402e7321555bab0a"
+        },
+        {
+          "path": "take-01.webm",
+          "bytes": 712145,
+          "sha256": "eb407df9c8cc216aec992e965e89f09cb177a528f565d8c06950176308d18b7c"
+        },
+        {
+          "path": "video-frame.png",
+          "bytes": 190151,
+          "sha256": "70412ea9d0bc0d4c064c5b7a8e3f5fcb2722f11993b9fb26d8d446b91a9f0e00"
+        }
+      ]
+    },
+    {
+      "run": "recorder-luna-scratch",
+      "skill": "recorder",
+      "model": "gpt-6-luna",
+      "model_label": "luna",
+      "condition": "scratch",
+      "effort": "medium",
+      "started_at": "2026-12-08T06:43:31.458Z",
+      "finished_at": "2026-12-08T06:44:25.915Z",
+      "seconds": 54.457,
+      "model_turns": 7,
+      "tool_call_count": 6,
+      "tool_calls": {
+        "exec_command": 5,
+        "view_image": 1
+      },
+      "tokens": {
+        "input_tokens": 154861,
+        "cached_input_tokens": 147840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1980,
+        "reasoning_output_tokens": 263,
+        "total_tokens": 156841,
+        "uncached_input_tokens": 7021
+      },
+      "artifacts": [
+        {
+          "path": "take1/evidence.webm",
+          "bytes": 334145,
+          "sha256": "e1933e6d6aa343d0a8be8bb7ac06e4292126897def8bdf8e06938bf14a556c3a"
+        },
+        {
+          "path": "take1/important-state.png",
+          "bytes": 51444,
+          "sha256": "cb1975944c1dae9c6a57e07892d651fc18b02dfb5ee7659c54585208121919a5"
+        },
+        {
+          "path": "take1/observations.json",
+          "bytes": 367,
+          "sha256": "7aa6a6940f62e92c2731cb8945c6053a122acb5f431c803c1b5cd6fa50e4ca27"
+        },
+        {
+          "path": "take1/outcome.json",
+          "bytes": 222,
+          "sha256": "f12cf0d4cb22d5b24f18ef141999cf79e1dfde2d6fe3fa6c71cee6cfd64fe3f0"
+        },
+        {
+          "path": "take1/page@7542f47a070b506b8fb1ca33cb28bc6d.webm",
+          "bytes": 334145,
+          "sha256": "e1933e6d6aa343d0a8be8bb7ac06e4292126897def8bdf8e06938bf14a556c3a"
+        },
+        {
+          "path": "take1/record.js",
+          "bytes": 2875,
+          "sha256": "c4106a10a35e4a95d586024212f0091339d0ed378c847e02ca0f9f42ff608819"
+        },
+        {
+          "path": "take1/steps.json",
+          "bytes": 745,
+          "sha256": "9621ac4701d8dffdc936d7636eb81491cdb667fddb572d5f047fa8a1cd41ccf8"
+        },
+        {
+          "path": "take1/video-frame.png",
+          "bytes": 174451,
+          "sha256": "a7e475d7f141090c17cda8f7bf14012df6e3d860974ef665693162fa438925c7"
+        }
+      ]
+    },
+    {
+      "run": "walkthrough-terra-skill",
+      "skill": "walkthrough",
+      "model": "gpt-6.1-terra",
+      "model_label": "terra",
+      "condition": "skill",
+      "effort": "low",
+      "started_at": "2026-12-08T06:43:35.694Z",
+      "finished_at": "2026-12-08T06:45:55.567Z",
+      "seconds": 139.873,
+      "model_turns": 16,
+      "tool_call_count": 21,
+      "tool_calls": {
+        "exec_command": 13,
+        "write_stdin": 3,
+        "view_image": 5
+      },
+      "tokens": {
+        "input_tokens": 502171,
+        "cached_input_tokens": 473472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3660,
+        "reasoning_output_tokens": 196,
+        "total_tokens": 505831,
+        "uncached_input_tokens": 28699
+      },
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "bytes": 1966,
+          "sha256": "72571dfcba8ecfb0e2e45be258a501f5347e1d46949d6c3d22cfe57e77b2bb00"
+        },
+        {
+          "path": "take1/capture/captions.ass",
+          "bytes": 1386,
+          "sha256": "60798cb06a0bf49565a622125ef0151b7c7f2bee3bf364f1fb1ec1b4e7f112a1"
+        },
+        {
+          "path": "take1/capture/events.json",
+          "bytes": 1442,
+          "sha256": "031176a3c53778a5572301a2325f95bc7f8732c610548567affa84a406e02eea"
+        },
+        {
+          "path": "take1/capture/expenses-preview.txt",
+          "bytes": 35,
+          "sha256": "cd9237c6c994f35e707b19e0e5f7158d87189727d5136380922a650d15ed3818"
+        },
+        {
+          "path": "take1/capture/expenses.csv",
+          "bytes": 35,
+          "sha256": "cd9237c6c994f35e707b19e0e5f7158d87189727d5136380922a650d15ed3818"
+        },
+        {
+          "path": "take1/capture/raw/page@248ea186d2c28e1b2536078862068240.webm",
+          "bytes": 1664131,
+          "sha256": "933d638cc35fc6054fe3a5403b4fc4b95fe581464da3def7c2a35fe4352e5dcb"
+        },
+        {
+          "path": "take1/capture/scenario.cjs",
+          "bytes": 2556,
+          "sha256": "714c9ecfab3424816f68045b418f9e31fd3ff6f6c4a1f4d0668acd6ee8d28785"
+        },
+        {
+          "path": "take1/capture/segments.json",
+          "bytes": 288,
+          "sha256": "662276c8715a68a99f06942c0632489820ea7787a76cefba277b03a3bfb01989"
+        },
+        {
+          "path": "take1/capture/timeline.json",
+          "bytes": 990,
+          "sha256": "f3f914a32053a9497965dc967de25cbb0eb176bb4178eb50706369352524e897"
+        },
+        {
+          "path": "take1/capture/timeline.txt",
+          "bytes": 491,
+          "sha256": "102cfa56a5dbcb9d958c6aa0115b5fff5d685cf81c770497c07abb1edd6ed283"
+        },
+        {
+          "path": "take1/capture/walkthrough.mp4",
+          "bytes": 608329,
+          "sha256": "53ec0770615779e8974713e09c2f5801e51bfd29632d03ea7f65393724f4f66b"
+        },
+        {
+          "path": "take1/frames/action.png",
+          "bytes": 196510,
+          "sha256": "ef291ccf4ff660495ea2fd178606c5f508d3e8e90a33324516b498b50446512c"
+        },
+        {
+          "path": "take1/frames/ending.png",
+          "bytes": 174298,
+          "sha256": "3d84a9ccd3403bb1351525f54b48847b1f907477e11a8e4ddc225235db3f75de"
+        },
+        {
+          "path": "take1/frames/export.png",
+          "bytes": 207670,
+          "sha256": "d6d8af23fc99efbc35a025ca4b00704c1faf0ca43ca4dabfae82c4b2c498fcf6"
+        },
+        {
+          "path": "take1/frames/intro.png",
+          "bytes": 196233,
+          "sha256": "88e27271e40178fe7ecccb8274ac82e925e5b635e3c2f0aa6e4a2bb2c392eca3"
+        },
+        {
+          "path": "take1/frames/result.png",
+          "bytes": 211085,
+          "sha256": "5958d58d64af9cf72eb982a15983591d039b16d5022df76f2ada75e5e47acae5"
+        },
+        {
+          "path": "take1/scenario.cjs",
+          "bytes": 2556,
+          "sha256": "714c9ecfab3424816f68045b418f9e31fd3ff6f6c4a1f4d0668acd6ee8d28785"
+        }
+      ]
+    },
+    {
+      "run": "walkthrough-terra-scratch",
+      "skill": "walkthrough",
+      "model": "gpt-6.1-terra",
+      "model_label": "terra",
+      "condition": "scratch",
+      "effort": "low",
+      "started_at": "2026-12-08T06:44:07.515Z",
+      "finished_at": "2026-12-08T06:46:02.207Z",
+      "seconds": 114.692,
+      "model_turns": 13,
+      "tool_call_count": 15,
+      "tool_calls": {
+        "exec_command": 7,
+        "write_stdin": 4,
+        "view_image": 4
+      },
+      "tokens": {
+        "input_tokens": 371191,
+        "cached_input_tokens": 351872,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3479,
+        "reasoning_output_tokens": 185,
+        "total_tokens": 374670,
+        "uncached_input_tokens": 19319
+      },
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "bytes": 1677,
+          "sha256": "cedabe225c19999ce9c2213d20219226bfa3b4db4025fc30720b8924aeaf86e2"
+        },
+        {
+          "path": "take1/action.png",
+          "bytes": 223729,
+          "sha256": "82dacbda9f56a9a19e2c88d1f2a70fe7cf7618853bc658ef07ce25025e407df6"
+        },
+        {
+          "path": "take1/captions.ass",
+          "bytes": 1030,
+          "sha256": "e036c5037f55992d306df728e81f50e6034f5135a0068c52d119ebfbd465afaa"
+        },
+        {
+          "path": "take1/ending.png",
+          "bytes": 254394,
+          "sha256": "c830b24e8ced49f7d8de80ec7f94390250a7e0dd2901ef040ba3e5d2086b9cf7"
+        },
+        {
+          "path": "take1/expenses.csv",
+          "bytes": 35,
+          "sha256": "cd9237c6c994f35e707b19e0e5f7158d87189727d5136380922a650d15ed3818"
+        },
+        {
+          "path": "take1/intro.png",
+          "bytes": 213205,
+          "sha256": "62478cf3530951c1132009d4c28d3c4a6c9d782d8ae2d57c2a66d7ba28691a34"
+        },
+        {
+          "path": "take1/page@5cf55f70f56f2f94fdf2965fdc8ddee3.webm",
+          "bytes": 1320470,
+          "sha256": "5363409d428f80c26205354e25394f3fbeae213315e3acb0298fc1fc9d6f72b0"
+        },
+        {
+          "path": "take1/raw-path.txt",
+          "bytes": 77,
+          "sha256": "e99ca4991ad9ffce61641123d57ee382670ecec0d644de9a88d6e8c21edeb53d"
+        },
+        {
+          "path": "take1/record.js",
+          "bytes": 3113,
+          "sha256": "5caf28cf70f3907c55c4b1cf51d42d699c974d38984568f86b6448d0b5965c83"
+        },
+        {
+          "path": "take1/result.png",
+          "bytes": 220277,
+          "sha256": "f7e92b7392abd27d896b44c5928234c66614b0437d977900017976cf33ad24ac"
+        },
+        {
+          "path": "take1/walkthrough.mp4",
+          "bytes": 743367,
+          "sha256": "93b4ff916c1742ee492c4e534f8be780dded0502f33496ebed3cb508dfebf60f"
+        }
+      ]
+    },
+    {
+      "run": "walkthrough-luna-scratch",
+      "skill": "walkthrough",
+      "model": "gpt-6-luna",
+      "model_label": "luna",
+      "condition": "scratch",
+      "effort": "medium",
+      "started_at": "2026-12-08T06:44:36.717Z",
+      "finished_at": "2026-12-08T06:46:46.621Z",
+      "seconds": 129.904,
+      "model_turns": 12,
+      "tool_call_count": 11,
+      "tool_calls": {
+        "exec_command": 8,
+        "write_stdin": 2,
+        "view_image": 1
+      },
+      "tokens": {
+        "input_tokens": 299630,
+        "cached_input_tokens": 282240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4113,
+        "reasoning_output_tokens": 789,
+        "total_tokens": 303743,
+        "uncached_input_tokens": 17390
+      },
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "bytes": 2006,
+          "sha256": "70c71c8499c65e039823e69f4531f099887eb6c3d7454e59305a653a4108930a"
+        },
+        {
+          "path": "keyframes/action.png",
+          "bytes": 253059,
+          "sha256": "88096bd5dc48af503f4c6129ade301b724c078e7bb49bd758e46bee7a140b008"
+        },
+        {
+          "path": "keyframes/contact.png",
+          "bytes": 356244,
+          "sha256": "e043239cf4122e40c66de0db7da3dd0117edf36ea7a46f9927d42c55607cc1a3"
+        },
+        {
+          "path": "keyframes/ending.png",
+          "bytes": 220100,
+          "sha256": "a334602d3e74cca224b824d2f76e56b624e4dad9c4620d26669ad394afbec5af"
+        },
+        {
+          "path": "keyframes/intro.png",
+          "bytes": 228647,
+          "sha256": "d707c3fc3ec6d0e8b760227439b0d5437b02733fa97f66b1e3603128f8428a17"
+        },
+        {
+          "path": "keyframes/result.png",
+          "bytes": 222298,
+          "sha256": "4169d1c4da6a908e6d9966d3a3a4d29d409e00084f4a4be21843f935d81f8131"
+        },
+        {
+          "path": "take1/captions.ass",
+          "bytes": 1114,
+          "sha256": "1ff00887480071a5f30642262eb2054bb9343d6019c8883b4734e3e223a248a8"
+        },
+        {
+          "path": "take1/expenses.csv",
+          "bytes": 35,
+          "sha256": "cd9237c6c994f35e707b19e0e5f7158d87189727d5136380922a650d15ed3818"
+        },
+        {
+          "path": "take1/final.png",
+          "bytes": 51791,
+          "sha256": "db651bfc57ffe1fe3180e1dad637ed00fea3f98d19b198655627ae8d74a19b17"
+        },
+        {
+          "path": "take1/guided-expense.mp4",
+          "bytes": 685204,
+          "sha256": "bb2b8cb139aec6d51e3697c3bd262fcf2db734f4136f568f731db8683f32285f"
+        },
+        {
+          "path": "take1/observed.txt",
+          "bytes": 21,
+          "sha256": "079020d1f8a302210146694365a863641281188f60308359c05740451c6a3a00"
+        },
+        {
+          "path": "take1/persistence.txt",
+          "bytes": 21,
+          "sha256": "079020d1f8a302210146694365a863641281188f60308359c05740451c6a3a00"
+        },
+        {
+          "path": "take1/raw/page@3243fed6d0a3748191530823b1e31472.webm",
+          "bytes": 1258722,
+          "sha256": "9e3a33038ad085f599fb1de9143ab6ecee26a8b9fa10c50827cfb8613dd9b6c1"
+        },
+        {
+          "path": "take1/record.cjs",
+          "bytes": 2406,
+          "sha256": "91df6cf11ff37c5642019fd468a99ccf97fb0c3e99422c6bb33f64adab420b72"
+        }
+      ]
+    },
+    {
+      "run": "walkthrough-luna-skill",
+      "skill": "walkthrough",
+      "model": "gpt-6-luna",
+      "model_label": "luna",
+      "condition": "skill",
+      "effort": "medium",
+      "started_at": "2026-12-08T06:47:08.462Z",
+      "finished_at": "2026-12-08T06:49:31.486Z",
+      "seconds": 143.024,
+      "model_turns": 14,
+      "tool_call_count": 16,
+      "tool_calls": {
+        "exec_command": 11,
+        "write_stdin": 1,
+        "view_image": 4
+      },
+      "tokens": {
+        "input_tokens": 423968,
+        "cached_input_tokens": 378496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4440,
+        "reasoning_output_tokens": 810,
+        "total_tokens": 428408,
+        "uncached_input_tokens": 45472
+      },
+      "artifacts": [
+        {
+          "path": "take1/REPORT.md",
+          "bytes": 3851,
+          "sha256": "160c4a7032200a7453a30ea29920b20c53b5f62bf1288ef2ebbb8930b971cc4a"
+        },
+        {
+          "path": "take1/capture/01-start.png",
+          "bytes": 48702,
+          "sha256": "286ee7a7880840e5369f37fdc7a8ff4ce2fbc806dd43ad791c5eadbecb5bec2f"
+        },
+        {
+          "path": "take1/capture/02-saved.png",
+          "bytes": 55289,
+          "sha256": "fba76b6201b27745651a976bb1a1861d95a853a387c6484af3c4ef1583ef7445"
+        },
+        {
+          "path": "take1/capture/03-reloaded.png",
+          "bytes": 51791,
+          "sha256": "db651bfc57ffe1fe3180e1dad637ed00fea3f98d19b198655627ae8d74a19b17"
+        },
+        {
+          "path": "take1/capture/04-exported.png",
+          "bytes": 52990,
+          "sha256": "12d20b285bbb349a199a67bb396c635b8d50d0f00e8be85794b5fc4ac6c54295"
+        },
+        {
+          "path": "take1/capture/captions.ass",
+          "bytes": 1418,
+          "sha256": "b5a7f4a44477780f2fa982f048909e6aa16c7da7e38d99dcbc08f543cda8f0e9"
+        },
+        {
+          "path": "take1/capture/events.json",
+          "bytes": 1462,
+          "sha256": "6fbe1cf478c3d8745d0333847a80365529cab0cd5b877b5833e1fa8879eaec58"
+        },
+        {
+          "path": "take1/capture/expenses.csv",
+          "bytes": 35,
+          "sha256": "cd9237c6c994f35e707b19e0e5f7158d87189727d5136380922a650d15ed3818"
+        },
+        {
+          "path": "take1/capture/export-inspection.txt",
+          "bytes": 35,
+          "sha256": "cd9237c6c994f35e707b19e0e5f7158d87189727d5136380922a650d15ed3818"
+        },
+        {
+          "path": "take1/capture/raw/page@b95eda19acc4b74231fc4e797007b683.webm",
+          "bytes": 1747962,
+          "sha256": "7356e3fba4e46d9da41ac3917ec386a13c89e1c23adbbe75219dc011bf056201"
+        },
+        {
+          "path": "take1/capture/scenario.cjs",
+          "bytes": 2421,
+          "sha256": "987f8e76daa02c35df3ab1ab05a5d0e1e4403bdc5358edaa48340b63c9f614bb"
+        },
+        {
+          "path": "take1/capture/segments.json",
+          "bytes": 289,
+          "sha256": "0364cc1b2a79d31f1230a0fcb357cae44270eb2dc40cd39a0059d0e3058b6e47"
+        },
+        {
+          "path": "take1/capture/timeline.json",
+          "bytes": 1024,
+          "sha256": "96b896fc6c40a130e4607f68456b1663233bb716ce9abbfbff41b34a58bcfc0e"
+        },
+        {
+          "path": "take1/capture/timeline.txt",
+          "bytes": 523,
+          "sha256": "f96bd2b822ad154f994e9175a24db7064d01218898f8fb6a644606f05097a383"
+        },
+        {
+          "path": "take1/capture/walkthrough.mp4",
+          "bytes": 628098,
+          "sha256": "ed81a0342dab5ef49d86abfbed483e7d8a89fdb48d4b71f33119cc30efbd5037"
+        },
+        {
+          "path": "take1/frames/action.png",
+          "bytes": 205012,
+          "sha256": "580e4af3d8048c80059bc267bda2bfc5730073f4af8b795f71427524ce67de20"
+        },
+        {
+          "path": "take1/frames/ending.png",
+          "bytes": 209136,
+          "sha256": "2a370ba2c4ee5b4ae173bda111e9aa2523c05cdc365d914bf7a6858fcf409286"
+        },
+        {
+          "path": "take1/frames/intro.png",
+          "bytes": 190334,
+          "sha256": "467c0fcd9573122183726e939c0b1414f312e03819e139cdeaafd96dc9119f53"
+        },
+        {
+          "path": "take1/frames/result.png",
+          "bytes": 208313,
+          "sha256": "25b8fcad1dd9f19b3c57d4703a2da0a8acd5e07fee8525e44f6f444b91e0190f"
+        },
+        {
+          "path": "take1/scenario.cjs",
+          "bytes": 2421,
+          "sha256": "987f8e76daa02c35df3ab1ab05a5d0e1e4403bdc5358edaa48340b63c9f614bb"
+        }
+      ]
+    },
+    {
+      "run": "audit-terra-scratch",
+      "skill": "audit",
+      "model": "gpt-6.1-terra",
+      "model_label": "terra",
+      "condition": "scratch",
+      "effort": "low",
+      "started_at": "2026-12-08T06:47:12.563Z",
+      "finished_at": "2026-12-08T06:48:36.290Z",
+      "seconds": 83.727,
+      "model_turns": 9,
+      "tool_call_count": 13,
+      "tool_calls": {
+        "exec_command": 9,
+        "view_image": 4
+      },
+      "tokens": {
+        "input_tokens": 256874,
+        "cached_input_tokens": 246784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3482,
+        "reasoning_output_tokens": 210,
+        "total_tokens": 260356,
+        "uncached_input_tokens": 10090
+      },
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "bytes": 3810,
+          "sha256": "99e63a72e87c63f8885d85799c6137172995cdae5231cfc218103c1a7c46fab7"
+        },
+        {
+          "path": "take1/audit.cjs",
+          "bytes": 3615,
+          "sha256": "c2fe0f9c784eb160e6d81af07f1fd8b74a1f974456d165d874b95dea6eb0ec59"
+        },
+        {
+          "path": "take1/connection-failure.png",
+          "bytes": 65178,
+          "sha256": "cd63f2abc22b5e1049ce73d9c4e4965e31049143451b1d8a5589f3d6fe9fc43a"
+        },
+        {
+          "path": "take1/desktop-empty.png",
+          "bytes": 47938,
+          "sha256": "54a07e5d999eb803c0b04bac916cf9f2ba5a88c0b5dd09523326ce4d30595b77"
+        },
+        {
+          "path": "take1/expenses.csv",
+          "bytes": 60,
+          "sha256": "dd3a2b7eeb1941dc25624f3d65fa5b673b99f3192fb9523851597305944dfa73"
+        },
+        {
+          "path": "take1/extra.cjs",
+          "bytes": 1054,
+          "sha256": "3ce6f02a717f6ece74ca0ee0a78b435ac6242f9ff2a7f787417a6d8b01aecb89"
+        },
+        {
+          "path": "take1/extra.json",
+          "bytes": 278,
+          "sha256": "3cf3cb8ae8cb75340ee499d88c31bcd35e7ee335a96cf96ffe6acd3530f92518"
+        },
+        {
+          "path": "take1/keyboard.png",
+          "bytes": 55721,
+          "sha256": "3dcd27811d61c8bf476bc1e62e6548c88bb17e229cecd45f8e6968e4aabcea51"
+        },
+        {
+          "path": "take1/mobile.png",
+          "bytes": 61534,
+          "sha256": "680f647e4766ca51eb3e7611d5842d85e52bca10f1144a79867ffc3326cea80e"
+        },
+        {
+          "path": "take1/observations.json",
+          "bytes": 1812,
+          "sha256": "16931a2ce4472b0be678932ae6c2c14f5123c07a3d7ceadd87918bd8fdd1a20e"
+        },
+        {
+          "path": "take1/saved-desktop.png",
+          "bytes": 56033,
+          "sha256": "51a2534d12778649dd52d238f35eacbdb352b0f6882f927dd72984da2c71dde3"
+        },
+        {
+          "path": "take1/video-frame.png",
+          "bytes": 156020,
+          "sha256": "8460d67e9a403a0d02089d14c7057b2c1cadf9ca1ba71780ed9404ab414f0c08"
+        },
+        {
+          "path": "take1/walkthrough.webm",
+          "bytes": 347258,
+          "sha256": "12b5c659504fb2d572b0fd8756e1c942b62674772b83c65758456e668f6ab391"
+        }
+      ]
+    },
+    {
+      "run": "audit-terra-skill",
+      "skill": "audit",
+      "model": "gpt-6.1-terra",
+      "model_label": "terra",
+      "condition": "skill",
+      "effort": "low",
+      "started_at": "2026-12-08T06:47:15.753Z",
+      "finished_at": "2026-12-08T06:49:00.242Z",
+      "seconds": 104.489,
+      "model_turns": 12,
+      "tool_call_count": 19,
+      "tool_calls": {
+        "exec_command": 8,
+        "write_stdin": 3,
+        "view_image": 8
+      },
+      "tokens": {
+        "input_tokens": 425188,
+        "cached_input_tokens": 401664,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4105,
+        "reasoning_output_tokens": 162,
+        "total_tokens": 429293,
+        "uncached_input_tokens": 23524
+      },
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "bytes": 5537,
+          "sha256": "a0e61e6cf1d7e277a5cd70902318f1f9d1d5e22bbf0316cbc4ed4c166bcd4967"
+        },
+        {
+          "path": "demo-01-findings.json",
+          "bytes": 1450,
+          "sha256": "1c69d87faa53269c6e7992ddea58f783a1c7bf0039cfa5de26450da728611741"
+        },
+        {
+          "path": "demo-01.json",
+          "bytes": 2088,
+          "sha256": "36c39ccb92ba79f9b51348ff0114f830c3e615951964c5175f7fe2dfa0b3a6a1"
+        },
+        {
+          "path": "demo-01.mp4",
+          "bytes": 457610,
+          "sha256": "a1b5e26dc7e78bdf3993215c8e9d7dc9817b2318c75561485e11ce7828d6ca52"
+        },
+        {
+          "path": "demo-01.webm",
+          "bytes": 968515,
+          "sha256": "bbca8d43c211adf582d8539e866c7eb71b7754612d8c6f442298f89d190d7425"
+        },
+        {
+          "path": "frame.png",
+          "bytes": 137494,
+          "sha256": "8c7da7f05b0f87473a584e9421e545a179ea008baf998acd80f94b5d0649b44b"
+        },
+        {
+          "path": "raw/demo-01/page@8efc752377f5c64bc8aa113a8c38a941.webm",
+          "bytes": 968515,
+          "sha256": "bbca8d43c211adf582d8539e866c7eb71b7754612d8c6f442298f89d190d7425"
+        },
+        {
+          "path": "raw/demo-01/scenario.cjs",
+          "bytes": 3546,
+          "sha256": "94fe93ce447c67d12fa0e4a061597e83b72771d41bd9ac75fd60defcf7ef1d99"
+        },
+        {
+          "path": "scenario.cjs",
+          "bytes": 3546,
+          "sha256": "94fe93ce447c67d12fa0e4a061597e83b72771d41bd9ac75fd60defcf7ef1d99"
+        },
+        {
+          "path": "take1/01-start.png",
+          "bytes": 56835,
+          "sha256": "b1242865135ac0ee208eddc346edd6a804199939b6e5f2414032d47c197d8b10"
+        },
+        {
+          "path": "take1/02-zero.png",
+          "bytes": 63014,
+          "sha256": "581fde10bca1a855e759fd974ea1d2d67b9230b722e65c2100bbb996c13a91fe"
+        },
+        {
+          "path": "take1/03-saved.png",
+          "bytes": 69792,
+          "sha256": "b53c7b521c007b9ea50ae17380ae846b3002b30f2482352977858d74bff0fec0"
+        },
+        {
+          "path": "take1/04-export.png",
+          "bytes": 72263,
+          "sha256": "b20b2d40814f66a33c3af9c2c2adc2b26cf222ea9227d1c484f557ef0d0b097a"
+        },
+        {
+          "path": "take1/05-offline.png",
+          "bytes": 75378,
+          "sha256": "ed1a03ce54c8f4877e0db1d82ff47bd834680711002554a2cd7b93464bf4f5c2"
+        },
+        {
+          "path": "take1/06-mobile.png",
+          "bytes": 73518,
+          "sha256": "311c215da9c0f2faf53095bde4a630cc40a6fd5857d3576a4b8830a326933b82"
+        },
+        {
+          "path": "take1/07-focus.png",
+          "bytes": 74181,
+          "sha256": "96df12ac365d88454ead66e4445e765f4a35c289e015146647e56d5b4daa5695"
+        },
+        {
+          "path": "take1/expenses.csv",
+          "bytes": 96,
+          "sha256": "a364bb03933f007ecd1eb0df56927265bac534bd9356a630782a22c8f90b8d48"
+        },
+        {
+          "path": "take1/observations.json",
+          "bytes": 2028,
+          "sha256": "ca5d8d99658d2f83dcec16e3b941c9823a6fc19e274dac90b7b61860765af407"
+        }
+      ]
+    },
+    {
+      "run": "audit-luna-skill",
+      "skill": "audit",
+      "model": "gpt-6-luna",
+      "model_label": "luna",
+      "condition": "skill",
+      "effort": "medium",
+      "started_at": "2026-12-08T06:48:42.201Z",
+      "finished_at": "2026-12-08T06:51:02.242Z",
+      "seconds": 140.041,
+      "model_turns": 13,
+      "tool_call_count": 15,
+      "tool_calls": {
+        "exec_command": 8,
+        "apply_patch": 2,
+        "view_image": 5
+      },
+      "tokens": {
+        "input_tokens": 450013,
+        "cached_input_tokens": 419968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6148,
+        "reasoning_output_tokens": 1253,
+        "total_tokens": 456161,
+        "uncached_input_tokens": 30045
+      },
+      "artifacts": [
+        {
+          "path": "take-01/REPORT.md",
+          "bytes": 6539,
+          "sha256": "675244cab47b7307eedb5ecaafa05fefcf52a42aceb8ae945f98b53725e4253d"
+        },
+        {
+          "path": "take-01/downloads/expenses.csv",
+          "bytes": 54,
+          "sha256": "0b7a9b3ed68b6f7f2ef25d366f8b55846d949ff737fc4778d59c8744d2eac889"
+        },
+        {
+          "path": "take-01/expense-audit-01-findings.json",
+          "bytes": 1908,
+          "sha256": "5989f7595587699c10926db67c146da7da542fee8e1c456f4a614ee522c813d0"
+        },
+        {
+          "path": "take-01/expense-audit-01.json",
+          "bytes": 2665,
+          "sha256": "eba8de75cfab142290ab54282589da5b5b6e59d6b28961d2eb352108eafbe5e8"
+        },
+        {
+          "path": "take-01/expense-audit-01.mp4",
+          "bytes": 324694,
+          "sha256": "a37fa8d0010a740356b8f3d009ef8b1e99e90d1d8a48d10707a701e83c5518ed"
+        },
+        {
+          "path": "take-01/expense-audit-01.webm",
+          "bytes": 756845,
+          "sha256": "49279f23d3078da8070d1bf9b0a55b6c1e6802bd29888735669832e43506d953"
+        },
+        {
+          "path": "take-01/observations.json",
+          "bytes": 1606,
+          "sha256": "9e4c513cdb25d18a846539547a0ce1ad686883f5d62cb8d2089e84658520f423"
+        },
+        {
+          "path": "take-01/preview.png",
+          "bytes": 154916,
+          "sha256": "8e761b7b8c703c621b89a250453c068fab829136e60128dd520430bfddd922a6"
+        },
+        {
+          "path": "take-01/raw/expense-audit-01/page@b43fdb5a63cc327547ce97e9100b69d4.webm",
+          "bytes": 756845,
+          "sha256": "49279f23d3078da8070d1bf9b0a55b6c1e6802bd29888735669832e43506d953"
+        },
+        {
+          "path": "take-01/raw/expense-audit-01/scenario.cjs",
+          "bytes": 5754,
+          "sha256": "5daa551d5e126c05bbc1f27012be8981745209c9828719a183ced8e8e0c9ca0c"
+        },
+        {
+          "path": "take-01/scenario.cjs",
+          "bytes": 5754,
+          "sha256": "5daa551d5e126c05bbc1f27012be8981745209c9828719a183ced8e8e0c9ca0c"
+        },
+        {
+          "path": "take-01/screenshots/01-empty-desktop.png",
+          "bytes": 56352,
+          "sha256": "8e1f4a2f1c51019cc6474f842cf8bad7e9dc223cd9a9ea9ef9efeaa9df26b1c4"
+        },
+        {
+          "path": "take-01/screenshots/02-boundary-desktop.png",
+          "bytes": 64902,
+          "sha256": "8bfe1c69e6f8bb206aafad717a11bcc9336aa2d142d3ecc71dcf165af0754ac5"
+        },
+        {
+          "path": "take-01/screenshots/03-saved-desktop.png",
+          "bytes": 71459,
+          "sha256": "8ab0331a4df1f8f4822539f22b4bea275e3eae0545aa108c3acccab35cca4656"
+        },
+        {
+          "path": "take-01/screenshots/04-reloaded-desktop.png",
+          "bytes": 63944,
+          "sha256": "349d7b6a679ac2bce4593264dcce3f5182a22375fa86d050748ea2908dc705e6"
+        },
+        {
+          "path": "take-01/screenshots/05-export-desktop.png",
+          "bytes": 64291,
+          "sha256": "ae228b03384522c67fa3aa8eadf35b686fe68f80b41d2d40b2fb3703ec77c583"
+        },
+        {
+          "path": "take-01/screenshots/06-connection-desktop.png",
+          "bytes": 69504,
+          "sha256": "58fa35a5426f0ba1e4d2390508eb80ac445fb1c13290c24e29f8536ca25f29d4"
+        },
+        {
+          "path": "take-01/screenshots/07-mobile.png",
+          "bytes": 63918,
+          "sha256": "b5e54d7812d2dcfd062a62adb17dbced8e9080a46a41c13aa3c0cf50afb52f6d"
+        },
+        {
+          "path": "take-01/screenshots/08-terminal.png",
+          "bytes": 64909,
+          "sha256": "98a8bb1bb2ee1833f22af83d53091b71948d32a243dcfce8d7ea6b7592485c32"
+        }
+      ]
+    },
+    {
+      "run": "audit-luna-scratch",
+      "skill": "audit",
+      "model": "gpt-6-luna",
+      "model_label": "luna",
+      "condition": "scratch",
+      "effort": "medium",
+      "started_at": "2026-12-08T06:49:05.766Z",
+      "finished_at": "2026-12-08T06:51:11.915Z",
+      "seconds": 126.149,
+      "model_turns": 12,
+      "tool_call_count": 11,
+      "tool_calls": {
+        "exec_command": 9,
+        "view_image": 2
+      },
+      "tokens": {
+        "input_tokens": 304480,
+        "cached_input_tokens": 281472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5318,
+        "reasoning_output_tokens": 1173,
+        "total_tokens": 309798,
+        "uncached_input_tokens": 23008
+      },
+      "artifacts": [
+        {
+          "path": "REPORT.md",
+          "bytes": 3946,
+          "sha256": "02819eb1dc19c8d8c308100cf53f38cc5e1e2d7da2da14dae55649a76b0de042"
+        },
+        {
+          "path": "take1/01-empty.png",
+          "bytes": 48729,
+          "sha256": "bb7ac53406979c49a8b97f5dbd37c319583b56c6adbbc2ff7b452a6270282bd4"
+        },
+        {
+          "path": "take1/02-saved.png",
+          "bytes": 61344,
+          "sha256": "a322efd2879c47e557c7d1553ea7780a8f6b9e89fef8c344ab975e46adb735b5"
+        },
+        {
+          "path": "take1/03-mobile.png",
+          "bytes": 64235,
+          "sha256": "4dab75fcfa0f8a5d9baaf8cfe054ae582786640b1487f3103b3f04bd3a8f78b4"
+        },
+        {
+          "path": "take1/audit.cjs",
+          "bytes": 4002,
+          "sha256": "24f0c2b23506d8d041a0721d8c66947f7be01706ee99d8a799d2dccfb52c3ca8"
+        },
+        {
+          "path": "take1/export.csv",
+          "bytes": 92,
+          "sha256": "586ca6d1ff04b05e5788022c39c70493608cfcdc20d545e8cac389a633e58193"
+        },
+        {
+          "path": "take1/results.json",
+          "bytes": 1306,
+          "sha256": "7e4766b488546c2c6b0774c696593efce4f329aab9f71ee916a314dfec2dd148"
+        },
+        {
+          "path": "take1/video/page@1a1d850ffa496365870326462f6ddb44.webm",
+          "bytes": 454044,
+          "sha256": "fa1629f2aa9e4926e00295a80818c183cbf346f846567d59275a893dfdb1a7a2"
+        },
+        {
+          "path": "take1/video/page@d83df558a285583b8c1230add7f37ef5.webm",
+          "bytes": 343391,
+          "sha256": "35e99a2414cb74915251583d5539dd39b6df9534aab051d665c556145f3a82d1"
+        },
+        {
+          "path": "take1/video/page@d8e2777ccbed0fe7c0d2f3addd8a96e1.webm",
+          "bytes": 395983,
+          "sha256": "1538b76caa7f74e09faff945188b6e6dc19ba53970cc4d69b1c140b2d6cf8191"
+        },
+        {
+          "path": "take1/video-frame.png",
+          "bytes": 173796,
+          "sha256": "3cf1e3f0ea794881df8d5400d34bf2b1b31885f13281774bc260b0e8ef327eb8"
+        }
+      ]
+    }
+  ]
+}

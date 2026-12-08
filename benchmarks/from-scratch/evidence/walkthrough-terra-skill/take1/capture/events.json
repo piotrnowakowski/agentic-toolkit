@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/take1/capture/scenario.cjs",
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.977,
+      "kind": "caption",
+      "label": "Create an expense",
+      "text": "Enter Paper supplies as the expense name and 47.35 as the amount to create this example.",
+      "tone": "step"
+    },
+    {
+      "t": 9.603,
+      "kind": "caption",
+      "label": "Save",
+      "text": "Save the expense and check the notebook displays the name and the amount with cents.",
+      "tone": "step"
+    },
+    {
+      "t": 18.167,
+      "kind": "caption",
+      "label": "Persistence verified",
+      "text": "After reloading the page, Paper supplies still appears with 47.35, confirming this local notebook retained it.",
+      "tone": "step"
+    },
+    {
+      "t": 27.03,
+      "kind": "finding",
+      "message": "CSV export differs from displayed 47.35: actual file is \"Expense,Amount\\n\\\"Paper supplies\\\",47\\n\""
+    },
+    {
+      "t": 27.053,
+      "kind": "caption",
+      "label": "Export result",
+      "text": "The downloaded CSV contains 47, not 47.35: the export loses cents even though the saved notebook displays them.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:44:10.725Z",
+  "video": "<ISOLATED_RUN>/out/take1/capture/raw/page@248ea186d2c28e1b2536078862068240.webm"
+}

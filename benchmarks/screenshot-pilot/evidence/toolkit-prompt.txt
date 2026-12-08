@@ -1,0 +1,9 @@
+RECONSTRUCTED TASK BRIEF — not a verbatim transcript export.
+
+Use a fresh gpt-6.1-terra subagent without parent conversation history or child agents. Work only in <OUTPUT>/toolkit and do not read the other arm's outputs or modify repository files. Node, Playwright at <PLAYWRIGHT_MODULE>, and headless Chromium are already available.
+
+Use <REPO>/benchmarks/screenshot-pilot/fixture/{before.html,after.html,test-output.txt}. Capture #summary before and after at viewport 1280x800 and deviceScaleFactor 2, marking #export only in the after image. Produce readable, unclipped side-by-side BEFORE/AFTER images and a terminal image with ANSI stripped. Verify #does-not-exist fails visibly within a 1000ms locator timeout without producing a new image. Use file:// fixtures, no server. Inspect pair.png and terminal.png using view_image.
+
+Save before.png, after.png, pair.png, terminal.png, runnable source/commands, commands.log, and result.json. Record UTC start/end, tool-call counts excluding functions.exec wrappers, failed commands and attempts; do not invent token usage. Include reading, authoring, execution and verification in timing. Do not fetch web resources or create a PR. These are synthetic fixtures and one pilot, not statistical proof.
+
+Arm-specific instruction: Read <REPO>/plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/SKILL.md, then use its scripts/before_after.cjs. Do not rewrite the helper. The synthetic fixture is explicitly authorized.

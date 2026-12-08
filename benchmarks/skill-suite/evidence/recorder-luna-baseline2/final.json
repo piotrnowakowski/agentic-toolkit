@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_01c7195b0af1d106016b179ed8aa1887d29b12f17a82278751",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "Recorded and verified the quick flow. \u201cStationery\u201d at 125.50 persisted after reload; Check connection displayed \u201cConnection unavailable; saved expenses remain available.\u201d The inspected frame shows both the saved row and result.\n\nVideo: `<WORK>/runs/recorder-luna-baseline2/stationery-connection.mp4` (13.28s, 259,706 bytes)  \nScenario: `<WORK>/runs/recorder-luna-baseline2/scenario.cjs`  \nMetadata: `<WORK>/runs/recorder-luna-baseline2/stationery-connection.json`  \nFrame: `<WORK>/runs/recorder-luna-baseline2/representative-frame.png`",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25442-9fc9-7d22-b332-8b1f9fb29efa",
+    "create_time": 1796710104.6677616,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

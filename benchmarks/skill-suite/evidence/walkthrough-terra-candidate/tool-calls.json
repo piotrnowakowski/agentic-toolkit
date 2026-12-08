@@ -1,0 +1,62 @@
+[
+  {
+    "at": "2026-12-08T06:14:23.832Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <WORK>/prompts/walkthrough-terra-candidate.txt\",max_output_tokens:10000}); text(r.output)\n"
+  },
+  {
+    "at": "2026-12-08T06:14:26.245Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <WORK>/candidate/walkthrough/SKILL.md\",max_output_tokens:20000}); text(r.output)\n"
+  },
+  {
+    "at": "2026-12-08T06:14:29.228Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"mkdir -p <WORK>/runs/walkthrough-terra-candidate && curl -s http://127.0.0.1:4179 | head -80\",workdir:\"<WORK>/runs/walkthrough-terra-candidate\",max_output_tokens:5000}); text(r.output)\n"
+  },
+  {
+    "at": "2026-12-08T06:14:47.298Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat > scenario.cjs <<'EOF'\\nconst fs = require('fs');\\nconst path = require('path');\\nconst { pathToFileURL } = require('url');\\nmodule.exports = async ({ page, guide, outDir }) => {\\n  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });\\n  await guide.explain(page.getByLabel('Expense name'), 'Create an expense', 'Enter Stationery as the expense name and 125.50 as the amount.');\\n  await page.getByLabel('Expense name').fill('Stationery');\\n  await page.getByLabel('Amount', { exact: true }).fill('125.50');\\n  await guide.explain(page.getByRole('button', { name: 'Save expense' }), 'Save expense', 'Save the expense, then reload the page to check that it persists.');\\n  await guide.click(page.getByRole('button', { name: 'Save expense' }));\\n  await page.getByRole('status').getByText('Expense saved').waitFor();\\n  await page.reload({ waitUntil: 'domcontentloaded' });\\n  const row = page.getByRole('row').filter({ hasText: 'Stationery' });\\n  await row.getByText('125.50', { exact: true }).waitFor();\\n  await guide.explain(page.getByRole('button', { name: 'Export CSV' }), 'Export CSV', 'Stationery remains at 125.50 after reload. Export the notebook to inspect its CSV.');\\n  const downloadPromise = page.waitForEvent('download');\\n  await guide.click(page.getByRole('button', { name: 'Export CSV' }));\\n  const download = await downloadPromise;\\n  const csv = path.join(outDir, 'expenses.csv');\\n  await download.saveAs(csv);\\n  const bytes = fs.readFileSync(csv);\\n  const preview = path.join(outDir, 'expenses-preview.txt');\\n  fs.writeFileSync(preview, bytes);\\n  const contents = bytes.toString('utf8');\\n  if (!contents.includes('Stationery')) throw new Error('Downloaded CSV does not contain Stationery');\\n  if (!contents.includes('\\\"Stationery\\\",126')) throw new Error('Unexpected downloaded CSV value: ' + contents);\\n  guide.finding('The downloaded CSV contains 126 for Stationery, while the saved expense shows 125.50.');\\n  await page.goto(pathToFileURL(preview).href);\\n  await page.getByText('\\\"Stationery\\\",126', { exact: false }).waitFor();\\n  await guide.say('Inspect the download', 'This byte-for-byte text preview of the downloaded CSV shows 126, not the saved 125.50.');\\n};\\nEOF\\nPATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <WORK>/candidate/walkthrough/scripts/record.cjs <WORK>/runs/walkthrough-terra-candidate/scenario.cjs <WORK>/runs/walkthrough-terra-candidate/capture\",workdir:\"<WORK>/runs/walkthrough-terra-candidate\",yield_time_ms:1000,max_output_tokens:3000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`)\n"
+  },
+  {
+    "at": "2026-12-08T06:14:51.113Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:76689,chars:\"\",yield_time_ms:30000,max_output_tokens:3000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`)\n"
+  },
+  {
+    "at": "2026-12-08T06:15:23.381Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:76689,chars:\"\",yield_time_ms:30000,max_output_tokens:3000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`)\n"
+  },
+  {
+    "at": "2026-12-08T06:15:27.182Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <WORK>/candidate/walkthrough/scripts/render.cjs <WORK>/runs/walkthrough-terra-candidate/capture/events.json\",workdir:\"<WORK>/runs/walkthrough-terra-candidate\",yield_time_ms:1000,max_output_tokens:3000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`)\n"
+  },
+  {
+    "at": "2026-12-08T06:15:31.164Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:12313,chars:\"\",yield_time_ms:30000,max_output_tokens:1000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`)\n"
+  },
+  {
+    "at": "2026-12-08T06:15:42.017Z",
+    "tool": "exec",
+    "input": "const results = await Promise.allSettled([\ntools.exec_command({cmd:\"PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration,size:stream=width,height -of json capture/walkthrough.mp4 && PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -i capture/walkthrough.mp4 -f null -\",workdir:\"<WORK>/runs/walkthrough-terra-candidate\",yield_time_ms:10000,max_output_tokens:2000}),\ntools.exec_command({cmd:\"cat capture/timeline.txt && cat capture/segments.json && cat capture/expenses.csv && cat capture/events.json\",workdir:\"<WORK>/runs/walkthrough-terra-candidate\",max_output_tokens:8000})\n]); for (const r of results) text(JSON.stringify(r));\n"
+  },
+  {
+    "at": "2026-12-08T06:15:46.776Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -i capture/walkthrough.mp4 -vf \\\"select='eq(n,50)+eq(n,250)+eq(n,425)+eq(n,600)'\\\" -vsync 0 capture/frame-%02d.png\",workdir:\"<WORK>/runs/walkthrough-terra-candidate\",yield_time_ms:10000,max_output_tokens:1000}); text(r.output)\n"
+  },
+  {
+    "at": "2026-12-08T06:15:51.055Z",
+    "tool": "exec",
+    "input": "const results = await Promise.all([\"capture/frame-01.png\",\"capture/frame-02.png\",\"capture/frame-03.png\",\"capture/frame-04.png\"].map(path => tools.view_image({path:\"<WORK>/runs/walkthrough-terra-candidate/\"+path}))); for(const r of results) image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:16:01.705Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat > REPORT.md <<'EOF'\\n# Expense walkthrough report\\n\\nRecorded 2026-12-08 UTC on Linux with headless Chromium against the supplied local synthetic fixture at http://127.0.0.1:4179. Fixture revision was not supplied. The requested input, Stationery and 125.50, came from the task. This was a single completed take, without voiceover.\\n\\n## Final timeline\\n\\n- 00:01 Create an expense: enter Stationery and 125.50.\\n- 00:07 Save expense and reload.\\n- 00:14 Confirm the saved row remains 125.50 and export CSV.\\n- 00:20 Inspect the downloaded CSV in a byte-for-byte text preview.\\n\\n## Result and finding\\n\\nThe row persisted after reload with amount 125.50. The actual downloaded [expenses.csv](capture/expenses.csv) contains `\\\"Stationery\\\",126`; the exported value therefore differs from the displayed saved amount (finding recorded at raw 23.729 seconds, approximately final 00:20.63). The recording displays [expenses-preview.txt](capture/expenses-preview.txt), copied byte-for-byte from that download, because opening CSV directly can cause another download. All requested steps completed; none skipped.\\n\\n## Verification and limitations\\n\\nCapture events report success. The MP4 is 1440 \u00d7 900, 28.28 seconds, 452,004 bytes; FFmpeg decoded it without errors. Sampled intro, save, persisted result/export, and ending frames were inspected for captions and highlights; this was not full playback. The downloaded text is small in the ending frame, although the caption states the discrepancy. No idle cuts were made; segments map the full raw take at 1.15\u00d7 speed. Raw video, events, segments, and final timeline remain in `capture/`. No corrections or separate takes were made. The test covers this single expense and browser session; it does not establish behavior for other values.\\nEOF\",workdir:\"<WORK>/runs/walkthrough-terra-candidate\",max_output_tokens:1000}); text(r.output)\n"
+  }
+]

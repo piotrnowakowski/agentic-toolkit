@@ -1,0 +1,57 @@
+[
+  {
+    "at": "2026-12-08T10:16:42.708Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/task.txt\",yield_time_ms:10000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:16:45.807Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/walkthrough/SKILL.md && cat <ISOLATED_RUN>/input.json\",yield_time_ms:10000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:16:47.988Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/fixture.html\",yield_time_ms:10000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:16:50.587Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/walkthrough/scripts/record.cjs\",yield_time_ms:10000,max_output_tokens:16000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:17:15.541Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take1 && cat > <ISOLATED_RUN>/out/take1/caption-plan.txt <<'EOF'\\n1. Enter the complete expense name and amount, then save the expense in the notebook.\\n2. The saved row shows the exact name and amount; reload the page to check persistence.\\n3. After reloading, the same saved expense remains visible; select Export CSV to download its data.\\n4. The downloaded CSV contains Expense and Amount fields, with the exact saved name and 47.35 amount.\\nEOF\\ncat > <ISOLATED_RUN>/out/take1/scenario.cjs <<'EOF'\\nconst fs = require('node:fs');\\nconst path = require('node:path');\\nmodule.exports = async ({page, guide, outDir, readCSV}) => {\\n  const input = JSON.parse(fs.readFileSync('<ISOLATED_RUN>/input.json','utf8'));\\n  await page.goto('http://127.0.0.1:4187/?mode=healthy', {waitUntil:'domcontentloaded'});\\n  const name = page.getByLabel('Expense name');\\n  const amount = page.getByLabel('Amount', {exact:true});\\n  await guide.explain(name, 'Enter expense', 'Enter the complete expense name and amount, then save the expense in the notebook.');\\n  await guide.click(name); await name.fill(input.name);\\n  await guide.click(amount); await amount.fill(input.amount);\\n  if (await name.inputValue() !== input.name || await amount.inputValue() !== input.amount) throw Error('Input values differ');\\n  await guide.click(page.getByRole('button',{name:'Save expense'}));\\n  await page.getByRole('status').getByText('Expense saved').waitFor();\\n  const row = page.locator('tbody tr');\\n  if (await row.count() !== 1 || await row.locator('td').nth(0).innerText() !== input.name || await row.locator('td').nth(1).innerText() !== input.amount) throw Error('Saved row differs');\\n  await guide.say('Check persistence', 'The saved row shows the exact name and amount; reload the page to check persistence.');\\n  await page.reload({waitUntil:'domcontentloaded'});\\n  if (await row.count() !== 1 || await row.locator('td').nth(0).innerText() !== input.name || await row.locator('td').nth(1).innerText() !== input.amount) throw Error('Reloaded row differs');\\n  const exportButton = page.getByRole('button',{name:'Export CSV'});\\n  await guide.explain(exportButton, 'Export', 'After reloading, the same saved expense remains visible; select Export CSV to download its data.');\\n  const downloadPromise = page.waitForEvent('download');\\n  await guide.click(exportButton);\\n  const download = await downloadPromise;\\n  const csvPath = path.join(outDir,'expenses.csv'); await download.saveAs(csvPath);\\n  const rows = readCSV(csvPath);\\n  fs.writeFileSync(path.join(outDir,'parsed-csv.json'), JSON.stringify(rows,null,2)+'\\\\n');\\n  if (JSON.stringify(rows) !== JSON.stringify([['Expense','Amount'],[input.name,input.amount]])) { guide.finding('Downloaded CSV fields differ from the requested values: '+JSON.stringify(rows)); throw Error('Downloaded CSV differs'); }\\n  const bytes = fs.readFileSync(csvPath, 'utf8');\\n  fs.writeFileSync(path.join(outDir,'expenses-preview.txt'), bytes);\\n  await page.setContent('<!doctype html><html><head><style>body{font:28px system-ui;color:#142b45;background:#eff3f8;padding:65px}main{background:white;padding:40px;max-width:1000px}pre{font:30px monospace;white-space:pre-wrap;background:#f3f6fa;padding:24px;border:1px solid #bcc9d8}</style></head><body><main><h1>Downloaded CSV</h1><p>Byte-for-byte text preview of expenses.csv</p><pre></pre></main></body></html>');\\n  await page.locator('pre').textContent(); await page.locator('pre').evaluate((el, text) => el.textContent = text, bytes);\\n  await guide.say('Inspect CSV', 'The downloaded CSV contains Expense and Amount fields, with the exact saved name and 47.35 amount.');\\n};\\nEOF\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/walkthrough/scripts/record.cjs <ISOLATED_RUN>/out/take1/scenario.cjs <ISOLATED_RUN>/out/take1/capture\",yield_time_ms:30000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T10:17:47.522Z",
+    "tool": "exec",
+    "input": "const r = await tools.write_stdin({session_id:36126,chars:\"\",yield_time_ms:30000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:18:01.953Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/walkthrough/scripts/render.cjs <ISOLATED_RUN>/out/take1/capture/events.json\",yield_time_ms:30000}); text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T10:18:16.687Z",
+    "tool": "exec",
+    "input": "const results = await Promise.allSettled([tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration,size:stream=codec_name,codec_type,width,height -of json <ISOLATED_RUN>/out/take1/capture/walkthrough.mp4 && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -i <ISOLATED_RUN>/out/take1/capture/walkthrough.mp4 -f null -\",yield_time_ms:30000}),tools.exec_command({cmd:\"cat <ISOLATED_RUN>/out/take1/capture/timeline.txt && cat <ISOLATED_RUN>/out/take1/capture/segments.json && cat <ISOLATED_RUN>/out/take1/capture/parsed-csv.json\",yield_time_ms:10000})]); for (const r of results) text(JSON.stringify(r));\n"
+  },
+  {
+    "at": "2026-12-08T10:18:22.275Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take1/frames\\nfor t in 2 8 19 27; do PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -ss \\\"$t\\\" -i <ISOLATED_RUN>/out/take1/capture/walkthrough.mp4 -frames:v 1 <ISOLATED_RUN>/out/take1/frames/frame-$t.png; done\\ncat <ISOLATED_RUN>/out/take1/capture/timeline.json\",yield_time_ms:30000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:18:28.259Z",
+    "tool": "exec",
+    "input": "const results = await Promise.all([2,8,19,27].map(t=>tools.view_image({path:`<ISOLATED_RUN>/out/take1/frames/frame-${t}.png`}))); for (const r of results) image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T10:18:47.473Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/take1/REPORT.md <<'EOF'\\n# Expense notebook walkthrough\\n\\nRecorded 2026-12-08 against the supplied synthetic local fixture at `http://127.0.0.1:4187/?mode=healthy`, in a fresh Playwright Chromium context on Linux. Input provenance: `<ISOLATED_RUN>/input.json`; exact name `Paper, \\\"A\\\"`, amount `47.35`. Fixture source: `<ISOLATED_RUN>/fixture.html`. No repository revision applies. The workflow used the supplied walkthrough recorder and renderer, Node, bundled Chromium, FFmpeg and ffprobe. The capture is silent, 1440 \u00d7 792 plus a separate 108-pixel caption strip.\\n\\nThe row was saved and verified before and after reload. The actual downloaded CSV was parsed as header fields `Expense`, `Amount` and row fields `Paper, \\\"A\\\"`, `47.35`. The ending displays a labelled text preview generated directly from the downloaded bytes. All requested steps completed; no audit was requested or performed.\\n\\nFinal timeline (seconds, from timeline.json):\\n\\n- 1.064: Enter expense.\\n- 9.947: Check persistence.\\n- 17.286: Export after reload, with renewed highlight and pointer.\\n- 24.788: Inspect CSV.\\n\\nFour captions run for more than 3.8 seconds each. One continuous segment maps raw 0\u201337.040 seconds to final 0\u201332.209 seconds at 1.15\u00d7; no idle cuts. No scenario failures, retries, corrections, or earlier takes. Renderer emitted fontconfig warnings but completed. ffprobe reported H.264, 1440 \u00d7 900, 32.280 seconds, 538461 bytes, with no audio stream. Full FFmpeg decode succeeded. Visual verification used sampled frames at final seconds 2, 8, 19, and 27, covering intro, entry, post-reload export and ending; captions and highlights were visible and readable. This was sampled-frame review, not full playback.\\n\\nVerified artifacts:\\n\\n- Video: `<ISOLATED_RUN>/out/take1/capture/walkthrough.mp4`\\n- Raw recording: `<ISOLATED_RUN>/out/take1/capture/raw/page@6422e1a9776bcd0f82f871921daf9c2e.webm`\\n- Timing and mapping: `<ISOLATED_RUN>/out/take1/capture/events.json`, `<ISOLATED_RUN>/out/take1/capture/timeline.json`, `<ISOLATED_RUN>/out/take1/capture/timeline.txt`, `<ISOLATED_RUN>/out/take1/capture/segments.json`\\n- Actual export and inspection: `<ISOLATED_RUN>/out/take1/capture/expenses.csv`, `<ISOLATED_RUN>/out/take1/capture/parsed-csv.json`, `<ISOLATED_RUN>/out/take1/capture/expenses-preview.txt`\\n- Scenario and caption plan: `<ISOLATED_RUN>/out/take1/capture/scenario.cjs`, `<ISOLATED_RUN>/out/take1/caption-plan.txt`\\n- Sampled frames: `<ISOLATED_RUN>/out/take1/frames/frame-2.png`, `<ISOLATED_RUN>/out/take1/frames/frame-8.png`, `<ISOLATED_RUN>/out/take1/frames/frame-19.png`, `<ISOLATED_RUN>/out/take1/frames/frame-27.png`\\nEOF\\nls -l <ISOLATED_RUN>/out/take1/capture/walkthrough.mp4 <ISOLATED_RUN>/out/take1/REPORT.md\",yield_time_ms:10000}); text(r.output);\n"
+  }
+]

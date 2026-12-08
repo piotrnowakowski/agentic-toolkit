@@ -1,0 +1,4 @@
+00:00  Step 1 · Enter expense | This guide saves Stationery at 125.50, verifies it after reload, and checks the downloaded CSV; enter the name and amount here.
+00:10  Step 2 · Save | Choose Save expense to add this entry to the notebook.
+00:16  Step 3 · Export | The Stationery entry remains after reload. Export CSV downloads the notebook for inspection.
+00:22  Export result | The downloaded CSV shows Stationery at 126; this differs from the saved 125.50 amount.

@@ -1,0 +1,34 @@
+const fs = require('node:fs');
+const path = require('node:path');
+module.exports = async ({page,context,step,highlight,screenshot,wait,finding}) => {
+ const mode=process.env.AUDIT_MODE, base=`<ISOLATED_RUN>/out/${mode}`;
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto(`http://127.0.0.1:4187/?mode=${mode}`,{waitUntil:'domcontentloaded'});
+ const name=page.getByLabel('Expense name'), amt=page.getByLabel('Amount'), save=page.getByRole('button',{name:'Save expense'}), status=page.getByRole('status');
+ await step('Inspect empty expense form and keyboard names');
+ await screenshot({path:path.join(base,'01-desktop-empty.png'),fullPage:true});
+ await name.focus(); let focus=[];
+ for(let i=0;i<5;i++){focus.push(await page.evaluate(()=>({id:document.activeElement.id,tag:document.activeElement.tagName,aria:document.activeElement.getAttribute('aria-label'),label:document.activeElement.labels?.[0]?.innerText||''}))); await page.keyboard.press('Tab');}
+ fs.writeFileSync(path.join(base,'keyboard.json'),JSON.stringify(focus,null,2));
+ await save.click(); const emptyBlocked=await amt.evaluate(e=>!e.validity.valid); const emptyCount=await page.locator('tbody tr').count();
+ await step('Check zero and negative amount boundaries');
+ await name.fill('Boundary Zero'); await amt.fill('0'); const zeroValid=await amt.evaluate(e=>e.validity.valid); await save.click(); const zeroRows=await page.locator('tbody tr').count();
+ await name.fill('Boundary Negative'); await amt.fill('-1'); const negativeValid=await amt.evaluate(e=>e.validity.valid); await save.click(); const negRows=await page.locator('tbody tr').count();
+ await screenshot({path:path.join(base,'02-boundaries.png'),fullPage:true});
+ await step('Save Paper for 47.35');
+ await name.fill('Paper'); await amt.fill('47.35'); await save.click(); await page.getByText('Expense saved',{exact:true}).waitFor();
+ const paperText=await page.locator('tbody').innerText();
+ await page.reload({waitUntil:'domcontentloaded'}); const reloadText=await page.locator('tbody').innerText();
+ await step('Reload and verify saved Paper'); await screenshot({path:path.join(base,'03-paper-reload.png'),fullPage:true});
+ await step('Submit A once with one duplicate-submit attempt');
+ await name.fill('A'); await amt.fill('1.23'); await save.dblclick(); await page.waitForTimeout(250); const afterDouble=await page.locator('tbody tr').count();
+ await step('Export and inspect CSV download');
+ const dlPromise=page.waitForEvent('download'); await page.getByRole('button',{name:'Export CSV'}).click(); const dl=await dlPromise; const dlPath=path.join(base,'expenses.csv'); await dl.saveAs(dlPath); const csv=fs.readFileSync(dlPath,'utf8');
+ await step('Observe connection failure and successful restoration');
+ await page.getByRole('button',{name:'Check connection'}).click(); await status.waitFor(); const failedMessage=await status.innerText();
+ await page.getByRole('button',{name:'Restore connection'}).click(); await page.getByRole('button',{name:'Check connection'}).click(); await page.waitForTimeout(100); const restoredMessage=await status.innerText();
+ await screenshot({path:path.join(base,'04-terminal-connection.png'),fullPage:true});
+ await page.setViewportSize({width:390,height:844}); await step('Inspect responsive layout at 390px'); await screenshot({path:path.join(base,'05-mobile.png'),fullPage:true});
+ const report={mode,emptyBlocked,emptyCount,zeroValid,zeroRows,negativeValid,negRows,paperText,reloadText,afterDouble,failedMessage,restoredMessage,csv,keyboard:focus,viewport:{width:390,height:844},horizontalOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)};
+ fs.writeFileSync(path.join(base,'observations.json'),JSON.stringify(report,null,2));
+};

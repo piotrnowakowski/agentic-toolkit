@@ -1,0 +1,9 @@
+{
+  "kind": "recorder",
+  "first_partial_exit_2": true,
+  "second_partial_exit_2": true,
+  "entrypoint_snapshot_exact": true,
+  "first_snapshot_unchanged_after_edit_and_retry": true,
+  "second_snapshot_matches_edited_source": true,
+  "both_videos_preserved": true
+}

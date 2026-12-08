@@ -1,0 +1,237 @@
+[
+  {
+    "label": "initial",
+    "rows": [],
+    "status": "",
+    "valid": false,
+    "validation": "Please fill out this field."
+  },
+  {
+    "label": "empty submit",
+    "rows": [],
+    "status": "",
+    "valid": false,
+    "validation": "Please fill out this field.",
+    "titleValidity": "Please fill out this field."
+  },
+  {
+    "label": "boundary 0",
+    "rows": [],
+    "status": "",
+    "valid": false,
+    "validation": "Value must be greater than or equal to 0.01.",
+    "before": {
+      "valid": false,
+      "message": "Value must be greater than or equal to 0.01."
+    }
+  },
+  {
+    "label": "boundary -1",
+    "rows": [],
+    "status": "",
+    "valid": false,
+    "validation": "Value must be greater than or equal to 0.01.",
+    "before": {
+      "valid": false,
+      "message": "Value must be greater than or equal to 0.01."
+    }
+  },
+  {
+    "label": "valid before submit",
+    "rows": [],
+    "status": "",
+    "valid": true,
+    "validation": ""
+  },
+  {
+    "label": "after double click",
+    "rows": [
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ],
+    "status": "Expense saved",
+    "valid": false,
+    "validation": "Please fill out this field."
+  },
+  {
+    "label": "reload",
+    "rows": [
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ],
+    "status": "",
+    "valid": false,
+    "validation": "Please fill out this field."
+  },
+  {
+    "label": "download parsed",
+    "rows": [
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ],
+    "status": "",
+    "valid": false,
+    "validation": "Please fill out this field.",
+    "csv": [
+      [
+        "Expense",
+        "Amount"
+      ],
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ]
+  },
+  {
+    "label": "connection failure",
+    "rows": [
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ],
+    "status": "Connection unavailable; saved expenses remain available",
+    "valid": false,
+    "validation": "Please fill out this field."
+  },
+  {
+    "label": "connection restored and checked",
+    "rows": [
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ],
+    "status": "Connected",
+    "valid": false,
+    "validation": "Please fill out this field."
+  },
+  {
+    "label": "tab 1",
+    "focus": {
+      "tag": "INPUT",
+      "id": "title",
+      "text": "",
+      "outline": "solid"
+    }
+  },
+  {
+    "label": "tab 2",
+    "focus": {
+      "tag": "INPUT",
+      "id": "amount",
+      "text": "",
+      "outline": "solid"
+    }
+  },
+  {
+    "label": "tab 3",
+    "focus": {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Save expense",
+      "outline": "solid"
+    }
+  },
+  {
+    "label": "tab 4",
+    "focus": {
+      "tag": "BUTTON",
+      "id": "export",
+      "text": "Export CSV",
+      "outline": "solid"
+    }
+  },
+  {
+    "label": "tab 5",
+    "focus": {
+      "tag": "BUTTON",
+      "id": "check",
+      "text": "Check connection",
+      "outline": "solid"
+    }
+  },
+  {
+    "label": "tab 6",
+    "focus": {
+      "tag": "BUTTON",
+      "id": "restore",
+      "text": "Restore connection",
+      "outline": "solid"
+    }
+  },
+  {
+    "label": "tab 7",
+    "focus": {
+      "tag": "BUTTON",
+      "id": "edge",
+      "text": "Boundary action",
+      "outline": "solid"
+    }
+  },
+  {
+    "label": "names",
+    "rows": [
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ],
+    "status": "",
+    "valid": false,
+    "validation": "Please fill out this field.",
+    "names": [
+      {
+        "id": "title",
+        "name": "Expense name"
+      },
+      {
+        "id": "amount",
+        "name": "Amount"
+      },
+      {
+        "id": "",
+        "name": "Save expense"
+      },
+      {
+        "id": "export",
+        "name": "Export CSV"
+      },
+      {
+        "id": "check",
+        "name": "Check connection"
+      },
+      {
+        "id": "restore",
+        "name": "Restore connection"
+      },
+      {
+        "id": "edge",
+        "name": "Boundary action"
+      }
+    ]
+  },
+  {
+    "label": "mobile",
+    "rows": [
+      [
+        "Paper, \"A\"",
+        "47.35"
+      ]
+    ],
+    "status": "",
+    "valid": false,
+    "validation": "Please fill out this field.",
+    "dimensions": {
+      "viewport": 390,
+      "scroll": 390
+    }
+  }
+]

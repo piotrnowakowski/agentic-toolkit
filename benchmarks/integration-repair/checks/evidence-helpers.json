@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "checks": [
+    "crop-edge: all four red edges present and crop dimensions retained",
+    "all-crop-edges: all four red edges present and crop dimensions retained",
+    "viewport-edges: all four red edges present and crop dimensions retained",
+    "center: all four red edges present and crop dimensions retained",
+    "scrolled: all four red edges present and crop dimensions retained",
+    "Partially cropped target rejected",
+    "Missing target rejected",
+    "Clean full-page mobile screenshot preserves app overlay, hides recorder overlays, restores after success/failure/reload",
+    "Scenario completes with nonempty WebM and unmodified overlay styles"
+  ],
+  "output": "/tmp/evidence-helpers-dbTBJu"
+}

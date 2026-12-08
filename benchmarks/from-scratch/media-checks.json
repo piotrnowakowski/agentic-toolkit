@@ -1,0 +1,386 @@
+[
+  {
+    "run": "recorder-terra-scratch",
+    "video": "take-1/page@f80a8ef9782dadbadb3c58370fd435e9.webm",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "10.080000",
+        "size": "444588"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  },
+  {
+    "run": "recorder-terra-skill",
+    "video": "take-01/demo-01.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "11.280000",
+        "size": "228936"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  },
+  {
+    "run": "recorder-luna-skill",
+    "video": "take-01.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "9.520000",
+        "size": "364096"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  },
+  {
+    "run": "recorder-luna-scratch",
+    "video": "take1/evidence.webm",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "6.800000",
+        "size": "334145"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  },
+  {
+    "run": "walkthrough-terra-skill",
+    "video": "take1/capture/walkthrough.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "format": {
+        "duration": "32.400000",
+        "size": "608329"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": [
+      {
+        "path": "take1/capture/captions.ass",
+        "lines": [
+          {
+            "start": 0.85,
+            "end": 8.35,
+            "duration": 7.5,
+            "text": "Create an expense  |  Enter Paper supplies as the expense name and 47.35 as the amount to create this example."
+          },
+          {
+            "start": 8.35,
+            "end": 15.8,
+            "duration": 7.45,
+            "text": "Save  |  Save the expense and check the notebook displays the name and the amount with cents."
+          },
+          {
+            "start": 15.8,
+            "end": 23.52,
+            "duration": 7.72,
+            "text": "Persistence verified  |  After reloading the page, Paper supplies still appears with 47.35, confirming this local notebook retained it."
+          },
+          {
+            "start": 23.52,
+            "end": 32.35,
+            "duration": 8.83,
+            "text": "Export result  |  The downloaded CSV contains 47, not 47.35: the export loses cents even though the saved notebook displays them."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "walkthrough-terra-scratch",
+    "video": "take1/walkthrough.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "format": {
+        "duration": "26.000000",
+        "size": "743367"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": [
+      {
+        "path": "take1/captions.ass",
+        "lines": [
+          {
+            "start": 0.0,
+            "end": 5.5,
+            "duration": 5.5,
+            "text": "Start in the expense notebook and prepare to record a new purchase."
+          },
+          {
+            "start": 5.5,
+            "end": 13.0,
+            "duration": 7.5,
+            "text": "Enter Paper supplies and 47.35, then save the expense in the notebook."
+          },
+          {
+            "start": 13.0,
+            "end": 19.5,
+            "duration": 6.5,
+            "text": "Reload the page and confirm Paper supplies still appears with the amount 47.35."
+          },
+          {
+            "start": 19.5,
+            "end": 26.0,
+            "duration": 6.5,
+            "text": "Export and inspect the CSV: the downloaded amount is 47, losing the cents entered."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "walkthrough-luna-scratch",
+    "video": "take1/guided-expense.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "format": {
+        "duration": "25.960000",
+        "size": "685204"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": [
+      {
+        "path": "take1/captions.ass",
+        "lines": [
+          {
+            "start": 0.0,
+            "end": 5.0,
+            "duration": 5.0,
+            "text": "Expense notebook \u2014 add an item, confirm it survives reload, then export the saved record as CSV."
+          },
+          {
+            "start": 5.0,
+            "end": 11.5,
+            "duration": 6.5,
+            "text": "Enter \u201cPaper supplies\u201d and 47.35, then save. The notebook should show the exact cents amount."
+          },
+          {
+            "start": 11.5,
+            "end": 17.0,
+            "duration": 5.5,
+            "text": "Reload the page and verify that Paper supplies remains listed at 47.35."
+          },
+          {
+            "start": 17.0,
+            "end": 25.96,
+            "duration": 8.96,
+            "text": "Exported CSV contains \u201cPaper supplies\u201d,47 \u2014 it rounds away the 35 cents shown in the app."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "walkthrough-luna-skill",
+    "video": "take1/capture/walkthrough.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "format": {
+        "duration": "33.160000",
+        "size": "628098"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": [
+      {
+        "path": "take1/capture/captions.ass",
+        "lines": [
+          {
+            "start": 0.3,
+            "end": 8.19,
+            "duration": 7.89,
+            "text": "Overview  |  This walkthrough adds Paper supplies, reloads to check it persisted, then exports and inspects the downloaded CSV."
+          },
+          {
+            "start": 8.19,
+            "end": 16.93,
+            "duration": 8.74,
+            "text": "Step 1 \u00b7 Save expense  |  Enter Paper supplies and 47.35, then choose Save expense to add this item to the notebook."
+          },
+          {
+            "start": 16.93,
+            "end": 24.49,
+            "duration": 7.56,
+            "text": "Step 2 \u00b7 Export CSV  |  After reload, Paper supplies still shows 47.35; choose Export CSV to download the saved notebook."
+          },
+          {
+            "start": 24.49,
+            "end": 33.08,
+            "duration": 8.59,
+            "text": "Result \u00b7 Inspect the CSV  |  The downloaded CSV contains Paper supplies,47; it rounds 47.35 to 47, so cents are lost in this export."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run": "audit-terra-scratch",
+    "video": "take1/walkthrough.webm",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 800
+        }
+      ],
+      "format": {
+        "duration": "4.240000",
+        "size": "347258"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  },
+  {
+    "run": "audit-terra-skill",
+    "video": "demo-01.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "13.640000",
+        "size": "457610"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  },
+  {
+    "run": "audit-luna-skill",
+    "video": "take-01/expense-audit-01.mp4",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "format": {
+        "duration": "10.600000",
+        "size": "324694"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  },
+  {
+    "run": "audit-luna-scratch",
+    "video": "take1/video/page@d8e2777ccbed0fe7c0d2f3addd8a96e1.webm",
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 900
+        }
+      ],
+      "format": {
+        "duration": "3.640000",
+        "size": "395983"
+      }
+    },
+    "full_decode_exit": 0,
+    "decode_stderr": "",
+    "captions": []
+  }
+]

@@ -1,0 +1,5 @@
+00:00  Welcome | This guide adds a stationery expense, checks it after reload, then exports and inspects the CSV.
+00:07  Step 1 · Enter expense | Enter Stationery and 125.50 in the expense fields; the amount includes cents.
+00:13  Step 2 · Save | Choose Save expense to add this entry to the notebook.
+00:20  Step 3 · Export | The Stationery entry remains after reload. Export CSV downloads the notebook for inspection.
+00:27  Export result | The downloaded CSV shows Stationery at 126; this differs from the saved 125.50 amount.

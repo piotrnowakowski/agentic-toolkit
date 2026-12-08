@@ -1,0 +1,49 @@
+{
+  "recorderVersion": "1.3.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4179/",
+  "webm": "<WORK>/runs/recorder-luna-candidate/stationery-connection.webm",
+  "mp4": "<WORK>/runs/recorder-luna-candidate/stationery-connection.mp4",
+  "video": "<WORK>/runs/recorder-luna-candidate/stationery-connection.mp4",
+  "rawVideo": "<WORK>/runs/recorder-luna-candidate/raw/stationery-connection/page@8fa4a0deca759983924dfd31481cca1e.webm",
+  "metadata": "<WORK>/runs/recorder-luna-candidate/stationery-connection.json",
+  "findingsFile": "<WORK>/runs/recorder-luna-candidate/stationery-connection-findings.json",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T06:13:35.697Z",
+  "finishedAt": "2026-12-08T06:13:48.537Z",
+  "elapsed": "00:12",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Create Stationery for 125.50"
+    },
+    {
+      "at": "00:03",
+      "message": "Reload and verify the saved expense"
+    },
+    {
+      "at": "00:04",
+      "message": "Check connection and show its result"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:05",
+      "type": "requestfailed",
+      "method": "GET",
+      "url": "http://127.0.0.1:4179/offline",
+      "message": "net::ERR_EMPTY_RESPONSE"
+    },
+    {
+      "at": "00:05",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: net::ERR_EMPTY_RESPONSE"
+    }
+  ],
+  "findings": []
+}

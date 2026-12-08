@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 1.235,
+      "kind": "caption",
+      "label": "Step 1 · Enter an expense",
+      "text": "Enter Stationery and 125.50 to create a sample expense.",
+      "tone": "step"
+    },
+    {
+      "t": 7.375,
+      "kind": "caption",
+      "label": "Step 2 · Save",
+      "text": "Select Save expense, then check the saved amount in the table.",
+      "tone": "step"
+    },
+    {
+      "t": 15.267,
+      "kind": "caption",
+      "label": "Step 3 · Verify persistence",
+      "text": "After reloading, Stationery still appears with the amount 125.50.",
+      "tone": "step"
+    },
+    {
+      "t": 21.918,
+      "kind": "finding",
+      "message": "The downloaded CSV contains Stationery,126 while the saved table shows 125.50."
+    },
+    {
+      "t": 22.128,
+      "kind": "caption",
+      "label": "Step 4 · Inspect the CSV",
+      "text": "The downloaded CSV contains 126 for Stationery: cents were rounded in the export.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:00:13.876Z",
+  "video": "<WORK>/runs/walkthrough-terra-original/capture/raw/page@e6e90e203118d4f90b123bee1e81841b.webm"
+}

@@ -1,0 +1,4 @@
+00:01  Create an expense | Enter Stationery as the expense name and 125.50 as the amount.
+00:07  Save expense | Save the expense, then reload the page to check that it persists.
+00:14  Export CSV | Stationery remains at 125.50 after reload. Export the notebook to inspect its CSV.
+00:20  Inspect the download | This byte-for-byte text preview of the downloaded CSV shows 126, not the saved 125.50.

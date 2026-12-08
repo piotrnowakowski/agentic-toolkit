@@ -1,0 +1,34 @@
+[
+  {
+    "t": 1.0208695652173914,
+    "kind": "caption",
+    "label": "Create an expense",
+    "text": "Enter Stationery as the expense name and 125.50 as the amount.",
+    "tone": "step",
+    "rawTime": 1.174
+  },
+  {
+    "t": 7.002608695652175,
+    "kind": "caption",
+    "label": "Save expense",
+    "text": "Save the expense, then reload the page to check that it persists.",
+    "tone": "step",
+    "rawTime": 8.053
+  },
+  {
+    "t": 14.049565217391306,
+    "kind": "caption",
+    "label": "Export CSV",
+    "text": "Stationery remains at 125.50 after reload. Export the notebook to inspect its CSV.",
+    "tone": "step",
+    "rawTime": 16.157
+  },
+  {
+    "t": 20.802608695652175,
+    "kind": "caption",
+    "label": "Inspect the download",
+    "text": "This byte-for-byte text preview of the downloaded CSV shows 126, not the saved 125.50.",
+    "tone": "step",
+    "rawTime": 23.923
+  }
+]

@@ -6,7 +6,7 @@ const process = require("node:process");
 const { spawnSync } = require("node:child_process");
 const { createRequire } = require("node:module");
 
-const RECORDER_VERSION = "1.2.0";
+const RECORDER_VERSION = "1.4.0";
 const FINDING_CATEGORIES = new Set([
   "needs-work",
   "crashed-or-broke",
@@ -39,6 +39,7 @@ function parseArgs(argv) {
     else if (arg === "--headed") args.headed = true;
     else if (arg === "--headless") args.headed = false;
     else if (arg === "--no-mp4") args.makeMp4 = false;
+    else if (arg === "--summary") args.summary = true;
     else if (arg === "--help" || arg === "-h") args.help = true;
     else throw new Error(`Unknown argument: ${arg}`);
   }
@@ -53,7 +54,7 @@ Usage:
   node record_demo.cjs --url http://localhost:3000 --name app-home --headless
 
 Options:
-  --script <path>      CommonJS module exporting async ({ page, step, highlight, wait, finding }) => {}
+  --script <path>      CommonJS module exporting async ({ page, step, highlight, screenshot, wait, finding }) => {}
   --url <url>          Simple recording target when no script is supplied
   --wait-for <url>     Wait until this URL answers (<500) before launching the browser
   --wait-timeout-ms <ms>  Readiness timeout for --wait-for, default 120000
@@ -63,6 +64,7 @@ Options:
   --height <px>        Viewport/video height, default 720
   --headed             Show the browser window, default (falls back to headless without a display)
   --headless           Run headless
+  --summary            Compact stdout; full evidence remains in the JSON files
 
 Environment:
   PLAYWRIGHT_CHROMIUM_EXECUTABLE / CHROME_PATH  Browser binary; else /usr/bin/chromium, chromium-browser, google-chrome
@@ -191,6 +193,7 @@ async function banner(page, message) {
       if (!node) {
         node = document.createElement("div");
         node.setAttribute("data-demo-recorder-banner", "true");
+        node.setAttribute("data-demo-recorder-overlay", "banner");
         Object.assign(node.style, {
           position: "fixed",
           left: "24px",
@@ -223,6 +226,7 @@ async function highlight(page, locator, options = {}) {
     "highlight",
     page.evaluate(({ x, y, width, height }) => {
       const ring = document.createElement("div");
+      ring.setAttribute("data-demo-recorder-overlay", "highlight");
       Object.assign(ring.style, {
         position: "fixed",
         left: `${x - 6}px`,
@@ -245,6 +249,21 @@ async function highlight(page, locator, options = {}) {
   ).catch(() => {});
 
   await page.waitForTimeout(options.holdMs ?? 700);
+}
+
+// A still used as audit evidence should show the app, not recording captions.
+// A temporary stylesheet also covers overlays added during the capture. The
+// element handle prevents cleanup from removing anything on a later document.
+async function screenshot(page, options = {}) {
+  const style = await page.addStyleTag({
+    content: "[data-demo-recorder-overlay] { visibility: hidden !important; }",
+  });
+  try {
+    return await page.screenshot(options);
+  } finally {
+    await style.evaluate((node) => node.remove()).catch(() => {});
+    await style.dispose();
+  }
 }
 
 function safeName(name) {
@@ -284,6 +303,8 @@ function sanitizeUrl(value) {
     const parsed = new URL(value);
     parsed.search = "";
     parsed.hash = "";
+    parsed.username = "";
+    parsed.password = "";
     return parsed.toString();
   } catch {
     return sanitizeText(value);
@@ -327,7 +348,7 @@ function convertToMp4(webmPath, mp4Path) {
     [
       "-v",
       "error",
-      "-y",
+      "-n",
       "-i",
       webmPath,
       "-c:v",
@@ -346,7 +367,10 @@ function convertToMp4(webmPath, mp4Path) {
     ],
     { stdio: "inherit" },
   );
-  return result.status === 0 && fs.existsSync(mp4Path);
+  const ok = result.status === 0 && fs.existsSync(mp4Path);
+  // A failed conversion is not a deliverable MP4. Preserve the source WebM.
+  if (!ok) fs.rmSync(mp4Path, { force: true });
+  return ok;
 }
 
 async function main() {
@@ -368,23 +392,25 @@ async function main() {
   const outputDir = args.outputDir
     ? path.resolve(process.cwd(), args.outputDir)
     : defaultOutputDir(process.cwd());
-  const rawDir = path.join(outputDir, "raw");
   const name = safeName(args.name);
+  const rawDir = path.join(outputDir, "raw", name);
   const finalWebm = path.join(outputDir, `${name}.webm`);
   const finalMp4 = path.join(outputDir, `${name}.mp4`);
   const metadataPath = path.join(outputDir, `${name}.json`);
   const findingsPath = path.join(outputDir, `${name}-findings.json`);
+  const scenarioSnapshot = args.script ? path.join(rawDir, "scenario.cjs") : null;
   const startedAtMs = Date.now();
   const steps = [];
   const observations = [];
   const findings = [];
 
-  await fsp.rm(rawDir, { recursive: true, force: true }).catch(() => {});
-  await fsp.mkdir(rawDir, { recursive: true });
-  await fsp.rm(finalWebm, { force: true }).catch(() => {});
-  await fsp.rm(finalMp4, { force: true }).catch(() => {});
-  await fsp.rm(metadataPath, { force: true }).catch(() => {});
-  await fsp.rm(findingsPath, { force: true }).catch(() => {});
+  for (const artifact of [finalWebm, finalMp4, metadataPath, findingsPath, scenarioSnapshot].filter(Boolean)) {
+    if (fs.existsSync(artifact)) throw new Error(`Take already exists: ${artifact}. Choose a new --name or --output-dir.`);
+  }
+  await fsp.mkdir(path.dirname(rawDir), { recursive: true });
+  // Exclusive creation also prevents two simultaneous runs taking the same name.
+  await fsp.mkdir(rawDir);
+  if (scenarioSnapshot) await fsp.copyFile(path.resolve(args.script), scenarioSnapshot, fs.constants.COPYFILE_EXCL);
 
   if (args.headed && !hasDisplay()) {
     console.error("No WAYLAND_DISPLAY/DISPLAY; recording headless.");
@@ -444,6 +470,14 @@ async function main() {
     });
   });
 
+  page.on("requestfailed", (request) => {
+    recordObservation("requestfailed", {
+      method: request.method(),
+      url: sanitizeUrl(request.url()),
+      message: request.failure()?.errorText || "Request failed",
+    });
+  });
+
   const helpers = {
     page,
     context,
@@ -462,6 +496,7 @@ async function main() {
       await page.waitForTimeout(350);
     },
     highlight: (locator, options) => highlight(page, locator, options),
+    screenshot: (options) => screenshot(page, options),
     finding: (category, message, details = null) => {
       const safeCategory = FINDING_CATEGORIES.has(category)
         ? category
@@ -543,6 +578,7 @@ async function main() {
     rawVideo: raw.fullPath,
     metadata: metadataPath,
     findingsFile: findingsPath,
+    scenarioSnapshot,
     width: args.width,
     height: args.height,
     headed: args.headed,
@@ -550,7 +586,18 @@ async function main() {
     ...evidence,
   };
   await fsp.writeFile(metadataPath, `${JSON.stringify(metadata, null, 2)}\n`);
-  console.log(JSON.stringify(metadata, null, 2));
+  const summary = {
+    recorderVersion: RECORDER_VERSION, ok: metadata.ok, error: metadata.error,
+    video: finalVideo, metadata: metadataPath, findingsFile: findingsPath,
+    elapsed: metadata.elapsed, width: args.width, height: args.height,
+    counts: { steps: steps.length, observations: observations.length, findings: findings.length },
+    observationTypes: observations.reduce((counts, item) => {
+      counts[item.type] = (counts[item.type] || 0) + 1; return counts;
+    }, {}),
+    findings: findings.slice(0, 10),
+    evidenceNote: "Read the JSON files for technical observations or findings beyond the first 10; ok describes scenario completion, not product correctness.",
+  };
+  console.log(JSON.stringify(args.summary ? summary : metadata, null, 2));
 
   if (error) {
     process.exitCode = 2;

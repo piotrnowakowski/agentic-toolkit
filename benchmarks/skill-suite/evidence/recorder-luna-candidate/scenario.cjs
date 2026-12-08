@@ -1,0 +1,20 @@
+module.exports = async ({ page, step, highlight, wait }) => {
+  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });
+  await step('Create Stationery for 125.50');
+  await page.getByLabel('Expense name').fill('Stationery');
+  await page.getByLabel('Amount').fill('125.50');
+  const save = page.getByRole('button', { name: /add|save/i });
+  await highlight(save);
+  await save.click();
+  await page.getByRole('row').filter({ hasText: 'Stationery' }).getByText('125.50', { exact: true }).waitFor();
+  await wait(900);
+  await step('Reload and verify the saved expense');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('row').filter({ hasText: 'Stationery' }).getByText('125.50', { exact: true }).waitFor();
+  await wait(900);
+  await step('Check connection and show its result');
+  const check = page.getByRole('button', { name: 'Check connection', exact: true });
+  await highlight(check);
+  await check.click();
+  await wait(1800);
+};

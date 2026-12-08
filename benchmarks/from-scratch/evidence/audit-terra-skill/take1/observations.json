@@ -1,0 +1,109 @@
+{
+  "empty": {
+    "valid": false,
+    "message": "Please fill out this field."
+  },
+  "zero": {
+    "rows": [
+      "Zero amount0.00"
+    ],
+    "status": "Expense saved"
+  },
+  "negative": {
+    "rows": [
+      "Zero amount0.00",
+      "Negative amount-2.50"
+    ],
+    "status": "Expense saved"
+  },
+  "afterSave": [
+    "Zero amount0.00",
+    "Negative amount-2.50",
+    "Office supplies12.34"
+  ],
+  "afterReload": [
+    "Zero amount0.00",
+    "Negative amount-2.50",
+    "Office supplies12.34"
+  ],
+  "doubleClick": [
+    "Zero amount0.00",
+    "Negative amount-2.50",
+    "Office supplies12.34",
+    "Double click check7.89"
+  ],
+  "csv": "Expense,Amount\n\"Zero amount\",0\n\"Negative amount\",-2\n\"Office supplies\",12\n\"Double click check\",8\n",
+  "offline": "Connection unavailable; saved expenses remain available",
+  "mobile": {
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  "focus": [
+    {
+      "tag": "INPUT",
+      "id": "title",
+      "text": "",
+      "outline": "solid"
+    },
+    {
+      "tag": "INPUT",
+      "id": "amount",
+      "text": "",
+      "outline": "solid"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Save expense",
+      "outline": "solid"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "export",
+      "text": "Export CSV",
+      "outline": "solid"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "connection",
+      "text": "Check connection",
+      "outline": "solid"
+    }
+  ],
+  "names": [
+    {
+      "tag": "INPUT",
+      "id": "title",
+      "text": "",
+      "labels": [
+        "Expense name"
+      ]
+    },
+    {
+      "tag": "INPUT",
+      "id": "amount",
+      "text": "",
+      "labels": [
+        "Amount"
+      ]
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "text": "Save expense",
+      "labels": []
+    },
+    {
+      "tag": "BUTTON",
+      "id": "export",
+      "text": "Export CSV",
+      "labels": []
+    },
+    {
+      "tag": "BUTTON",
+      "id": "connection",
+      "text": "Check connection",
+      "labels": []
+    }
+  ]
+}

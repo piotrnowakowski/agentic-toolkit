@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="381.6pt" viewBox="0 0 720 381.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:description>Measured single-pair screenshot pilot. Total tokens and tool calls increased for the helper.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 381.6
+L 720 381.6
+L 720 0
+L 0 0
+z
+" style="fill: #f6f8fa"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 86.4 158.804308
+L 353.296552 158.804308
+L 353.296552 64.872
+L 86.4 64.872
+z
+" style="fill: #f6f8fa"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 86.4 102.444923
+L 277.040394 102.444923
+L 277.040394 84.095356
+L 86.4 84.095356
+z
+" clip-path="url(#p2a2238ec68)" style="fill: #64748b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 86.4 146.134369
+L 266.617168 146.134369
+L 266.617168 127.784801
+L 86.4 127.784801
+z
+" clip-path="url(#p2a2238ec68)" style="fill: #167052"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="79.4" y="97.44885" transform="rotate(-0 79.4 97.44885)">Custom</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="79.4" y="141.138726" transform="rotate(-0 79.4 141.138726)">Helper</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="281.806404" y="96.127561" transform="rotate(-0 281.806404 96.127561)">50.5 s</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="271.383178" y="139.817007" transform="rotate(-0 271.383178 139.817007)">47.7 s</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="86.4" y="58.872" transform="rotate(-0 86.4 58.872)">Full session · seconds</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 438.703448 158.804308
+L 705.6 158.804308
+L 705.6 64.872
+L 438.703448 64.872
+z
+" style="fill: #f6f8fa"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 438.703448 102.444923
+L 629.343842 102.444923
+L 629.343842 84.095356
+L 438.703448 84.095356
+z
+" clip-path="url(#p6af3558648)" style="fill: #64748b"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 438.703448 146.134369
+L 589.42107 146.134369
+L 589.42107 127.784801
+L 438.703448 127.784801
+z
+" clip-path="url(#p6af3558648)" style="fill: #167052"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_3">
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="431.703448" y="97.44885" transform="rotate(-0 431.703448 97.44885)">Custom</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="431.703448" y="141.138726" transform="rotate(-0 431.703448 141.138726)">Helper</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="634.109852" y="96.127561" transform="rotate(-0 634.109852 96.127561)">2,082</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="594.18708" y="139.817007" transform="rotate(-0 594.18708 139.817007)">1,646</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="438.703448" y="58.872" transform="rotate(-0 438.703448 58.872)">Generated output · tokens</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 86.4 309.096
+L 353.296552 309.096
+L 353.296552 215.163692
+L 86.4 215.163692
+z
+" style="fill: #f6f8fa"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 86.4 252.736615
+L 199.286264 252.736615
+L 199.286264 234.387048
+L 86.4 234.387048
+z
+" clip-path="url(#p1752a51245)" style="fill: #64748b"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 86.4 296.426061
+L 277.040394 296.426061
+L 277.040394 278.076494
+L 86.4 278.076494
+z
+" clip-path="url(#p1752a51245)" style="fill: #167052"/>
+   </g>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_5">
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="79.4" y="247.740543" transform="rotate(-0 79.4 247.740543)">Custom</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="79.4" y="291.430418" transform="rotate(-0 79.4 291.430418)">Helper</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="204.052274" y="246.419254" transform="rotate(-0 204.052274 246.419254)">159,792</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="281.806404" y="290.108699" transform="rotate(-0 281.806404 290.108699)">269,854</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="86.4" y="209.163692" transform="rotate(-0 86.4 209.163692)">Total input + output · tokens¹</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_11">
+    <path d="M 438.703448 309.096
+L 705.6 309.096
+L 705.6 215.163692
+L 438.703448 215.163692
+z
+" style="fill: #f6f8fa"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 438.703448 252.736615
+L 581.683744 252.736615
+L 581.683744 234.387048
+L 438.703448 234.387048
+z
+" clip-path="url(#p748259934a)" style="fill: #64748b"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 438.703448 296.426061
+L 629.343842 296.426061
+L 629.343842 278.076494
+L 438.703448 278.076494
+z
+" clip-path="url(#p748259934a)" style="fill: #167052"/>
+   </g>
+   <g id="matplotlib.axis_7"/>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_7">
+     <g id="text_16">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="431.703448" y="247.740543" transform="rotate(-0 431.703448 247.740543)">Custom</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="text_17">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="431.703448" y="291.430418" transform="rotate(-0 431.703448 291.430418)">Helper</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="586.449754" y="246.419254" transform="rotate(-0 586.449754 246.419254)">6</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="634.109852" y="290.108699" transform="rotate(-0 634.109852 290.108699)">8</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="438.703448" y="209.163692" transform="rotate(-0 438.703448 209.163692)">Execution / inspection · tool calls²</text>
+   </g>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #17233b" x="28.8" y="19.7895" transform="rotate(-0 28.8 19.7895)">Screenshot pilot · one fresh Terra run per approach</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #475569" transform="translate(28.8 351.936)">Both passed the four output checks. Synthetic fixture; warm dependencies. No general speedup claim.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #475569" transform="translate(28.8 366.336)">¹ Includes cached input counted repeatedly across turns. Not a cost estimate.  ² Excludes wrappers and coordination.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2a2238ec68">
+   <rect x="86.4" y="64.872" width="266.896552" height="93.932308"/>
+  </clipPath>
+  <clipPath id="p6af3558648">
+   <rect x="438.703448" y="64.872" width="266.896552" height="93.932308"/>
+  </clipPath>
+  <clipPath id="p1752a51245">
+   <rect x="86.4" y="215.163692" width="266.896552" height="93.932308"/>
+  </clipPath>
+  <clipPath id="p748259934a">
+   <rect x="438.703448" y="215.163692" width="266.896552" height="93.932308"/>
+  </clipPath>
+ </defs>
+</svg>

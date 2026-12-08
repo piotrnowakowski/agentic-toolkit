@@ -1,0 +1,52 @@
+[
+  {
+    "path": "events.json",
+    "bytes": 527,
+    "sha256": "646dbe45a8c595554c6fe79e8e18e866abebd0813e4f938dd846de89ef5ef27b"
+  },
+  {
+    "path": "timeline.txt",
+    "bytes": 86,
+    "sha256": "b213f119426eb0ff43fec8be9215950ef5635258902178e548ebba08221fba36"
+  },
+  {
+    "path": "timeline.json",
+    "bytes": 213,
+    "sha256": "7f1fa37150cb088f0d7272c8aa2eeca9cd83e60f971eec45c0ed9148c23d84f6"
+  },
+  {
+    "path": "sample.csv",
+    "bytes": 23,
+    "sha256": "a518f2275286a13383746b1e1d5fc072d9ce416abeaa11617fab4634046e30dc"
+  },
+  {
+    "path": "scenario.cjs",
+    "bytes": 1240,
+    "sha256": "b45e1dbf356f1f708d224399b66cdb2f8e9c4a478670968da9a342e1b3f75f45"
+  },
+  {
+    "path": "segments.json",
+    "bytes": 281,
+    "sha256": "790c19aae22f89552ad4c078d7794f7f33ba7236b3e97b0dcaf8a8902a9bda6a"
+  },
+  {
+    "path": "walkthrough.mp4",
+    "bytes": 24875,
+    "sha256": "465e1d7e8a883b6857568db65a7b3334f0c257b2ec36bfbc29efadd9ebc10a23"
+  },
+  {
+    "path": "captions.ass",
+    "bytes": 699,
+    "sha256": "05dd88cbb54280c74b2e1b5d243dcf08ab563fe319a26b39e149f7472a296b28"
+  },
+  {
+    "path": "after-reload.png",
+    "bytes": 7480,
+    "sha256": "3ea5923bfd431d3edc849688e7c05387b2b19d184e83551607b8f9ed8d3a6074"
+  },
+  {
+    "path": "raw/page@99528a1de6300f215a4355b10e709be8.webm",
+    "bytes": 25621,
+    "sha256": "3afe4475d17857f95f9455d7de55597293f37575a558ae6cc04372a1bfcfd84c"
+  }
+]

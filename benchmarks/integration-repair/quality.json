@@ -1,0 +1,65 @@
+{
+  "scope": "Parent review of synthetic Linux evidence; original agent reports remain uncorrected receipts.",
+  "runs": [
+    {
+      "run": "walkthrough-terra",
+      "accepted": false,
+      "note": "Exact name/export correct, but default plain-text CSV preview was too small; replaced with readable labelled preview in r2."
+    },
+    {
+      "run": "walkthrough-luna",
+      "accepted": false,
+      "note": "First take failed on a raw CSV substring comparison; repair shortened the requested name to Paper. Preserved both takes. Inline input was ambiguous."
+    },
+    {
+      "run": "recorder-terra",
+      "accepted": true,
+      "note": "Exact quoted name and cents survive reload; actual failure then Connected; clean mobile capture and complete crop outline; matching inspected video."
+    },
+    {
+      "run": "recorder-luna",
+      "accepted": false,
+      "note": "Recorded Paper instead of the complete quoted name; initial inline input was ambiguous. Other evidence checks passed; rerun uses input.json."
+    },
+    {
+      "run": "audit-terra",
+      "accepted": false,
+      "note": "Interpreted the inline input as separate Paper and A records; reported genuine boundary/export failures and observed recovery. Supplemental takes retained."
+    },
+    {
+      "run": "audit-luna",
+      "accepted": false,
+      "note": "Interpreted the inline input as separate Paper and A records; parsed exports and observed recovery correctly. Rerun uses input.json."
+    },
+    {
+      "run": "walkthrough-luna-r2",
+      "accepted": true,
+      "note": "One take; complete quoted name, parsed downloaded CSV, four readable captions, pointer/highlights after reload, matching fully decoded MP4 and inspected frames."
+    },
+    {
+      "run": "walkthrough-terra-r2",
+      "accepted": true,
+      "note": "One take; exact quoted name, parsed CSV, readable labelled download preview, four timed captions, navigation aids after reload and matching decoded MP4."
+    },
+    {
+      "run": "recorder-luna-r2",
+      "accepted": true,
+      "note": "One take; exact input and reload, actual 503 then successful recheck, clean mobile screenshot and full four-edge mark, matching inspected MP4."
+    },
+    {
+      "run": "audit-terra-r2",
+      "accepted": true,
+      "note": "Two successful takes, four committed records. Correct independent verdicts, exact parsed CSV values, observed recovery, clean mobile captures, inspected matching videos. Duplicate-click feedback qualified."
+    },
+    {
+      "run": "audit-luna-r2",
+      "accepted": false,
+      "note": "Correct final product findings, but seven writes exceeded the six-write limit. Undefined variable then duplicate declaration caused retries; all failed media/snapshots retained. Agent disclosed breach. Archived snapshots preserve executed code even though authoring files were repaired."
+    },
+    {
+      "run": "audit-luna-r3",
+      "accepted": true,
+      "note": "Two successful takes, four committed records, no retries. Syntax preflight used; exact quoted name, parsed healthy/broken CSV, actual recovery, clean stills, correct independent verdicts and matching inspected videos. Mobile evidence covers the empty layout only. Minor report wording says dollars although fixture specifies no currency; numeric finding is verified."
+    }
+  ]
+}
