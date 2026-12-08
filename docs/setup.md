@@ -60,6 +60,10 @@ claude plugin update pre-pr-qa-toolkit@agentic-toolkit
 
 Repeat the plugin command for each plugin you use, then start a new conversation.
 
+## PR creation skill
+
+Starting with QA plugin 0.5.5, `pr-creation` ships in `pre-pr-qa-toolkit`. If you kept a personal copy (for example `~/.codex/skills/pr-creation` or `~/.claude/skills/pr-creation`), remove it after updating so the agent does not load two skills with the same name.
+
 ## Project-specific skills moved out of the QA plugin
 
 Starting with QA plugin 0.5.4, CityCatalyst demos, Climate Advisor dependency checks and OEF workflows are in the separate `citycatalyst-toolkit` plugin. Install it only if you use those projects. Update the QA plugin and restart the agent to stop loading its older bundled copies; skill names inside the new project plugin are unchanged. The inventory launcher accepts `--recorder` for the installed QA recorder path, since plugin cache directories may differ.

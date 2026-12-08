@@ -25,6 +25,7 @@
 
 # Videos and images in GitHub PRs
 
+- With `pre-pr-qa-toolkit` installed, follow its `pr-creation` skill when creating a PR or editing its description.
 - Upload with the GitHub CLI's `--attach` flag (gh 2.101+), which works on `gh pr edit` and `gh pr create`. It produces `https://github.com/user-attachments/assets/...` URLs that play inline. Never commit media to the repo or to an "assets" branch, and do not use a browser to upload.
 - Write the whole body to `body.md` (outside the repo diff, or git-ignored). Put each `![](./demo.mp4)` alone in its own paragraph, with blank lines before and after. Then run from the folder that holds the files: `gh pr edit <n> --body-file body.md --attach ./demo.mp4 --attach ./other.mp4`. gh uploads each file and rewrites its reference. A reference that shares a line with other text becomes a plain link, not a player.
 - Once uploaded, a bare `https://github.com/user-attachments/assets/...` URL on its own line also plays. Reuse it instead of uploading again.
