@@ -17,7 +17,7 @@ Use `gh` CLI as the source of truth. Do not use the GitHub connector unless `gh`
 
    Verify the active host/account is logged in and has `repo` access; include `workflow` scope when CI or workflow checks may be inspected. If auth is missing or scopes are insufficient, ask the user to run `gh auth login`, then retry.
 
-2. In sandboxed environments that support network escalation, run every `gh` command with elevated network access. If `gh auth status` is blocked by sandboxing, rerun it with `sandbox_permissions=require_escalated`. If the current environment forbids escalation, run normally and clearly report any network/auth failure.
+2. In sandboxed environments that support network escalation, run every `gh` command with elevated network access. If `gh auth status` is blocked by sandboxing, rerun it with escalated network access (Codex: `sandbox_permissions=require_escalated`; Claude Code: the Bash tool's sandbox override, or ask the user to allow `gh`). If the current environment forbids escalation, run normally and clearly report any network/auth failure.
 
 3. From the repository root on the branch under review, run this skill's bundled script:
 

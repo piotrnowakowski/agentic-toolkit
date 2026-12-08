@@ -108,5 +108,5 @@ Cost guardrails to put in the brief: tell the agent to keep a running cost log (
 ## Session settings to recommend
 
 - Run the agent (Claude Code or Codex) **from the project folder** so it can see the repos, assets and song.
-- Use Opus at high or xhigh effort. The ClaudeAnimationBase author found that higher reasoning effort gives more extravagant, detailed scenes.
+- Use the strongest model at high reasoning effort: Claude Code with Opus at high or xhigh effort, or Codex at high reasoning effort. The ClaudeAnimationBase author found that higher reasoning effort gives more extravagant, detailed scenes.
 - Tell the agent it may use subagents (where supported) to build chapters in parallel. PDoomVideo did this, with `ANIMATION_GUIDE.md` as the shared brief for the subagents.

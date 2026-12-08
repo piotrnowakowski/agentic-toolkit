@@ -13,7 +13,7 @@ Use one explicit absolute artifact root for every command and file; a command’
 
 ## Load once and scope
 
-An explicit real-browser audit request authorizes local browser testing. Use the user's chosen browser; otherwise use `browser-demo-recorder`'s Playwright Chromium workflow. Load that skill for the final recorded journey and `product-design:audit` for screenshot-first UX, design, interaction, responsive and accessibility review. If Product Design is unavailable, state the missing required dependency; do not silently downgrade the audit. Announce selected supporting skills. Reuse their captured observations in **one** report; do not repeat the same browser journey solely to satisfy multiple templates.
+An explicit real-browser audit request authorizes local browser testing. Use the user's chosen browser; otherwise use `browser-demo-recorder`'s Playwright Chromium workflow. Load that skill for the final recorded journey and a design-review skill for screenshot-first UX, design, interaction, responsive and accessibility review: in Codex `product-design:audit` (Product Design plugin); in Claude Code `design:design-critique` plus `design:accessibility-review` (Design plugin). If no design-review skill is available, state the missing required dependency; do not silently downgrade the audit. Announce selected supporting skills. Reuse their captured observations in **one** report; do not repeat the same browser journey solely to satisfy multiple templates.
 
 `expect-browser-testing` is optional only when an independent pass is useful/available; bound it so a failed attempt does not block the primary audit. Load PDF/DOCX skills only for those actual exports. Inspect downloaded files, not just download events.
 

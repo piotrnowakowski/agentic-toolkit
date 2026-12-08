@@ -1,6 +1,6 @@
 {
   "name": "citycatalyst-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Optional CityCatalyst inventory demos, deployed-feature checks, Climate Advisor dependency verification and connected OEF workflows. Requires pre-pr-qa-toolkit for browser recording.",
   "author": {
     "name": "Piotr Nowakowski",

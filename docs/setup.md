@@ -41,7 +41,7 @@ Codex reads `~/.codex/AGENTS.md`; the second line makes Claude Code import the s
 
 ## Prerequisites
 
-- Install the Product Design plugin. `pre-pr-feature-audit` requires `product-design:audit` on every run.
+- Install a design-review plugin. `pre-pr-feature-audit` needs one on every run: Codex `product-design:audit` (Product Design plugin); Claude Code `design:design-critique` and `design:accessibility-review` (Design plugin).
 - PDF and Documents skills are required when the tested feature exports PDF or DOCX files.
 - Playwright comes from the target workspace or the shared cache above. FFmpeg is optional for `browser-demo-recorder` but required for MP4 output in the video plugins.
 - Browser logins, credentials, application data, and local services are not included in this repository.

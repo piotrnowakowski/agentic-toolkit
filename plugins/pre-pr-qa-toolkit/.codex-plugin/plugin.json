@@ -1,6 +1,6 @@
 {
   "name": "pre-pr-qa-toolkit",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "description": "Verified browser recordings, adversarial break tests, PR creation with inline evidence, GitHub-review triage and stacked-PR splits, UI/UX and frontend guidance, and prompt authoring.",
   "author": {
     "name": "Piotr Nowakowski",
