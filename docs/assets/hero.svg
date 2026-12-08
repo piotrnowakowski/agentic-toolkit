@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+<title id="title">Agentic Toolkit</title><desc id="desc">Reusable workflows for browser evidence, QA and video. Define the task, reuse the tools, inspect the output.</desc>
+<rect width="960" height="320" rx="24" fill="#101e2b"/>
+<g fill="none" stroke="#263c4b"><path d="M640 0v320M720 0v320M800 0v320M880 0v320M600 80h360M600 160h360M600 240h360"/></g>
+<text x="48" y="57" fill="#83dbb0" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">SKILLS + SCRIPTS + EVIDENCE</text>
+<text x="46" y="127" fill="#f2f7fa" font-family="Arial,sans-serif" font-size="54" font-weight="700">Agentic Toolkit</text>
+<text x="48" y="170" fill="#b7c8d4" font-family="Arial,sans-serif" font-size="22">Reusable workflows. Inspectable outputs.</text>
+<rect x="48" y="223" width="236" height="43" rx="10" fill="#213748"/><text x="68" y="251" fill="#edf5fa" font-family="Arial,sans-serif" font-size="17">Codex + Claude Code</text>
+<rect x="304" y="223" width="132" height="43" rx="10" fill="#213748"/><text x="324" y="251" fill="#edf5fa" font-family="Arial,sans-serif" font-size="17">Linux first</text>
+<g font-family="Arial,sans-serif"><rect x="665" y="53" width="237" height="58" rx="12" fill="#213748" stroke="#385466"/><text x="685" y="89" fill="#e9f2f8" font-size="18">01  Define the task</text><path d="M783 112v20" stroke="#83dbb0" stroke-width="2"/><rect x="665" y="133" width="237" height="58" rx="12" fill="#213748" stroke="#385466"/><text x="685" y="169" fill="#e9f2f8" font-size="18">02  Reuse the tools</text><path d="M783 192v20" stroke="#83dbb0" stroke-width="2"/><rect x="665" y="213" width="237" height="58" rx="12" fill="#1a493b" stroke="#83dbb0"/><text x="685" y="249" fill="#ccf5df" font-size="18">03  Inspect the output</text></g>
+</svg>

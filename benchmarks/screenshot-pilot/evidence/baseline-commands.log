@@ -1,0 +1,15 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ; mkdir -p OUTPUT; ls -la FIXTURE; cat FIXTURE/test-output.txt
+$ cat FIXTURE/{before,after}.html
+$ node <OUTPUT>/baseline/capture.js
+Created before.png, after.png, pair.png, terminal.png
+
+$ node capture.js --missing (expected failure)
+locator.waitFor: Timeout 1000ms exceeded.
+Call log:
+[2m  - waiting for locator('#does-not-exist') to be visible[22m
+
+    at capture (<OUTPUT>/baseline/capture.js:16:22)
+    at async <OUTPUT>/baseline/capture.js:22:7
+Exit status: 1
+$ view_image pair.png and terminal.png
+$ python3: write commands.log and result.json

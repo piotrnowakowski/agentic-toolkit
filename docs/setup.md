@@ -1,0 +1,63 @@
+# Setup and agent defaults
+
+Run the commands below from a clone of this repository.
+
+## Linux setup (Omarchy and Fedora)
+
+Browser helpers prefer a system Chromium when one is installed. If none is found, Playwright can use its installed browser. They look at `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, then `CHROME_PATH`, then `/usr/bin/chromium` (Omarchy), `/usr/bin/chromium-browser` (Fedora) and Google Chrome. The screenshot and recording helpers look for Playwright in the workspace, `PLAYWRIGHT_MODULE`, or the shared cache. If it is missing, install it once with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --prefix "${XDG_CACHE_HOME:-$HOME/.cache}/agent-tools/playwright" playwright` (omit the skip variable and run Playwright’s browser installer if you do not have system Chromium). Recording runs headless, so it needs no display and does not touch the Hyprland desktop.
+
+FFmpeg encodes with `libx264 -preset veryfast` by default; set `FFMPEG_X264_PRESET` (for example `medium`) for smaller final files.
+
+```bash
+# Omarchy / Arch
+sudo pacman -S --needed chromium ffmpeg python github-cli jq git
+mise use -g node@lts
+
+# Fedora (FFmpeg with libx264 comes from RPM Fusion; ffmpeg-free lacks it)
+sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+sudo dnf install chromium nodejs python3 gh jq git
+```
+
+## Global agent defaults
+
+[`agent-defaults/AGENTS.md`](../agent-defaults/AGENTS.md) holds the working rules for Codex and Claude Code on Linux: shell use, subagents, git worktrees, PR media and before/after evidence. It is the Linux version of the rules used on the Windows workstation, without the Windows-only parts (PowerShell, junctions, console code pages). A plugin cannot install global instructions, so copy the file once from a clone of this repository:
+
+```bash
+mkdir -p ~/.codex ~/.claude
+[ -e ~/.codex/AGENTS.md ] || cp agent-defaults/AGENTS.md ~/.codex/AGENTS.md
+grep -qxF '@../.codex/AGENTS.md' ~/.claude/CLAUDE.md 2>/dev/null || echo '@../.codex/AGENTS.md' >> ~/.claude/CLAUDE.md
+```
+
+Codex reads `~/.codex/AGENTS.md`; the second line makes Claude Code import the same file. If `~/.codex/AGENTS.md` already exists, the copy is skipped: merge the sections by hand.
+
+## Prerequisites
+
+- Install the Product Design plugin. `pre-pr-feature-audit` requires `product-design:audit` on every run.
+- PDF and Documents skills are required when the tested feature exports PDF or DOCX files.
+- Playwright comes from the target workspace or the shared cache above. FFmpeg is optional for `browser-demo-recorder` but required for MP4 output in the video plugins.
+- Browser logins, credentials, application data, and local services are not included in this repository.
+- OEF MCP is an account-scoped Codex connector. Connect it in Codex before using `oef-mcp`; this repository intentionally contains no connector endpoint, credentials, or copied organizational data.
+
+
+## Updating
+
+```bash
+codex plugin marketplace upgrade agentic-toolkit
+codex plugin add pre-pr-qa-toolkit@agentic-toolkit
+
+claude plugin marketplace update agentic-toolkit
+claude plugin update pre-pr-qa-toolkit@agentic-toolkit
+```
+
+Repeat the plugin command for each plugin you use, then start a new conversation.
+
+## Migrating from Piotr Codex Toolkit
+
+The repository and marketplace identifier are now `agentic-toolkit`; skill and plugin names are unchanged. Remove the old marketplace registration, then follow the [installation steps](../README.md#install). Reinstall your chosen plugins under `@agentic-toolkit`. If the old plugin entries remain, remove those entries in your client to avoid loading duplicate skills.
+
+```bash
+codex plugin marketplace remove piotr-codex-toolkit
+# Or, for Claude Code:
+claude plugin marketplace remove piotr-codex-toolkit
+```

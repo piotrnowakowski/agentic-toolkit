@@ -29,16 +29,16 @@ Brief style: @donaldjewkes. P(doom) video and animation base: @other__reality / 
 
 ## Install
 
-Published in the [piotr-codex-toolkit](https://github.com/piotrnowakowski/piotr-codex-toolkit) marketplace, which works for both agents.
+Published in the [agentic-toolkit](https://github.com/piotrnowakowski/agentic-toolkit) marketplace, which works for both agents.
 
 ```bash
 # Codex
-codex plugin marketplace add piotrnowakowski/piotr-codex-toolkit
-codex plugin add video-studio@piotr-codex-toolkit
+codex plugin marketplace add piotrnowakowski/agentic-toolkit
+codex plugin add video-studio@agentic-toolkit
 
 # Claude Code
-claude plugin marketplace add piotrnowakowski/piotr-codex-toolkit
-claude plugin install video-studio@piotr-codex-toolkit
+claude plugin marketplace add piotrnowakowski/agentic-toolkit
+claude plugin install video-studio@agentic-toolkit
 ```
 
 Then start a new session. For the HyperFrames engine, also install the HyperFrames plugin (see Engines above).
@@ -48,6 +48,6 @@ Then start a new session. For the HyperFrames engine, also install the HyperFram
 Bump `version` in **both** `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`, push, then:
 
 ```bash
-codex plugin marketplace upgrade piotr-codex-toolkit && codex plugin add video-studio@piotr-codex-toolkit
-claude plugin marketplace update piotr-codex-toolkit && claude plugin update video-studio@piotr-codex-toolkit
+codex plugin marketplace upgrade agentic-toolkit && codex plugin add video-studio@agentic-toolkit
+claude plugin marketplace update agentic-toolkit && claude plugin update video-studio@agentic-toolkit
 ```

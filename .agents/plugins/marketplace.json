@@ -1,7 +1,7 @@
 {
-  "name": "piotr-codex-toolkit",
+  "name": "agentic-toolkit",
   "interface": {
-    "displayName": "Piotr Codex Toolkit"
+    "displayName": "Agentic Toolkit"
   },
   "plugins": [
     {

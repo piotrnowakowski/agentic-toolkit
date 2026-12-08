@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "single-pair synthetic pilot",
+  "date": "2026-12-08",
+  "toolkit_commit": "ef135f237e019109f82ccb707e0e64b86b083a32",
+  "environment": {
+    "node": "v22.21.1",
+    "playwright": "1.63.0",
+    "platform": "linux",
+    "arch": "x64",
+    "dependencies": "warm",
+    "scheduling": "overlapping runs, shared host"
+  },
+  "runs": [
+    {
+      "arm": "baseline",
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "low",
+      "session_started_at": "2026-12-08T04:11:17.820Z",
+      "final_answer_at": "2026-12-08T04:12:08.282Z",
+      "session_elapsed_seconds": 50.462,
+      "execution_and_inspection_calls": {
+        "exec_command": 4,
+        "view_image": 2
+      },
+      "execution_and_inspection_call_count": 6,
+      "coordination_calls": {},
+      "tokens": {
+        "input_tokens": 157710,
+        "cached_input_tokens": 121600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2082,
+        "reasoning_output_tokens": 151,
+        "total_tokens": 159792
+      },
+      "authored_source": {
+        "filename": "capture.js",
+        "nonempty_lines": 36,
+        "bytes": 2662
+      },
+      "quality": {
+        "cropped_pair": true,
+        "after_marked": true,
+        "terminal_ansi_removed": true,
+        "missing_selector_rejected": true
+      }
+    },
+    {
+      "arm": "toolkit",
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "low",
+      "session_started_at": "2026-12-08T04:11:30.563Z",
+      "final_answer_at": "2026-12-08T04:12:18.266Z",
+      "session_elapsed_seconds": 47.703,
+      "execution_and_inspection_calls": {
+        "exec_command": 4,
+        "write_stdin": 2,
+        "view_image": 2
+      },
+      "execution_and_inspection_call_count": 8,
+      "coordination_calls": {
+        "send_message": 1
+      },
+      "tokens": {
+        "input_tokens": 268208,
+        "cached_input_tokens": 226688,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1646,
+        "reasoning_output_tokens": 97,
+        "total_tokens": 269854
+      },
+      "authored_source": {
+        "filename": "run.sh",
+        "nonempty_lines": 20,
+        "bytes": 1175
+      },
+      "quality": {
+        "cropped_pair": true,
+        "after_marked": true,
+        "terminal_ansi_removed": true,
+        "missing_selector_rejected": true
+      }
+    }
+  ]
+}

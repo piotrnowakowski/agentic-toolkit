@@ -1,0 +1,14 @@
+{
+  "source": "Codex harness token_count event",
+  "timestamp": "2026-12-08T04:12:08.311Z",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "total_token_usage": {
+    "input_tokens": 157710,
+    "cached_input_tokens": 121600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2082,
+    "reasoning_output_tokens": 151,
+    "total_tokens": 159792
+  }
+}

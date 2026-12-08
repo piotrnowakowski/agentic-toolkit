@@ -6,8 +6,8 @@
     "name": "Piotr Nowakowski",
     "url": "https://github.com/piotrnowakowski"
   },
-  "homepage": "https://github.com/piotrnowakowski/piotr-codex-toolkit/tree/main/plugins/pre-pr-qa-toolkit",
-  "repository": "https://github.com/piotrnowakowski/piotr-codex-toolkit",
+  "homepage": "https://github.com/piotrnowakowski/agentic-toolkit/tree/main/plugins/pre-pr-qa-toolkit",
+  "repository": "https://github.com/piotrnowakowski/agentic-toolkit",
   "keywords": [
     "browser-testing",
     "pre-pr",

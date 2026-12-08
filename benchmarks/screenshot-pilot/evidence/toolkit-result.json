@@ -1,0 +1,44 @@
+{
+  "start_utc": "2026-12-08T04:11:35Z",
+  "end_utc": "2026-12-08T04:12:10Z",
+  "elapsed_seconds": 35.0,
+  "timing_scope": "Skill and helper reading, command authoring, execution, and visual verification; warm dependencies excluded.",
+  "tool_calls": {
+    "exec_command": 4,
+    "write_stdin": 2,
+    "view_image": 2,
+    "total": 8
+  },
+  "attempts": {
+    "workflow_runs": 1,
+    "capture_before": 1,
+    "capture_after": 1,
+    "pair": 1,
+    "text": 1,
+    "missing_selector": 1
+  },
+  "failed_commands": [
+    {
+      "command": "shot --mark #does-not-exist --timeout 1000",
+      "expected": true,
+      "result": "nonzero exit, visible error, no image"
+    }
+  ],
+  "files_authored": [
+    "run.sh",
+    "commands.log",
+    "before.png",
+    "after.png",
+    "pair.png",
+    "terminal.png",
+    "result.json"
+  ],
+  "verification": {
+    "pair": "Visually inspected: readable labels, aligned full cards, red outline around after export button, no clipping. Fixture identifies itself as synthetic.",
+    "terminal": "Visually inspected: readable three lines with ANSI escapes stripped.",
+    "missing_selector": "Expected failure visibly reported and no image produced."
+  },
+  "quality_failures": [],
+  "synthetic": true,
+  "token_usage": null
+}
