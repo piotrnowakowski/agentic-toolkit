@@ -29,7 +29,7 @@ Start a new conversation after installing. The OEF workflow also requires the co
 | [Dependency verification](skills/dependabot-check/SKILL.md) | CityCatalyst Climate Advisor branch and QA recorder |
 | [OEF MCP](skills/oef-mcp/SKILL.md) | Connected OEF MCP app |
 
-The inventory launcher is a Linux/Bash workflow. Locate `browser-demo-recorder` in the installed QA plugin and pass its script path explicitly:
+The inventory launcher is a Bash workflow: Linux, or Git Bash on Windows. Locate `browser-demo-recorder` in the installed QA plugin and pass its script path explicitly:
 
 ```bash
 bash "<inventory-skill-dir>/scripts/run_demo.sh" --repo-root "<CityCatalyst-checkout>" --recorder "<browser-demo-recorder-dir>/scripts/record_demo.cjs"

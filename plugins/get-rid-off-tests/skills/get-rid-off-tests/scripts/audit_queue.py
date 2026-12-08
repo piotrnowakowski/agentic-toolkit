@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
 import tempfile
 
 
@@ -240,6 +241,7 @@ def main():
                 output = report(state)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(2, f"{error}\n")
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows defaults to the ANSI code page for redirected output.
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 

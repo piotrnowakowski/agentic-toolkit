@@ -69,9 +69,9 @@ Start a new conversation, then ask for one of the workflows above. To install an
 | Platform | Source guidance | Execution evidence |
 | --- | --- | --- |
 | Linux | Updated shared skills and Bash examples | Screenshot, recorder, walkthrough and audit trials; synthetic fixtures and bundled helpers |
-| Windows | Updated shared screenshot/recorder/walkthrough commands and PowerShell exit handling; audit uses the recorder guidance | **Not runtime-tested on Windows**. The Linux/Windows [CI template](docs/ci/README.md) is ready; publishing it was blocked by the GitHub connection's missing `workflow` permission. |
+| Windows | Updated shared screenshot/recorder/walkthrough commands and PowerShell exit handling; audit uses the recorder guidance | Windows 11 (Git Bash + PowerShell 7) run on 2026-12-08: motion-video full render, video-studio preflight and contact sheet, CityCatalyst launcher app start/stop and packaging check, stacked-PR verifier and test-audit queue. Screenshot/recorder/walkthrough helpers **not yet runtime-tested on Windows**. The Linux/Windows [CI template](docs/ci/README.md) is ready; publishing it was blocked by the GitHub connection's missing `workflow` permission. |
 
-These statements concern repository source. Installed skill copies on other machines have not been verified or synchronized. Global agent defaults remain Linux-specific. See [setup and updates](docs/setup.md).
+These statements concern repository source. Installed skill copies on other machines have not been verified or synchronized. Global agent defaults ship in Linux and Windows variants. See [setup and updates](docs/setup.md).
 
 ## Choose a plugin
 

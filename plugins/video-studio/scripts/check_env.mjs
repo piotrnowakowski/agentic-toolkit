@@ -3,7 +3,7 @@
 //   node check_env.mjs [--engine=p5|hyperframes|hybrid] [--tier=A|B|C] [--song=assets/song.mp3]
 // Checks tools on PATH, Chromium, API key env vars (presence only; values are never printed), and the audio file.
 // Audio is optional: a missing song is only an error when --song is passed explicitly.
-// Linux only (Omarchy/Arch, Fedora). All probes start at once and are reported in order.
+// Linux (Omarchy/Arch, Fedora) and Windows. All probes start at once and are reported in order.
 import { exec } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
@@ -24,8 +24,10 @@ const run = cmd => new Promise(res => exec(cmd, { timeout: 20000 }, (e, out) => 
 const first = p => p.then(o => o.split('\n')[0].trim() || null);
 const distro = (() => { try { return readFileSync('/etc/os-release', 'utf8'); } catch { return ''; } })();
 const fedora = /^ID(_LIKE)?=.*fedora/m.test(distro);
-const pkg = names => fedora ? `sudo dnf install ${names}` : `sudo pacman -S --needed ${names}`;
-const ffmpegFix = fedora ? 'enable RPM Fusion, then sudo dnf swap ffmpeg-free ffmpeg --allowerasing' : pkg('ffmpeg');
+const win = process.platform === 'win32';
+const winget = { git: 'Git.Git', 'nodejs npm': 'OpenJS.NodeJS.LTS', chromium: 'Google.Chrome', 'yt-dlp': 'yt-dlp.yt-dlp' };
+const pkg = names => win ? `winget install ${winget[names] ?? names}` : fedora ? `sudo dnf install ${names}` : `sudo pacman -S --needed ${names}`;
+const ffmpegFix = win ? 'winget install Gyan.FFmpeg' : fedora ? 'enable RPM Fusion, then sudo dnf swap ffmpeg-free ffmpeg --allowerasing' : pkg('ffmpeg');
 
 // Start every probe now; network/CLI ones (npm view, plugin lists) are the slow ones.
 const p = {
@@ -50,6 +52,7 @@ if (await p.ffmpeg) (await p.x264) ? ok('ffmpeg has libx264') : bad('ffmpeg lack
 const chromePaths = [
   process.env.CHROME_PATH, process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome-stable', '/usr/bin/google-chrome',
+  'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
 ].filter(Boolean);
 const chrome = chromePaths.find(p => existsSync(p));
 chrome ? ok(`chromium at ${chrome}`) : bad('Chromium not found', `${pkg('chromium')}, or set CHROME_PATH`);

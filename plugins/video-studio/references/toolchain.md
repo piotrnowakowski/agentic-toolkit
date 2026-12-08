@@ -45,26 +45,26 @@ Render commands (ClaudeAnimationBase):
 node render.mjs --clip --out=out/video.mp4   # demo clip
 # open studio.html in Chromium to scrub; ?loop=emotions / ?loop=views show model sheets
 ```
-PDoomVideo-style full render: `node render.mjs --frames=0:<dur> --workers=$(( $(nproc) / 2 ))` (one headless Chromium per worker; half the cores leaves room for encoding), then `node render.mjs --encode --out=out/video.mp4`.
+PDoomVideo-style full render: `node render.mjs --frames=0:<dur> --workers=$(( $(nproc) / 2 ))` (PowerShell: `--workers=$([int]([Environment]::ProcessorCount/2))`) (one headless Chromium per worker; half the cores leaves room for encoding), then `node render.mjs --encode --out=out/video.mp4`.
 
 ## Core installs (all tiers)
 
-Linux only: Omarchy (Arch) and Fedora.
+Linux (Omarchy/Arch, Fedora) and Windows (PowerShell or Git Bash).
 
-| Tool | Why | Omarchy | Fedora |
-|---|---|---|---|
-| Node.js ≥ 20 (22+ for HyperFrames) | Runs the renderer and the API clients | `mise use -g node@lts` (or `sudo pacman -S --needed nodejs npm`) | `sudo dnf install nodejs` (or mise) |
-| Chromium | Headless frame rendering (puppeteer-core / Playwright drive it); the system build avoids browser downloads | `sudo pacman -S --needed chromium` → `/usr/bin/chromium` | `sudo dnf install chromium` → `/usr/bin/chromium-browser` |
-| ffmpeg (+ffprobe) with libx264 | Muxing, slicing the song, pulling frames out of clips for tracing, checking sync | `sudo pacman -S --needed ffmpeg` | Enable RPM Fusion, then `sudo dnf swap ffmpeg-free ffmpeg --allowerasing` (`ffmpeg-free` has no libx264) |
-| Git | Cloning the repos | `sudo pacman -S --needed git` | `sudo dnf install git` |
-| Claude Code **or** Codex | The agent that runs the brief | `npm i -g @anthropic-ai/claude-code` / `npm i -g @openai/codex` (or `mise use -g`) | same |
+| Tool | Why | Omarchy | Fedora | Windows |
+|---|---|---|---|---|
+| Node.js ≥ 20 (22+ for HyperFrames) | Runs the renderer and the API clients | `mise use -g node@lts` (or `sudo pacman -S --needed nodejs npm`) | `sudo dnf install nodejs` (or mise) | `winget install OpenJS.NodeJS.LTS` |
+| Chromium | Headless frame rendering (puppeteer-core / Playwright drive it); the system build avoids browser downloads | `sudo pacman -S --needed chromium` → `/usr/bin/chromium` | `sudo dnf install chromium` → `/usr/bin/chromium-browser` | `winget install Google.Chrome` |
+| ffmpeg (+ffprobe) with libx264 | Muxing, slicing the song, pulling frames out of clips for tracing, checking sync | `sudo pacman -S --needed ffmpeg` | Enable RPM Fusion, then `sudo dnf swap ffmpeg-free ffmpeg --allowerasing` (`ffmpeg-free` has no libx264) | `winget install Gyan.FFmpeg` (includes libx264) |
+| Git | Cloning the repos | `sudo pacman -S --needed git` | `sudo dnf install git` | `winget install Git.Git` |
+| Claude Code **or** Codex | The agent that runs the brief | `npm i -g @anthropic-ai/claude-code` / `npm i -g @openai/codex` (or `mise use -g`) | same | same |
 
-One line: Omarchy `sudo pacman -S --needed nodejs npm chromium ffmpeg git`; Fedora `sudo dnf install nodejs chromium git && sudo dnf swap ffmpeg-free ffmpeg --allowerasing`.
+One line: Omarchy `sudo pacman -S --needed nodejs npm chromium ffmpeg git`; Fedora `sudo dnf install nodejs chromium git && sudo dnf swap ffmpeg-free ffmpeg --allowerasing`; Windows `winget install OpenJS.NodeJS.LTS Google.Chrome Gyan.FFmpeg Git.Git`.
 
 Notes:
 - Without a dedicated GPU, p5.brush watercolour fills render at **seconds per frame**. Tell the agent to avoid or replace those fills on integrated graphics, or to budget render time.
 - Headless rendering needs no display, so it runs the same under Hyprland/Wayland and never touches the desktop. `render.mjs` handles `--no-sandbox`. Use `--soft-gl` with no GPU, or `--gpu-angle=gl-egl` on NVIDIA (`node gpu_probe.mjs <chrome>` to check).
-- Chromium path: pass `--chrome=<path>` or set `CHROME_PATH` (`/usr/bin/chromium` on Omarchy, `/usr/bin/chromium-browser` on Fedora).
+- Chromium path: pass `--chrome=<path>` or set `CHROME_PATH` (`/usr/bin/chromium` on Omarchy, `/usr/bin/chromium-browser` on Fedora, `C:/Program Files/Google/Chrome/Application/chrome.exe` on Windows).
 - Speed: render frames with one worker per two cores and encode drafts with `-preset veryfast`; keep a slower preset only for the final master. Run independent shot renders in parallel.
 
 ## Optional helpers
@@ -89,6 +89,8 @@ export FAL_KEY=... ELEVENLABS_API_KEY=...
 # persist (bash on Omarchy/Fedora; zsh users edit ~/.zshrc): the user runs this, never the agent with a pasted key
 printf 'export FAL_KEY=...\n' >> ~/.bashrc
 ```
+Windows (PowerShell): `$env:FAL_KEY='...'` for the current shell; `setx FAL_KEY "..."` persists it for new shells (the user runs it, never the agent with a pasted key).
+
 You can also use a `.env` that is listed in `.gitignore`.
 
 Cost guardrails to put in the brief: tell the agent to keep a running cost log (`out/spend.md`), to test prompts on short, low-resolution generations first, and to cache every generated asset under `assets/gen/` with its prompt next to it so nothing is generated twice.
