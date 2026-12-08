@@ -1,0 +1,13 @@
+{
+  "name": "get-rid-off-tests",
+  "version": "0.1.0",
+  "author": {
+    "name": "CityCatalyst"
+  },
+  "description": "Audit test coverage with sequential read-only reviewers and a resumable queue.",
+  "interface": {
+    "displayName": "Get Rid Off Tests",
+    "shortDescription": "Audit test coverage with sequential read-only reviewers and a resumable queue.",
+    "category": "Developer Tools"
+  }
+}

@@ -33,6 +33,16 @@
       "name": "citycatalyst-toolkit",
       "source": "./plugins/citycatalyst-toolkit",
       "description": "Optional CityCatalyst demos, Climate Advisor dependency checks and OEF workflows; install pre-pr-qa-toolkit alongside it for browser recording."
+    },
+    {
+      "name": "get-rid-off-tests",
+      "source": "./plugins/get-rid-off-tests",
+      "description": "Audit test coverage with sequential read-only reviewers and a resumable queue."
+    },
+    {
+      "name": "repo-maintenance",
+      "source": "./plugins/repo-maintenance",
+      "description": "Check documentation after code changes and review runnable Python entrypoints."
     }
   ]
 }

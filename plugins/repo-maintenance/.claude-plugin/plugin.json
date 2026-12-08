@@ -1,0 +1,9 @@
+{
+  "name": "repo-maintenance",
+  "version": "0.1.0",
+  "description": "Check documentation after code changes and review runnable Python entrypoints.",
+  "skills": "./skills/",
+  "author": {
+    "name": "CityCatalyst"
+  }
+}
