@@ -82,6 +82,8 @@ These statements concern repository source. Installed skill copies on other mach
 | [`motion-video`](plugins/motion-video/skills/motion-video/SKILL.md) | Product films and motion graphics | Editable Three.js/HTML composition, deterministic frame rendering, verified MP4 |
 | [`video-studio`](plugins/video-studio/README.md) | A creative video from idea to final cut | Scenario, storyboard, scene production and review with p5.brush, HyperFrames or a hybrid |
 | [`citycatalyst-toolkit`](plugins/citycatalyst-toolkit/README.md) | Optional CityCatalyst/Climate Advisor/OEF workflows | Project demos and checks; install alongside the QA plugin |
+| [`get-rid-off-tests`](plugins/get-rid-off-tests/skills/get-rid-off-tests/SKILL.md) | Audit a test suite case by case | A resumable queue and evidence for each keep, removal candidate, or investigation verdict |
+| [`repo-maintenance`](plugins/repo-maintenance/skills) | Check docs and Python scripts after a change | Focused checks for documented contracts and runnable CLI entrypoints |
 
 **Start small:** install `pre-pr-qa-toolkit` for screenshots and browser recordings. Add the video plugins when you need their production workflows.
 
