@@ -97,6 +97,17 @@ Start a new conversation, then ask for one of the workflows above. To install an
 
 ## What we have measured
 
+We tested **12 fresh Terra sessions** across three synthetic tasks and four instruction variants. The concise skill with an inline navigation API contract used five model turns in each of its three follow-up runs. The concise-only version used fewer total tokens on simple tasks but more on the interactive task than the original instructions.
+
+![Instruction variants compared across all three tasks, including visual failures](docs/assets/instruction-ablation.svg)
+
+This compares **helper instructions**, not the helper against custom code. There is only one run per task/variant. The original bundle run needed a test-script repair, and all four interactive captures exposed the same clipped-outline defect. These are exploratory findings, not a token-savings guarantee.
+
+[Read all measurements, failures, prompts and reproducible setup →](benchmarks/instruction-ablation/README.md)
+
+<details>
+<summary><strong>Original custom-Playwright versus helper pilot</strong></summary>
+
 We ran **two fresh Terra subagents**, one per approach, on the same local screenshot task. Both produced the required images and rejected a missing selector. The toolkit run reused the helper instead of authoring a new Playwright implementation.
 
 ![Screenshot pilot comparison: custom code versus bundled helper, including elapsed time, output tokens, total tokens and tool calls](docs/assets/pilot.svg)
@@ -104,6 +115,8 @@ We ran **two fresh Terra subagents**, one per approach, on the same local screen
 **This pilot does not establish token savings.** The helper run generated fewer output tokens but used more total tokens and more execution/inspection tool calls. The small timing difference is not a reliable speedup estimate. Both runs used warm dependencies and a synthetic page; neither tested a real application journey.
 
 [Read the method, exact counts, limitations and next experiments →](benchmarks/screenshot-pilot/README.md)
+
+</details>
 
 ## Use the scripts directly
 

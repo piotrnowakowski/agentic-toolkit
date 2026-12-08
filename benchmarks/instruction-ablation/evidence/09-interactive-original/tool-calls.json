@@ -1,0 +1,22 @@
+[
+  {
+    "at": "2026-12-08T05:27:25.924Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <WORK>/09-interactive-original-prompt.txt\",max_output_tokens:20000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:27:27.848Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <WORK>/original/SKILL.md\",max_output_tokens:20000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:27:31.529Z",
+    "code": "const results = await Promise.allSettled([tools.exec_command({cmd:\"cat <REPO>/benchmarks/instruction-ablation/fixtures/interactive.html\",max_output_tokens:10000}),tools.exec_command({cmd:\"cat <WORK>/original/scripts/before_after.cjs\",max_output_tokens:20000})]); for (const r of results) text(r.status===\"fulfilled\"?r.value.output:String(r.reason));\n"
+  },
+  {
+    "at": "2026-12-08T05:27:44.579Z",
+    "code": "const r = await tools.exec_command({cmd:\"mkdir -p <WORK>/runs/09-interactive-original\\ncat > <WORK>/runs/09-interactive-original/scenario.cjs <<'EOF'\\nconst assert = require('node:assert/strict');\\nmodule.exports = async ({ page, url }) => {\\n  await page.goto(url, { waitUntil: 'load' });\\n  await page.getByLabel('Project').fill('Harbor');\\n  await page.getByRole('button', { name: 'Open summary' }).click();\\n  await page.locator('#summary').waitFor({ state: 'visible' });\\n  assert.equal(await page.locator('#summary h2').innerText(), 'Harbor');\\n};\\nEOF\\ncat > <WORK>/runs/09-interactive-original/reproduce.sh <<'EOF'\\n#!/usr/bin/env bash\\nset -euo pipefail\\ncd <WORK>/runs/09-interactive-original\\nexport PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>\\nshot=<WORK>/original/scripts/before_after.cjs\\nurl=file://<REPO>/benchmarks/instruction-ablation/fixtures/interactive.html\\nrm -f after.png missing.png\\nnode \\\"$shot\\\" shot --script \\\"$PWD/scenario.cjs\\\" --url \\\"$url\\\" --width 1280 --height 800 --crop '#summary' --mark '#export' --out \\\"$PWD/after.png\\\"\\nif node \\\"$shot\\\" shot --script \\\"$PWD/scenario.cjs\\\" --url \\\"$url\\\" --width 1280 --height 800 --crop '#does-not-exist' --timeout 1000 --out \\\"$PWD/missing.png\\\" 2>&1 | tee missing-error.log; then\\n  echo 'Expected missing-selector command to fail' >&2\\n  exit 1\\nfi\\ngrep -F -- '--crop \\\"#does-not-exist\\\" is not visible' missing-error.log\\ntest ! -e missing.png\\nEOF\\nchmod +x <WORK>/runs/09-interactive-original/reproduce.sh\\n<WORK>/runs/09-interactive-original/reproduce.sh\",yield_time_ms:10000,max_output_tokens:3000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:27:50.230Z",
+    "code": "const r = await tools.view_image({path:\"<WORK>/runs/09-interactive-original/after.png\"}); image(r.image_url);\n"
+  }
+]

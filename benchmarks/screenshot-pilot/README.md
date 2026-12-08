@@ -61,7 +61,7 @@ The **custom** arm wrote and ran its own Playwright implementation. The **helper
 | Comparison image | [pair.png](evidence/baseline-pair.png) | [pair.png](evidence/toolkit-pair.png) |
 | Terminal image | [terminal.png](evidence/baseline-terminal.png) | [terminal.png](evidence/toolkit-terminal.png) |
 
-Paths in prompts, source and logs are replaced with `<REPO>`, `<OUTPUT>` and `<PLAYWRIGHT_MODULE>`. Minimal usage receipts preserve the measured counters; full private harness transcripts are not published. Results are reported by the project maintainer, not an independent evaluator.
+The original prompt exports were encrypted transcript payloads and have been replaced with explicitly labelled reconstructed task briefs. Usage counters and execution artifacts are unchanged. Paths in briefs, source and logs are replaced with `<REPO>`, `<OUTPUT>` and `<PLAYWRIGHT_MODULE>`. Minimal usage receipts preserve the measured counters; full private harness transcripts are not published. Results are reported by the project maintainer, not an independent evaluator.
 
 ## Replay the artifacts
 
@@ -72,7 +72,7 @@ export PLAYWRIGHT_MODULE=/absolute/path/to/node_modules/playwright
 python3 benchmarks/screenshot-pilot/replay.py --output /tmp/toolkit-pilot-replay
 ```
 
-Choose a new output directory each time. This runs the saved custom implementation and helper commands, checks the PNG files and the expected missing-selector failures, and leaves images for inspection. It does **not** reproduce the agent's authoring time or token usage; those require new model sessions using the saved prompts.
+Choose a new output directory each time. This runs the saved custom implementation and helper commands, checks the PNG files and the expected missing-selector failures, and leaves images for inspection. It does **not** reproduce the agent's authoring time or token usage; those require new model sessions using the reconstructed task briefs.
 
 To regenerate the chart, install Matplotlib in a virtual environment and run `python benchmarks/screenshot-pilot/plot.py`. The chart reads `results.json`.
 

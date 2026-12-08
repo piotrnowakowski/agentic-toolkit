@@ -1,0 +1,33 @@
+{
+  "helper_commit": "243c5d2ebb06cb4b0271937f46e01424114a7196",
+  "helper_sha256": "55b084761787c6b293fb28103cdd7b6bbe7a53ff3e8116320683334bc131c5e7",
+  "node": "v22.21.1",
+  "playwright": "1.63.0",
+  "platform": "linux x64",
+  "browser": "installed Playwright Chromium",
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "low",
+  "dependencies": "warm",
+  "variants": {
+    "original": {
+      "words": 821,
+      "bytes": 5402,
+      "sha256": "e04cb0ec8840dd442c2595a8cca8dbdf7343acb2c5df5116df138f10d3e580bf"
+    },
+    "concise": {
+      "words": 342,
+      "bytes": 2514,
+      "sha256": "acc03bbcace0e334e0e8a941e81c7d817d8f550fb1612ade9641c06f1ec94439"
+    },
+    "batched": {
+      "words": 390,
+      "bytes": 2811,
+      "sha256": "437395fcc9d5ae638d3bb2931a59f40ba80aea32c4b19d4ed050745136c92802"
+    },
+    "contract": {
+      "words": 459,
+      "bytes": 3295,
+      "sha256": "782ec89e03e03e1d1d4c82cb59acfda7e769b8e57002f424f33bc48082b7ebb3"
+    }
+  }
+}

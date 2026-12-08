@@ -1,0 +1,18 @@
+[
+  {
+    "at": "2026-12-08T05:29:58.998Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <WORK>/12-interactive-contract-prompt.txt\",max_output_tokens:12000}); text(r.output)\n"
+  },
+  {
+    "at": "2026-12-08T05:30:01.514Z",
+    "code": "const r = await tools.exec_command({cmd:\"cat <WORK>/contract/SKILL.md\",max_output_tokens:20000}); text(r.output)\n"
+  },
+  {
+    "at": "2026-12-08T05:30:15.262Z",
+    "code": "const r = await tools.exec_command({cmd:\"mkdir -p <WORK>/runs/12-interactive-contract\\ncat > <WORK>/runs/12-interactive-contract/scenario.cjs <<'EOF'\\nconst assert = require('node:assert/strict');\\n\\nmodule.exports = async ({ page, url }) => {\\n  await page.goto(url);\\n  await page.getByLabel('Project').fill('Harbor');\\n  await page.getByRole('button', { name: 'Open summary' }).click();\\n  const summary = page.locator('#summary');\\n  await summary.waitFor({ state: 'visible' });\\n  assert.equal(await summary.getByRole('heading').innerText(), 'Harbor');\\n};\\nEOF\\ncat > <WORK>/runs/12-interactive-contract/reproduce.sh <<'EOF'\\n#!/usr/bin/env bash\\nset -euo pipefail\\nexport PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE>\\nout=<WORK>/runs/12-interactive-contract\\nshot=<WORK>/contract/scripts/before_after.cjs\\nurl=file://<REPO>/benchmarks/instruction-ablation/fixtures/interactive.html\\nrm -f \\\"$out/after.png\\\" \\\"$out/missing.png\\\" \\\"$out/missing-error.log\\\"\\nnode \\\"$shot\\\" shot --script \\\"$out/scenario.cjs\\\" --url \\\"$url\\\" --crop '#summary' --mark '#export' --width 1280 --height 800 --out \\\"$out/after.png\\\"\\nif node \\\"$shot\\\" shot --script \\\"$out/scenario.cjs\\\" --url \\\"$url\\\" --crop '#does-not-exist' --timeout 1000 --width 1280 --height 800 --out \\\"$out/missing.png\\\" 2> >(tee \\\"$out/missing-error.log\\\" >&2); then\\n  echo 'ERROR: missing selector unexpectedly succeeded' >&2\\n  exit 1\\nfi\\ntest ! -e \\\"$out/missing.png\\\"\\necho 'Expected missing-selector failure confirmed; missing.png was not created.'\\nEOF\\nchmod +x <WORK>/runs/12-interactive-contract/reproduce.sh\\n<WORK>/runs/12-interactive-contract/reproduce.sh\",yield_time_ms:10000,max_output_tokens:5000}); text(r.output)\n"
+  },
+  {
+    "at": "2026-12-08T05:30:22.016Z",
+    "code": "const r = await tools.view_image({path:\"<WORK>/runs/12-interactive-contract/after.png\"}); image(r.image_url)\n"
+  }
+]

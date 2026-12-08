@@ -1,0 +1,1 @@
+--mark "#does-not-exist" is not visible at file://<REPO>/benchmarks/screenshot-pilot/fixture/after.html. If the element does not exist on this side, leave --mark out and use --crop.

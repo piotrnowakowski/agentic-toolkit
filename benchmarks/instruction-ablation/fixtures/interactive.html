@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>Interactive evidence fixture</title>
+<style>body{padding:40px;background:#eef2f6;color:#17233b;font:18px system-ui}main{width:560px;padding:24px;border-radius:20px;background:white}button{padding:12px 20px;font:inherit;border:0;border-radius:8px;background:#176347;color:white}small{color:#66758a}</style>
+<main><small>SYNTHETIC BENCHMARK · NOT REAL AUTHENTICATION</small><h1>Review workspace</h1><label>Project <input id="project" aria-label="Project"></label><p><button id="open-summary">Open summary</button></p><section id="summary" hidden><h2 id="project-name"></h2><p>12 sectors ready for review.</p><button id="export">Export CSV</button></section></main>
+<script>document.querySelector('#open-summary').onclick=()=>{const name=document.querySelector('#project').value.trim();if(!name)return;document.querySelector('#project-name').textContent=name;document.querySelector('#summary').hidden=false;};</script>
