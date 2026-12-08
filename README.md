@@ -97,6 +97,7 @@ These statements concern repository source. Installed skill copies on other mach
 | [`pre-pr-feature-audit`](plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/SKILL.md) | User-centered audit with a GO/NO-GO report; requires Product Design |
 | [`record-break`](plugins/pre-pr-qa-toolkit/skills/record-break/SKILL.md) | Adversarial browser testing with a recording |
 | [`expect-browser-testing`](plugins/pre-pr-qa-toolkit/skills/expect-browser-testing/SKILL.md) | Optional independent Expect browser pass |
+| [`pr-creation`](plugins/pre-pr-qa-toolkit/skills/pr-creation/SKILL.md) | Concise, feature-first PRs with inline before/after screenshots and videos |
 | [`show-gh-comments`](plugins/pre-pr-qa-toolkit/skills/show-gh-comments/SKILL.md) | Read and classify GitHub comments and review threads |
 | [`gh-split-stacked-pr`](plugins/pre-pr-qa-toolkit/skills/gh-split-stacked-pr/SKILL.md) | Split a large PR into a recoverable stack |
 | [`frontend-skill`](plugins/pre-pr-qa-toolkit/skills/frontend-skill/SKILL.md) | Composition guidance for frontend work |

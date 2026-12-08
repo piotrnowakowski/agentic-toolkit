@@ -1,7 +1,7 @@
 {
   "name": "pre-pr-qa-toolkit",
-  "version": "0.5.4",
-  "description": "Verified browser recordings, adversarial break tests, GitHub-review triage and stacked-PR splits, UI/UX and frontend guidance, and prompt authoring.",
+  "version": "0.5.5",
+  "description": "Verified browser recordings, adversarial break tests, PR creation with inline evidence, GitHub-review triage and stacked-PR splits, UI/UX and frontend guidance, and prompt authoring.",
   "author": {
     "name": "Piotr Nowakowski",
     "url": "https://github.com/piotrnowakowski"
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Pre-PR QA Toolkit",
     "shortDescription": "Record and audit real browser flows before a PR.",
-    "longDescription": "Record verified browser walkthroughs with timecoded evidence and structured reports, inspect GitHub review feedback, apply data-backed UI/UX guidance, run user-centered feature audits, add an optional independent Expect pass, try to break flows on video, split large PRs into native stacks, build frontends and author structured prompts.",
+    "longDescription": "Record verified browser walkthroughs with timecoded evidence and structured reports, open concise PRs with inline before/after evidence, inspect GitHub review feedback, apply data-backed UI/UX guidance, run user-centered feature audits, add an optional independent Expect pass, try to break flows on video, split large PRs into native stacks, build frontends and author structured prompts.",
     "developerName": "Piotr Nowakowski",
     "category": "Developer Tools",
     "capabilities": [
