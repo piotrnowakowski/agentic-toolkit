@@ -1,0 +1,32 @@
+[
+  {
+    "id": "title",
+    "tag": "INPUT",
+    "aria": null,
+    "label": "Expense name"
+  },
+  {
+    "id": "amount",
+    "tag": "INPUT",
+    "aria": null,
+    "label": "Amount"
+  },
+  {
+    "id": "",
+    "tag": "BUTTON",
+    "aria": null,
+    "label": ""
+  },
+  {
+    "id": "export",
+    "tag": "BUTTON",
+    "aria": null,
+    "label": ""
+  },
+  {
+    "id": "check",
+    "tag": "BUTTON",
+    "aria": null,
+    "label": ""
+  }
+]

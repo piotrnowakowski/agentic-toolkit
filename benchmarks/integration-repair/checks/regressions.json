@@ -1,0 +1,41 @@
+{
+  "platform": "Linux",
+  "node": "22.21.1",
+  "source": "Observed command results from this repair session; not a new execution or Windows claim.",
+  "checks": [
+    {
+      "command": "node --test tests/audit-csv.test.cjs",
+      "result": "passed",
+      "cases": 6,
+      "scope": "both separately installable CSV parser copies; exact quoted fields, multiline/BOM/empty values, malformed rejection"
+    },
+    {
+      "command": "VERIFY_MP4=1 node tests/walkthrough-navigation.cjs",
+      "result": "passed",
+      "artifacts": "/tmp/guide-navigation-Dcb60U",
+      "scope": "pointer/highlight during click and after reload, existing take refused, scenario retained, readCSV API, 1440x900 MP4 render and full decode"
+    },
+    {
+      "command": "VERIFY_MP4=1 node tests/recording-contracts.cjs",
+      "result": "passed",
+      "artifacts": "/tmp/recording-contracts-KMszvz",
+      "scope": "failed capture exit2 and partial MP4, overwrite refusal and unchanged hashes, independent success returns matching final video and archived scenario"
+    },
+    {
+      "command": "python3 tests/packaging/check_install_layout.py",
+      "result": "passed",
+      "scope": "clone, isolated install, missing dependency, environment override, option precedence, no project writes"
+    },
+    {
+      "command": "node plugins/citycatalyst-toolkit/skills/record-citycatalyst-inventory-demo/scripts/self_test.cjs",
+      "result": "passed",
+      "scope": "existing project launcher checks, including explicit cleanup authorization, logs, CSV and error handling"
+    },
+    {
+      "command": "node --check <audit-luna-r2>/out/broken-02/raw/broken-02/scenario.cjs",
+      "result": "expected rejection",
+      "exit": 1,
+      "scope": "new preflight instruction rejects the actual duplicate-declaration failure before recording; it cannot detect all undefined variables"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+1. Enter the complete expense name and amount, then save the expense in the notebook.
+2. The saved row shows the exact name and amount; reload the page to check persistence.
+3. After reloading, the same saved expense remains visible; select Export CSV to download its data.
+4. The downloaded CSV contains Expense and Amount fields, with the exact saved name and 47.35 amount.

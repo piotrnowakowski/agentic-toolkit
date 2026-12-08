@@ -1,0 +1,9 @@
+{
+  "skill_hashes": {
+    "walkthrough/SKILL.md": "fb9fcf3d6d4751d653e9a801a085b2507ca0104243738985bbab7d467f7c32d3",
+    "walkthrough/references/style-and-scenario.md": "7112674c68828d0f4c57e01f1147249ea62c24271a35083878e0bd48b3f864a5",
+    "walkthrough/agents/openai.yaml": "f827793c385a1adfca615e3bfb8e737a1ae137ace6f4b2d5b0ac4e9988203a55",
+    "walkthrough/scripts/record.cjs": "127d5a2cabf666b2a75b69f5dd10137ac08249e94db6a2547d4401f5630b23f4",
+    "walkthrough/scripts/render.cjs": "4ef27fe53283777d09fad2c4dde4dadf01d2926e2f960918e95e2f6d5ad10f6c"
+  }
+}

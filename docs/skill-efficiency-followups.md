@@ -6,9 +6,9 @@ The original inspection notes below explain why these skills were selected; thei
 
 ## Direct baseline comparison
 
-A separate [12-session experiment](../benchmarks/from-scratch/README.md) now compares agents writing from scratch with the frozen current skills. All six skill runs used more recorded total tokens; quality and output formats differed. This does not support a general savings claim.
+A separate [12-session experiment](../benchmarks/from-scratch/README.md) compares agents writing from scratch with skills frozen at commit `5734c7f`, before the subsequent fixes. All six skill runs used more recorded total tokens; quality and output formats differed. This does not support a general savings claim.
 
-Observed follow-up candidates: advertise only task-relevant dependencies; hide recorder overlays for clean mobile screenshots; parse downloaded CSV before comparing amounts; preserve pointer/highlights across navigation; verify links refer to the final take; inspect validation before a submit clears fields. These are findings to test, not fixes established by the current comparison. Windows execution remains outstanding.
+The [integration repair report](../benchmarks/integration-repair/README.md) follows up on those findings: task-relevant dependencies, clean mobile screenshots, parsed CSV values, navigation aids, final-take identity, validation before form reset, and observed successful recovery. It also records newly exposed scenario errors and retry-budget accounting. These checks are separate from the frozen baseline comparison. Windows execution remains outstanding: GitHub rejected workflow publication because the connection lacks `workflow` permission; the [CI template](ci/README.md) is retained.
 
 ## Tested: browser-demo-recorder
 

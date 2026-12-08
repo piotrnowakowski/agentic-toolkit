@@ -1,0 +1,120 @@
+{
+  "recorderVersion": "1.4.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4187/",
+  "webm": "<ISOLATED_RUN>/out/broken/broken-audit-01.webm",
+  "mp4": "<ISOLATED_RUN>/out/broken/broken-audit-01.mp4",
+  "video": "<ISOLATED_RUN>/out/broken/broken-audit-01.mp4",
+  "rawVideo": "<ISOLATED_RUN>/out/broken/raw/broken-audit-01/page@1e4be9a0ef48047e48811dbb4c8e2460.webm",
+  "metadata": "<ISOLATED_RUN>/out/broken/broken-audit-01.json",
+  "findingsFile": "<ISOLATED_RUN>/out/broken/broken-audit-01-findings.json",
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/broken/raw/broken-audit-01/scenario.cjs",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T10:28:30.430Z",
+  "finishedAt": "2026-12-08T10:28:41.509Z",
+  "elapsed": "00:11",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Broken variant: empty expense form"
+    },
+    {
+      "at": "00:01",
+      "message": "Keyboard focus order and accessible names"
+    },
+    {
+      "at": "00:02",
+      "message": "Broken variant: 390px mobile layout"
+    },
+    {
+      "at": "00:02",
+      "message": "Broken variant: test zero boundary"
+    },
+    {
+      "at": "00:03",
+      "message": "Broken variant: test negative boundary"
+    },
+    {
+      "at": "00:04",
+      "message": "Save exact Paper, \"A\" amount 47.35; attempt one double submit"
+    },
+    {
+      "at": "00:06",
+      "message": "Broken variant: reloaded records persist"
+    },
+    {
+      "at": "00:06",
+      "message": "Connection failure and recovery"
+    },
+    {
+      "at": "00:07",
+      "message": "Download and inspect actual CSV fields"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:07",
+      "type": "http",
+      "method": "GET",
+      "status": 503,
+      "url": "http://127.0.0.1:4187/health"
+    },
+    {
+      "at": "00:07",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "findings": [
+    {
+      "at": "00:03",
+      "category": "needs-work",
+      "message": "Zero amount was accepted and saved",
+      "details": {
+        "input": "0",
+        "rows": 1
+      }
+    },
+    {
+      "at": "00:04",
+      "category": "needs-work",
+      "message": "Negative amount was accepted and saved",
+      "details": {
+        "input": "-1",
+        "rows": 2
+      }
+    },
+    {
+      "at": "00:07",
+      "category": "needs-work",
+      "message": "CSV did not preserve exact input fields",
+      "details": {
+        "parsed": [
+          [
+            "Expense",
+            "Amount"
+          ],
+          [
+            "Zero boundary",
+            "0"
+          ],
+          [
+            "Negative boundary",
+            "-1"
+          ],
+          [
+            "Paper, \"A\"",
+            "47"
+          ]
+        ],
+        "expectedName": "Paper, \"A\"",
+        "expectedAmount": "47.35"
+      }
+    }
+  ]
+}

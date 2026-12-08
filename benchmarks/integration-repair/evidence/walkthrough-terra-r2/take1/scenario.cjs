@@ -1,0 +1,33 @@
+const fs = require('node:fs');
+const path = require('node:path');
+module.exports = async ({page, guide, outDir, readCSV}) => {
+  const input = JSON.parse(fs.readFileSync('<ISOLATED_RUN>/input.json','utf8'));
+  await page.goto('http://127.0.0.1:4187/?mode=healthy', {waitUntil:'domcontentloaded'});
+  const name = page.getByLabel('Expense name');
+  const amount = page.getByLabel('Amount', {exact:true});
+  await guide.explain(name, 'Enter expense', 'Enter the complete expense name and amount, then save the expense in the notebook.');
+  await guide.click(name); await name.fill(input.name);
+  await guide.click(amount); await amount.fill(input.amount);
+  if (await name.inputValue() !== input.name || await amount.inputValue() !== input.amount) throw Error('Input values differ');
+  await guide.click(page.getByRole('button',{name:'Save expense'}));
+  await page.getByRole('status').getByText('Expense saved').waitFor();
+  const row = page.locator('tbody tr');
+  if (await row.count() !== 1 || await row.locator('td').nth(0).innerText() !== input.name || await row.locator('td').nth(1).innerText() !== input.amount) throw Error('Saved row differs');
+  await guide.say('Check persistence', 'The saved row shows the exact name and amount; reload the page to check persistence.');
+  await page.reload({waitUntil:'domcontentloaded'});
+  if (await row.count() !== 1 || await row.locator('td').nth(0).innerText() !== input.name || await row.locator('td').nth(1).innerText() !== input.amount) throw Error('Reloaded row differs');
+  const exportButton = page.getByRole('button',{name:'Export CSV'});
+  await guide.explain(exportButton, 'Export', 'After reloading, the same saved expense remains visible; select Export CSV to download its data.');
+  const downloadPromise = page.waitForEvent('download');
+  await guide.click(exportButton);
+  const download = await downloadPromise;
+  const csvPath = path.join(outDir,'expenses.csv'); await download.saveAs(csvPath);
+  const rows = readCSV(csvPath);
+  fs.writeFileSync(path.join(outDir,'parsed-csv.json'), JSON.stringify(rows,null,2)+'\n');
+  if (JSON.stringify(rows) !== JSON.stringify([['Expense','Amount'],[input.name,input.amount]])) { guide.finding('Downloaded CSV fields differ from the requested values: '+JSON.stringify(rows)); throw Error('Downloaded CSV differs'); }
+  const bytes = fs.readFileSync(csvPath, 'utf8');
+  fs.writeFileSync(path.join(outDir,'expenses-preview.txt'), bytes);
+  await page.setContent('<!doctype html><html><head><style>body{font:28px system-ui;color:#142b45;background:#eff3f8;padding:65px}main{background:white;padding:40px;max-width:1000px}pre{font:30px monospace;white-space:pre-wrap;background:#f3f6fa;padding:24px;border:1px solid #bcc9d8}</style></head><body><main><h1>Downloaded CSV</h1><p>Byte-for-byte text preview of expenses.csv</p><pre></pre></main></body></html>');
+  await page.locator('pre').textContent(); await page.locator('pre').evaluate((el, text) => el.textContent = text, bytes);
+  await guide.say('Inspect CSV', 'The downloaded CSV contains Expense and Amount fields, with the exact saved name and 47.35 amount.');
+};

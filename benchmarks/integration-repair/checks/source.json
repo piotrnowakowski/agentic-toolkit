@@ -1,0 +1,33 @@
+{
+  "platform": "Linux",
+  "versions": {
+    "node": "v22.21.1",
+    "playwright": "1.63.0",
+    "ffmpeg": "ffmpeg version N-47683-g0e8eb07980-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2018 the FFmpeg developers"
+  },
+  "base_code_commit": "1d7478490eee6a34fa1a286b438c802efa792753",
+  "note": "Later recorder/audit instruction changes are represented by these hashes. Per-session inputs.json identifies exactly what each agent received. All 94 isolated skill-file hashes matched their initial values after agent execution.",
+  "files": {
+    "plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/SKILL.md": "283e6b0cea168a5b5867956691f93bddd43b4d06b0a87700ab752cfe195c8e74",
+    "plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/references/advanced.md": "a630e481527195b2850b52bb6a9826679e83133dec3431ee2c6df26bcca5f207",
+    "plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/agents/openai.yaml": "c8f244d08fe082c5026c8d63a53e44cd62bedf1757b67a14648d0e92785b9a90",
+    "plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/scripts/before_after.cjs": "abe80f57f6adaec272383d1c8225cf800c21cb6f4bd287cb86dd65842dd854da",
+    "plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/SKILL.md": "14619e6ee776ab63e0f4fa2770df5836ef1384c351f541ff8649a6f1ff604ed6",
+    "plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/references/report-template.md": "498039d82b81d55a243c8c722034f87c001418a2c1e88949a05b380cb2d5a951",
+    "plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/references/advanced.md": "cd932205e1ac4ff8ec4882e08ef60164e758f995556b6cec33b9685a1e12dff0",
+    "plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/agents/openai.yaml": "61a46975f649091a9633e580370b7dc761a9040be69af9375e99f9b818acd6c1",
+    "plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/scripts/record_demo.cjs": "6edec7b560e977b155ea5b44e329243615419d777cb3c9dea7665aa96f27891c",
+    "plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/SKILL.md": "b547f04cef16475efedcb0462a8928ba7ce182cf9a410d0a02eb7a22df65c729",
+    "plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/references/report-template.md": "2caf52af837afe320c962f25885d400edb45762801f84460db94ce0f1024a354",
+    "plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/agents/openai.yaml": "05db40a72b571b53d896ed43fbb4546220391cbf3d56b655d50a4b39f33fd368",
+    "plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/scripts/csv.cjs": "0fba27af948922f12e82a074fff10536c5171a9044a42cfad2798da7384a37eb",
+    "plugins/feature-walkthrough/skills/feature-walkthrough/SKILL.md": "99550bd5ce38edbd4e657ed62cb62120f6f5f160b7d65c149dabccbcc9f37d0c",
+    "plugins/feature-walkthrough/skills/feature-walkthrough/references/style-and-scenario.md": "4537723105b74e24ab15da410bb71f1d751f502404440f715c90c1f91de310bd",
+    "plugins/feature-walkthrough/skills/feature-walkthrough/agents/openai.yaml": "f827793c385a1adfca615e3bfb8e737a1ae137ace6f4b2d5b0ac4e9988203a55",
+    "plugins/feature-walkthrough/skills/feature-walkthrough/scripts/csv.cjs": "0fba27af948922f12e82a074fff10536c5171a9044a42cfad2798da7384a37eb",
+    "plugins/feature-walkthrough/skills/feature-walkthrough/scripts/record.cjs": "4e4c555b5e9e7d6fd5460c84d4900ad5097c624dc03049f3ca4e7870673e3690",
+    "plugins/feature-walkthrough/skills/feature-walkthrough/scripts/render.cjs": "4ef27fe53283777d09fad2c4dde4dadf01d2926e2f960918e95e2f6d5ad10f6c",
+    "tests/fixtures/integration.html": "6d1996d55d96b6f0b0e244d7dfa723d4842954e3cf6b5547aaafb8a0a984c6c8",
+    "tests/fixtures/serve.cjs": "021e6cabe07c985916a90dc7ed6046c8c4e4ba35079d923314c8d16fc13dc91c"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "mode": "healthy",
+  "emptyBlocked": true,
+  "emptyCount": 0,
+  "zeroValid": false,
+  "zeroRows": 0,
+  "negativeValid": false,
+  "negRows": 0,
+  "paperText": "Paper\t47.35",
+  "reloadText": "Paper\t47.35",
+  "afterDouble": 2,
+  "failedMessage": "Connection unavailable; saved expenses remain available",
+  "restoredMessage": "Connected",
+  "csv": "Expense,Amount\r\n\"Paper\",47.35\r\n\"A\",1.23\r\n",
+  "keyboard": [
+    {
+      "id": "title",
+      "tag": "INPUT",
+      "aria": null,
+      "label": "Expense name"
+    },
+    {
+      "id": "amount",
+      "tag": "INPUT",
+      "aria": null,
+      "label": "Amount"
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "aria": null,
+      "label": ""
+    },
+    {
+      "id": "export",
+      "tag": "BUTTON",
+      "aria": null,
+      "label": ""
+    },
+    {
+      "id": "check",
+      "tag": "BUTTON",
+      "aria": null,
+      "label": ""
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "horizontalOverflow": false
+}

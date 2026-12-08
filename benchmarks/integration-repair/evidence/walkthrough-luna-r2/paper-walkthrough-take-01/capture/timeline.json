@@ -1,0 +1,34 @@
+[
+  {
+    "t": 0.08173913043478262,
+    "kind": "caption",
+    "label": "Welcome",
+    "text": "This guide saves Paper, \"A\" at 47.35, reloads the notebook to check persistence, then exports and inspects the downloaded CSV.",
+    "tone": "step",
+    "rawTime": 0.094
+  },
+  {
+    "t": 9.401739130434782,
+    "kind": "caption",
+    "label": "Step 1 · Enter details",
+    "text": "Enter Paper, \"A\" and 47.35 in the expense fields, then save the entry to the notebook.",
+    "tone": "step",
+    "rawTime": 10.812
+  },
+  {
+    "t": 17.84434782608696,
+    "kind": "caption",
+    "label": "Step 2 · Verify after reload",
+    "text": "After reloading, the saved row still shows Paper, \"A\" and 47.35, confirming this browser's notebook retained the entry.",
+    "tone": "step",
+    "rawTime": 20.521
+  },
+  {
+    "t": 26.02608695652174,
+    "kind": "caption",
+    "label": "CSV result",
+    "text": "The downloaded CSV contains Expense, Amount and the exact row Paper, \"A\", 47.35; the quoted name and cents are preserved.",
+    "tone": "step",
+    "rawTime": 29.93
+  }
+]

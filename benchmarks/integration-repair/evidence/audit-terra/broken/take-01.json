@@ -1,0 +1,70 @@
+{
+  "recorderVersion": "1.4.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4187/",
+  "webm": "<ISOLATED_RUN>/out/broken/take-01.webm",
+  "mp4": "<ISOLATED_RUN>/out/broken/take-01.mp4",
+  "video": "<ISOLATED_RUN>/out/broken/take-01.mp4",
+  "rawVideo": "<ISOLATED_RUN>/out/broken/raw/take-01/page@becd85ca8247517d861f96ac0f7e0685.webm",
+  "metadata": "<ISOLATED_RUN>/out/broken/take-01.json",
+  "findingsFile": "<ISOLATED_RUN>/out/broken/take-01-findings.json",
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/broken/raw/take-01/scenario.cjs",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T10:13:24.285Z",
+  "finishedAt": "2026-12-08T10:13:36.708Z",
+  "elapsed": "00:12",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Start with an empty expense notebook"
+    },
+    {
+      "at": "00:01",
+      "message": "Check empty fields and keyboard focus"
+    },
+    {
+      "at": "00:02",
+      "message": "Try boundary amount 0"
+    },
+    {
+      "at": "00:03",
+      "message": "Try boundary amount -1"
+    },
+    {
+      "at": "00:03",
+      "message": "Enter Paper for 47.35 and submit twice"
+    },
+    {
+      "at": "00:05",
+      "message": "Reload and export the saved amounts"
+    },
+    {
+      "at": "00:05",
+      "message": "Check failed connection and restore it"
+    },
+    {
+      "at": "00:07",
+      "message": "Check one-character name and mobile layout"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:06",
+      "type": "http",
+      "method": "GET",
+      "status": 503,
+      "url": "http://127.0.0.1:4187/health"
+    },
+    {
+      "at": "00:06",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "findings": []
+}

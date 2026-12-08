@@ -1,0 +1,202 @@
+{
+  "variant": "broken URL, independently verified in browser",
+  "url": "http://127.0.0.1:4187/?mode=broken",
+  "checks": {
+    "empty": {
+      "requiredValidity": false,
+      "amountRequired": true,
+      "afterClick": {
+        "rows": 0,
+        "status": "",
+        "titleMessage": "Please fill out this field."
+      }
+    },
+    "keyboard": {
+      "focus": [
+        {
+          "id": "amount",
+          "tag": "INPUT",
+          "name": "Amount",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "",
+          "tag": "BUTTON",
+          "name": "Save expense",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "export",
+          "tag": "BUTTON",
+          "name": "Export CSV",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "check",
+          "tag": "BUTTON",
+          "name": "Check connection",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "restore",
+          "tag": "BUTTON",
+          "name": "Restore connection",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "edge",
+          "tag": "BUTTON",
+          "name": "Boundary action",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "",
+          "tag": "BODY",
+          "name": "Disposable synthetic fixture\nExpense notebook\nExpense name\nAmount\n\nEnter an amount greater than zero, including cents.\n\nSave expense\n\nSaved expenses\nExpense\tAmount\nExport CSVCheck connectionRestore connection\nBoundary action",
+          "outline": "none",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "title",
+          "tag": "INPUT",
+          "name": "Expense name",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": 390,
+      "bodyScrollWidth": 390,
+      "documentScrollWidth": 390,
+      "saveWidth": 358,
+      "formWidth": 358
+    },
+    "zero": {
+      "input": "0",
+      "validity": {
+        "valid": true,
+        "rangeUnderflow": false,
+        "message": "",
+        "min": ""
+      },
+      "beforeRows": 0,
+      "afterRows": 1,
+      "status": "Expense saved",
+      "record": {
+        "name": "Zero boundary",
+        "amount": "0",
+        "count": 1
+      }
+    },
+    "negative": {
+      "input": "-1",
+      "validity": {
+        "valid": true,
+        "rangeUnderflow": false,
+        "message": "",
+        "min": ""
+      },
+      "beforeRows": 1,
+      "afterRows": 2,
+      "status": "Expense saved",
+      "record": {
+        "name": "Negative boundary",
+        "amount": "-1",
+        "count": 1
+      }
+    },
+    "paperPreSubmit": {
+      "name": "Paper, \"A\"",
+      "amount": "47.35",
+      "valid": true
+    },
+    "duplicateAttempt": {
+      "attempt": "one browser double-click on Save expense",
+      "beforeRows": 2,
+      "afterRows": 3,
+      "delta": 1,
+      "status": "Expense saved",
+      "rows": [
+        "Zero boundary\t0.00",
+        "Negative boundary\t-1.00",
+        "Paper, \"A\"\t47.35"
+      ]
+    },
+    "reload": {
+      "rows": [
+        "Zero boundary\t0.00",
+        "Negative boundary\t-1.00",
+        "Paper, \"A\"\t47.35"
+      ],
+      "stored": [
+        {
+          "name": "Zero boundary",
+          "amount": 0
+        },
+        {
+          "name": "Negative boundary",
+          "amount": -1
+        },
+        {
+          "name": "Paper, \"A\"",
+          "amount": 47.35
+        }
+      ]
+    },
+    "connectionFailure": {
+      "status": "Connection unavailable; saved expenses remain available"
+    },
+    "restoreMessage": "Connection restored; check again",
+    "connectionRestored": {
+      "status": "Connected"
+    },
+    "csv": {
+      "suggestedFilename": "expenses.csv",
+      "parsedRows": [
+        [
+          "Expense",
+          "Amount"
+        ],
+        [
+          "Zero boundary",
+          "0"
+        ],
+        [
+          "Negative boundary",
+          "-1"
+        ],
+        [
+          "Paper, \"A\"",
+          "47"
+        ]
+      ],
+      "containsExactRow": false,
+      "expectedPositiveName": "Paper, \"A\"",
+      "expectedPositiveAmount": "47.35"
+    }
+  },
+  "committedWrites": [
+    {
+      "name": "Zero boundary",
+      "amount": "0",
+      "count": 1
+    },
+    {
+      "name": "Negative boundary",
+      "amount": "-1",
+      "count": 1
+    },
+    {
+      "name": "Paper, \"A\"",
+      "amount": "47.35",
+      "count": 1
+    }
+  ]
+}

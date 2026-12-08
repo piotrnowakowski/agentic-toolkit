@@ -4,3 +4,7 @@
 *.json text eol=lf
 *.md text eol=lf
 *.yaml text eol=lf
+
+# Retain exact downloaded CSV bytes and intentional Markdown hard breaks in receipts.
+benchmarks/integration-repair/evidence/**/*.csv -text whitespace=cr-at-eol
+benchmarks/integration-repair/evidence/**/*.md whitespace=-blank-at-eol

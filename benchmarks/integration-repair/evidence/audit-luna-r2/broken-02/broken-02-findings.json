@@ -1,0 +1,16 @@
+{
+  "recorderVersion": "1.4.0",
+  "startedAt": "2026-12-08T10:20:56.144Z",
+  "finishedAt": "2026-12-08T10:20:59.315Z",
+  "elapsed": "00:03",
+  "steps": [],
+  "observations": [],
+  "findings": [
+    {
+      "at": "00:00",
+      "category": "blocker",
+      "message": "Recording stopped before the requested flow completed",
+      "details": "Identifier 'negativeValid' has already been declared"
+    }
+  ]
+}

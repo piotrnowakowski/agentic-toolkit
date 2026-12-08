@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/take-02/capture/scenario.cjs",
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.94,
+      "kind": "caption",
+      "label": "Step 1 · Enter expense",
+      "text": "Enter Paper as the expense name and 47.35 as its amount before saving this disposable example.",
+      "tone": "step"
+    },
+    {
+      "t": 9.862,
+      "kind": "caption",
+      "label": "Step 2 · Save",
+      "text": "Choose Save expense to add Paper; the saved row should remain available after reloading this page.",
+      "tone": "step"
+    },
+    {
+      "t": 19.572,
+      "kind": "caption",
+      "label": "Step 3 · Export after reload",
+      "text": "After reload, Paper and 47.35 are still listed; choose Export CSV to inspect the downloaded expense fields.",
+      "tone": "step"
+    },
+    {
+      "t": 28.708,
+      "kind": "caption",
+      "label": "Result · Downloaded fields",
+      "text": "The downloaded CSV contains Expense and Amount columns, with Paper and 47.35 in its data row.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T10:11:32.374Z",
+  "video": "<ISOLATED_RUN>/out/take-02/capture/raw/page@7a7885c183a2a93f5db1d83f1fe9e879.webm"
+}

@@ -69,7 +69,7 @@ Start a new conversation, then ask for one of the workflows above. To install an
 | Platform | Source guidance | Execution evidence |
 | --- | --- | --- |
 | Linux | Updated shared skills and Bash examples | Screenshot, recorder, walkthrough and audit trials; synthetic fixtures and bundled helpers |
-| Windows | Updated shared screenshot/recorder/walkthrough commands and PowerShell exit handling; audit uses the recorder guidance | **Not runtime-tested on Windows**; no Windows host was available |
+| Windows | Updated shared screenshot/recorder/walkthrough commands and PowerShell exit handling; audit uses the recorder guidance | **Not runtime-tested on Windows**. The Linux/Windows [CI template](docs/ci/README.md) is ready; publishing it was blocked by the GitHub connection's missing `workflow` permission. |
 
 These statements concern repository source. Installed skill copies on other machines have not been verified or synchronized. Global agent defaults remain Linux-specific. See [setup and updates](docs/setup.md).
 
@@ -107,9 +107,9 @@ These statements concern repository source. Installed skill copies on other mach
 
 ## What we have measured
 
-We compared **agents writing Playwright/FFmpeg code from scratch, without loading skills or toolkit helpers**, against agents using the current skills. Twelve fresh sessions cover three workflows, each with **Terra and Luna** and identical task requirements within each pair.
+We compared **agents writing Playwright/FFmpeg code from scratch, without loading skills or toolkit helpers**, against agents using the toolkit at commit `5734c7f` (QA 0.5.3, Walkthrough 1.2.0). Twelve fresh sessions cover three workflows, each with **Terra and Luna** and identical task requirements within each pair. These are historical measurements from before the subsequent repairs; they do not measure the latest release.
 
-![Current toolkit skills versus agents writing from scratch: recorded total tokens, generated output tokens and model turns for six paired workflow/model comparisons](docs/assets/from-scratch.svg)
+![Toolkit at commit 5734c7f versus agents writing from scratch: recorded total tokens, generated output tokens and model turns for six paired workflow/model comparisons](docs/assets/from-scratch.svg)
 
 **These runs do not establish token savings.** The skill arm used more recorded total tokens in all six pairs. Terra’s recorder generated fewer output tokens (1,765 → 1,485), while its recorded total rose (208,191 → 215,823). Recorded totals include cached input and are not billed cost; the report also shows uncached input, tool calls and elapsed time.
 
@@ -118,6 +118,8 @@ Quality differed too. Luna’s baseline walkthrough lost its cursor/highlights a
 **Scope:** one run per task/model/approach, one synthetic app, warm dependencies, overlapping Linux sessions. The tested skills were already developed on this fixture. Different video pacing/formats and uncontrolled cache state limit timing/cost conclusions. Windows was not executed.
 
 [Read the direct baseline results, exact prompts, quality checks and receipts →](benchmarks/from-scratch/README.md)
+
+**Repairs and integration checks:** six final Terra/Luna workflow checks passed on Linux after twelve sessions, with all attempts retained. Eight final videos passed independent probe/decode checks. The current helpers keep screenshot outlines inside crop edges, hide recorder overlays in clean stills, parse quoted CSV fields, and retain navigation aids and take identity. The [repair report](benchmarks/integration-repair/README.md) records regression checks, failed attempts and remaining limitations. This is a separate Linux validation exercise, not a new token-savings comparison. The original baseline evidence above remains unchanged.
 
 <details>
 <summary><strong>Internal skill-revision experiments — not comparisons against writing from scratch</strong></summary>

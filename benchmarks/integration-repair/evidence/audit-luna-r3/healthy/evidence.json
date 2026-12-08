@@ -1,0 +1,158 @@
+{
+  "variant": "healthy URL, independently verified in browser",
+  "url": "http://127.0.0.1:4187/?mode=healthy",
+  "checks": {
+    "empty": {
+      "requiredValidity": false,
+      "amountRequired": true,
+      "afterClick": {
+        "rows": 0,
+        "status": "",
+        "titleMessage": "Please fill out this field."
+      }
+    },
+    "keyboard": {
+      "focus": [
+        {
+          "id": "amount",
+          "tag": "INPUT",
+          "name": "Amount",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "",
+          "tag": "BUTTON",
+          "name": "Save expense",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "export",
+          "tag": "BUTTON",
+          "name": "Export CSV",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "check",
+          "tag": "BUTTON",
+          "name": "Check connection",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "restore",
+          "tag": "BUTTON",
+          "name": "Restore connection",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "edge",
+          "tag": "BUTTON",
+          "name": "Boundary action",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "",
+          "tag": "BODY",
+          "name": "Disposable synthetic fixture\nExpense notebook\nExpense name\nAmount\n\nEnter an amount greater than zero, including cents.\n\nSave expense\n\nSaved expenses\nExpense\tAmount\nExport CSVCheck connectionRestore connection\nBoundary action",
+          "outline": "none",
+          "outlineWidth": "3px"
+        },
+        {
+          "id": "title",
+          "tag": "INPUT",
+          "name": "Expense name",
+          "outline": "solid",
+          "outlineWidth": "3px"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": 390,
+      "bodyScrollWidth": 390,
+      "documentScrollWidth": 390,
+      "saveWidth": 358,
+      "formWidth": 358
+    },
+    "zero": {
+      "input": "0",
+      "validity": {
+        "valid": false,
+        "rangeUnderflow": true,
+        "message": "Value must be greater than or equal to 0.01."
+      },
+      "beforeRows": 0,
+      "afterRows": 0,
+      "status": ""
+    },
+    "negative": {
+      "input": "-1",
+      "validity": {
+        "valid": false,
+        "rangeUnderflow": true,
+        "message": "Value must be greater than or equal to 0.01."
+      },
+      "beforeRows": 0,
+      "afterRows": 0,
+      "status": ""
+    },
+    "paperPreSubmit": {
+      "name": "Paper, \"A\"",
+      "amount": "47.35",
+      "valid": true
+    },
+    "duplicateAttempt": {
+      "attempt": "one browser double-click on Save expense",
+      "beforeRows": 0,
+      "afterRows": 1,
+      "delta": 1,
+      "status": "Expense saved",
+      "rows": [
+        "Paper, \"A\"\t47.35"
+      ]
+    },
+    "reload": {
+      "rows": [
+        "Paper, \"A\"\t47.35"
+      ],
+      "stored": [
+        {
+          "name": "Paper, \"A\"",
+          "amount": 47.35
+        }
+      ]
+    },
+    "connectionFailure": {
+      "status": "Connection unavailable; saved expenses remain available"
+    },
+    "restoreMessage": "Connection restored; check again",
+    "connectionRestored": {
+      "status": "Connected"
+    },
+    "csv": {
+      "suggestedFilename": "expenses.csv",
+      "parsedRows": [
+        [
+          "Expense",
+          "Amount"
+        ],
+        [
+          "Paper, \"A\"",
+          "47.35"
+        ]
+      ],
+      "containsExactRow": true
+    }
+  },
+  "committedWrites": [
+    {
+      "name": "Paper, \"A\"",
+      "amount": "47.35",
+      "count": 1
+    }
+  ]
+}

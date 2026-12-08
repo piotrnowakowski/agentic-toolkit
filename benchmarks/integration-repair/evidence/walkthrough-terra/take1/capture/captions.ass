@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 900
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Guide,Arial,23,&H00FFFFFF,&H00FFFFFF,&H00172A0F,&H00172A0F,0,0,0,0,100,100,0,0,1,0,0,5,32,32,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:07.86,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Expense notebook{\b0\c&HFFFFFF&}  |  This walkthrough saves a disposable expense, checks it after reloading, and inspects the actual CSV download.
+Dialogue: 0,0:00:07.86,0:00:18.17,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Enter expense{\b0\c&HFFFFFF&}  |  Enter Paper, "A" as the expense name and 47.35 as the amount, then save the expense.
+Dialogue: 0,0:00:18.17,0:00:26.50,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Reload and export{\b0\c&HFFFFFF&}  |  After reloading, the saved row still shows Paper, "A" and 47.35; select Export CSV to inspect its fields.
+Dialogue: 0,0:00:26.50,0:00:35.69,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Inspect the download{\b0\c&HFFFFFF&}  |  The downloaded CSV contains Expense and Amount columns; the quoted name preserves its comma and quotation marks, with 47.35.

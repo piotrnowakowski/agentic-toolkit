@@ -1,0 +1,33 @@
+{
+  "zeroValid": true,
+  "negativeValid": true,
+  "nameLabelCount": 1,
+  "amountLabelCount": 1,
+  "tabSequence": [
+    {
+      "id": "title",
+      "tag": "INPUT",
+      "txt": ""
+    },
+    {
+      "id": "amount",
+      "tag": "INPUT",
+      "txt": ""
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "txt": "Save expense"
+    },
+    {
+      "id": "export",
+      "tag": "BUTTON",
+      "txt": "Export CSV"
+    },
+    {
+      "id": "check",
+      "tag": "BUTTON",
+      "txt": "Check connection"
+    }
+  ]
+}

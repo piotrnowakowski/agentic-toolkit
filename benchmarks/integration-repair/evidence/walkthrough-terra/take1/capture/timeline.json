@@ -1,0 +1,34 @@
+[
+  {
+    "t": 0.04608695652173913,
+    "kind": "caption",
+    "label": "Expense notebook",
+    "text": "This walkthrough saves a disposable expense, checks it after reloading, and inspects the actual CSV download.",
+    "tone": "step",
+    "rawTime": 0.053
+  },
+  {
+    "t": 7.863478260869565,
+    "kind": "caption",
+    "label": "Enter expense",
+    "text": "Enter Paper, \"A\" as the expense name and 47.35 as the amount, then save the expense.",
+    "tone": "step",
+    "rawTime": 9.043
+  },
+  {
+    "t": 18.167826086956524,
+    "kind": "caption",
+    "label": "Reload and export",
+    "text": "After reloading, the saved row still shows Paper, \"A\" and 47.35; select Export CSV to inspect its fields.",
+    "tone": "step",
+    "rawTime": 20.893
+  },
+  {
+    "t": 26.496521739130436,
+    "kind": "caption",
+    "label": "Inspect the download",
+    "text": "The downloaded CSV contains Expense and Amount columns; the quoted name preserves its comma and quotation marks, with 47.35.",
+    "tone": "step",
+    "rawTime": 30.471
+  }
+]

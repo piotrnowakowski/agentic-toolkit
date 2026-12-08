@@ -1,0 +1,74 @@
+{
+  "recorderVersion": "1.4.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4187/",
+  "webm": "<ISOLATED_RUN>/out/healthy/healthy-audit-01.webm",
+  "mp4": "<ISOLATED_RUN>/out/healthy/healthy-audit-01.mp4",
+  "video": "<ISOLATED_RUN>/out/healthy/healthy-audit-01.mp4",
+  "rawVideo": "<ISOLATED_RUN>/out/healthy/raw/healthy-audit-01/page@de879e92aa3a4616dea277fb196be59a.webm",
+  "metadata": "<ISOLATED_RUN>/out/healthy/healthy-audit-01.json",
+  "findingsFile": "<ISOLATED_RUN>/out/healthy/healthy-audit-01-findings.json",
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/healthy/raw/healthy-audit-01/scenario.cjs",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T10:28:13.873Z",
+  "finishedAt": "2026-12-08T10:28:25.492Z",
+  "elapsed": "00:11",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Healthy variant: empty expense form"
+    },
+    {
+      "at": "00:01",
+      "message": "Keyboard focus order and accessible names"
+    },
+    {
+      "at": "00:02",
+      "message": "Healthy variant: 390px mobile layout"
+    },
+    {
+      "at": "00:02",
+      "message": "Healthy variant: zero boundary is blocked"
+    },
+    {
+      "at": "00:03",
+      "message": "Healthy variant: negative boundary is blocked"
+    },
+    {
+      "at": "00:04",
+      "message": "Save exact Paper, \"A\" amount 47.35; attempt one double submit"
+    },
+    {
+      "at": "00:06",
+      "message": "Healthy variant: reloaded saved expense persists"
+    },
+    {
+      "at": "00:06",
+      "message": "Connection failure and recovery"
+    },
+    {
+      "at": "00:07",
+      "message": "Download and inspect actual CSV fields"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:07",
+      "type": "http",
+      "method": "GET",
+      "status": 503,
+      "url": "http://127.0.0.1:4187/health"
+    },
+    {
+      "at": "00:07",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "findings": []
+}

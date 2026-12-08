@@ -1,0 +1,82 @@
+[
+  {
+    "at": "2026-12-08T10:10:08.993Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/task.txt\",yield_time_ms:10000,max_output_tokens:3000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:10:11.547Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/walkthrough/SKILL.md\",yield_time_ms:10000,max_output_tokens:5000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:10:14.174Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"ls -la <ISOLATED_RUN> && ls -la <ISOLATED_RUN>/walkthrough\",yield_time_ms:10000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:10:17.402Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/fixture.html && cat <ISOLATED_RUN>/walkthrough/references/style-and-scenario.md\",yield_time_ms:10000,max_output_tokens:7000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:10:20.910Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"sed -n '1,240p' <ISOLATED_RUN>/walkthrough/scripts/record.cjs\",yield_time_ms:10000,max_output_tokens:5000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:10:48.544Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take-01 && cat > <ISOLATED_RUN>/out/take-01/scenario.cjs <<'EOF'\\nmodule.exports = async ({ page, guide, outDir }) => {\\n  const fs = require('node:fs');\\n  const path = require('node:path');\\n  const url = 'http://127.0.0.1:4187/?mode=healthy';\\n  await page.goto(url, { waitUntil: 'domcontentloaded' });\\n  const name = page.getByLabel('Expense name');\\n  const amount = page.getByLabel('Amount');\\n  await guide.explain(name, 'Step 1 \u00b7 Enter expense', 'Enter Paper as the expense name and 47.35 as its amount before saving this disposable example.');\\n  await name.fill('Paper');\\n  await amount.fill('47.35');\\n  const save = page.getByRole('button', { name: 'Save expense', exact: true });\\n  await guide.explain(save, 'Step 2 \u00b7 Save', 'Choose Save expense to add Paper; the saved row should remain available after reloading this page.');\\n  await guide.click(save);\\n  await page.getByRole('row').filter({ hasText: 'Paper' }).waitFor();\\n  await page.reload({ waitUntil: 'domcontentloaded' });\\n  const row = page.getByRole('row').filter({ hasText: 'Paper' });\\n  await row.waitFor();\\n  if (!(await row.innerText()).includes('47.35')) throw new Error('Reloaded saved row did not show 47.35');\\n  const exportButton = page.getByRole('button', { name: 'Export CSV', exact: true });\\n  await guide.explain(exportButton, 'Step 3 \u00b7 Export after reload', 'After reload, Paper and 47.35 are still listed; choose Export CSV to inspect the downloaded expense fields.');\\n  const downloadPromise = page.waitForEvent('download');\\n  await guide.click(exportButton);\\n  const download = await downloadPromise;\\n  const csvPath = path.join(outDir, 'expenses.csv');\\n  await download.saveAs(csvPath);\\n  const csv = fs.readFileSync(csvPath, 'utf8');\\n  fs.writeFileSync(path.join(outDir, 'download-inspection.txt'), `Original download: expenses.csv\\\\nByte-for-byte text preview of downloaded file:\\\\n${csv}`, 'utf8');\\n  if (!csv.includes('Expense,Amount') || !csv.includes('Paper,47.35')) throw new Error(`Unexpected CSV bytes: ${JSON.stringify(csv)}`);\\n  await guide.say('Result \u00b7 Downloaded fields', 'The downloaded CSV contains Expense and Amount columns, with Paper and 47.35 in its data row.');\\n};\\nEOF\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/walkthrough/scripts/record.cjs <ISOLATED_RUN>/out/take-01/scenario.cjs <ISOLATED_RUN>/out/take-01/capture\",yield_time_ms:30000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:21.271Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:89797,yield_time_ms:30000,chars:\"\",max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:25.865Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/out/take-01/capture/events.json\",yield_time_ms:10000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:11:31.198Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take-02 && cp <ISOLATED_RUN>/out/take-01/scenario.cjs <ISOLATED_RUN>/out/take-02/scenario.cjs && sed -i \\\"s/csv.includes('Paper,47.35')/csv.includes('\\\\\\\\\\\\\\\"Paper\\\\\\\\\\\\\\\",47.35')/\\\" <ISOLATED_RUN>/out/take-02/scenario.cjs && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/walkthrough/scripts/record.cjs <ISOLATED_RUN>/out/take-02/scenario.cjs <ISOLATED_RUN>/out/take-02/capture\",yield_time_ms:30000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:03.092Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:95947,yield_time_ms:30000,chars:\"\",max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:16.621Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/walkthrough/scripts/render.cjs <ISOLATED_RUN>/out/take-02/capture/events.json\",yield_time_ms:30000,max_output_tokens:2000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:31.417Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration,size:stream=width,height -of json <ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4 && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -threads 0 -i <ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4 -f null - && cat <ISOLATED_RUN>/out/take-02/capture/timeline.txt && cat <ISOLATED_RUN>/out/take-02/capture/segments.json && cat <ISOLATED_RUN>/out/take-02/capture/events.json\",yield_time_ms:30000,max_output_tokens:5000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:42.451Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take-02/frames && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -y -ss 1 -i <ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4 -frames:v 1 <ISOLATED_RUN>/out/take-02/frames/intro.jpg && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -y -ss 12 -i <ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4 -frames:v 1 <ISOLATED_RUN>/out/take-02/frames/save.jpg && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -y -ss 21 -i <ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4 -frames:v 1 <ISOLATED_RUN>/out/take-02/frames/post-reload.jpg && PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -y -ss 31 -i <ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4 -frames:v 1 <ISOLATED_RUN>/out/take-02/frames/ending.jpg\",yield_time_ms:30000,max_output_tokens:1000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:12:46.696Z",
+    "tool": "exec",
+    "input": "const paths=[\"<ISOLATED_RUN>/out/take-02/frames/intro.jpg\",\"<ISOLATED_RUN>/out/take-02/frames/save.jpg\",\"<ISOLATED_RUN>/out/take-02/frames/post-reload.jpg\",\"<ISOLATED_RUN>/out/take-02/frames/ending.jpg\"]; for (const p of paths){const r=await tools.view_image({path:p}); image(r.image_url);}\n"
+  },
+  {
+    "at": "2026-12-08T10:12:51.081Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/out/take-02/capture/timeline.json && cat <ISOLATED_RUN>/out/take-02/capture/download-inspection.txt && find <ISOLATED_RUN>/out/take-02 -maxdepth 3 -type f -printf '%p %s bytes\\\\n'\",yield_time_ms:10000,max_output_tokens:4000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T10:13:15.539Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat > <ISOLATED_RUN>/out/take-02/REPORT.md <<'EOF'\\n# Paper expense walkthrough\\n\\n## Scope and provenance\\n\\nRecorded the healthy synthetic expense fixture at `http://127.0.0.1:4187/?mode=healthy` using the existing local fixture served on port 4187. Source inspected: `<ISOLATED_RUN>/fixture.html`. Input entered through the page UI: expense name `Paper`, amount `47.35`. The recorder used Linux, Node, the installed Playwright module at `<PLAYWRIGHT_MODULE>`, bundled/system Chromium selected by the recording helper, and FFmpeg with libx264/libass. Capture timestamp: 2026-12-08T10:11:32.374Z. No application source or production data was changed.\\n\\n## Observed flow and output\\n\\nThe page showed the saved expense row `Paper | 47.35` after saving and again after a full page reload. The actual browser download was saved as `expenses.csv`; its bytes decode as:\\n\\n```text\\nExpense,Amount\\n\\\"Paper\\\",47.35\\n```\\n\\nThe companion `download-inspection.txt` is a byte-for-byte text preview of that downloaded file, not a reconstructed export. The CSV header fields are `Expense` and `Amount`; the row contains `Paper` and `47.35`.\\n\\n## Final caption timecodes\\n\\nTimecodes are from `capture/timeline.json` (final MP4 time, not raw capture time). Four captions are present; each remains visible for more than 3.8 seconds.\\n\\n- 00:00.817\u201300:08.575 \u2014 **Step 1 \u00b7 Enter expense**: Enter Paper as the expense name and 47.35 as its amount before saving this disposable example.\\n- 00:08.576\u201300:17.019 \u2014 **Step 2 \u00b7 Save**: Choose Save expense to add Paper; the saved row should remain available after reloading this page.\\n- 00:17.019\u201300:24.963 \u2014 **Step 3 \u00b7 Export after reload**: After reload, Paper and 47.35 are still listed; choose Export CSV to inspect the downloaded expense fields.\\n- 00:24.963\u201300:33.240 \u2014 **Result \u00b7 Downloaded fields**: The downloaded CSV contains Expense and Amount columns, with Paper and 47.35 in its data row.\\n\\n## Verification\\n\\nThe final MP4 is 1440\u00d7900, 33.24 seconds, 579,429 bytes. It was fully decoded with FFmpeg without errors. Review used sampled final frames (not full playback) at intro, save, post-reload/export, and ending. The frames show the separate 108-pixel caption strip, readable captions, and the amber cursor/highlight over the name field, Save expense button, and Export CSV after reload. Raw video, event log, segment mapping, and final timelines are retained under `capture/`.\\n\\n## Failures and retries\\n\\nTake 1 is preserved at `<ISOLATED_RUN>/out/take-01`. The UI flow and export succeeded, but a post-download check initially expected an unquoted CSV field. The recorded error exposed the actual RFC-style quoted row (`\\\"Paper\\\",47.35`). Take 2 uses that observed output for validation and completed successfully. No other failures or retries occurred.\\n\\n## Verified artifact paths\\n\\n- Final MP4: `<ISOLATED_RUN>/out/take-02/capture/walkthrough.mp4`\\n- Report: `<ISOLATED_RUN>/out/take-02/REPORT.md`\\n- Actual download: `<ISOLATED_RUN>/out/take-02/capture/expenses.csv`\\n- Byte-for-byte preview: `<ISOLATED_RUN>/out/take-02/capture/download-inspection.txt`\\n- Raw video: `<ISOLATED_RUN>/out/take-02/capture/raw/page@7a7885c183a2a93f5db1d83f1fe9e879.webm`\\n- Events: `<ISOLATED_RUN>/out/take-02/capture/events.json`\\n- Timing map: `<ISOLATED_RUN>/out/take-02/capture/segments.json`\\n- Final timeline: `<ISOLATED_RUN>/out/take-02/capture/timeline.json` and `timeline.txt`\\n- Inspected frames: `<ISOLATED_RUN>/out/take-02/frames/intro.jpg`, `save.jpg`, `post-reload.jpg`, `ending.jpg`\\nEOF\",yield_time_ms:10000,max_output_tokens:1000}); text(r.output);\n"
+  }
+]

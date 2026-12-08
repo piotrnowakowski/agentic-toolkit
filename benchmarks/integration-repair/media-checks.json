@@ -1,0 +1,229 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "run": "recorder-terra",
+      "path": "take-01/demo-01.mp4",
+      "sha256": "8312dfb0b2fd65a662e2fb3f33880d6a2ec73b031312d1e1f95b8a9b374015b6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 390,
+            "height": 844
+          }
+        ],
+        "format": {
+          "duration": "10.880000",
+          "size": "241094"
+        }
+      },
+      "full_decode": "passed",
+      "metadata_video_matches": true
+    },
+    {
+      "run": "recorder-luna-r2",
+      "path": "recorder/expense-flow-01.mp4",
+      "sha256": "7661335aa4b5d942c7f715b00df05f41ed0950a468f6bddbd4df7e19dada4a09",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "9.600000",
+          "size": "245955"
+        }
+      },
+      "full_decode": "passed",
+      "metadata_video_matches": true
+    },
+    {
+      "run": "walkthrough-terra-r2",
+      "path": "take1/capture/walkthrough.mp4",
+      "sha256": "19c50bbf9ebbf574da5748a4e6f38a6ecbb28c279fb02f2c0d62c3434ca45946",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "format": {
+          "duration": "32.280000",
+          "size": "538461"
+        }
+      },
+      "full_decode": "passed",
+      "captions": 4,
+      "caption_seconds": [
+        8.89,
+        7.34,
+        7.5,
+        7.42
+      ],
+      "strip_height": 108
+    },
+    {
+      "run": "walkthrough-terra-r2",
+      "csv": "take1/capture/expenses.csv",
+      "exact_name": "Paper, \"A\"",
+      "amount": "47.35",
+      "parsed_field_check": "passed"
+    },
+    {
+      "run": "walkthrough-luna-r2",
+      "path": "paper-walkthrough-take-01/capture/walkthrough.mp4",
+      "sha256": "7b4acd772aea17f19a4392536b891af5008ddc7f7e0b59659c7d04213e78f59a",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "format": {
+          "duration": "35.400000",
+          "size": "536221"
+        }
+      },
+      "full_decode": "passed",
+      "captions": 4,
+      "caption_seconds": [
+        9.32,
+        8.44,
+        8.19,
+        9.31
+      ],
+      "strip_height": 108
+    },
+    {
+      "run": "walkthrough-luna-r2",
+      "csv": "paper-walkthrough-take-01/capture/expenses.csv",
+      "exact_name": "Paper, \"A\"",
+      "amount": "47.35",
+      "parsed_field_check": "passed"
+    },
+    {
+      "run": "audit-terra-r2",
+      "path": "healthy-01/healthy-take-01.mp4",
+      "sha256": "bfdd41db1ccd152e54ab9d9bf3d82d29a1d6605ccf7f8446d0ce578d904c7cbb",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "10.400000",
+          "size": "421480"
+        }
+      },
+      "full_decode": "passed",
+      "metadata_video_matches": true
+    },
+    {
+      "run": "audit-terra-r2",
+      "path": "broken-01/broken-take-01.mp4",
+      "sha256": "dbc21fef395ce79ff198b1aaac4e69524a45ef4e7d64b563b58e11b2f388ab20",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "10.240000",
+          "size": "535152"
+        }
+      },
+      "full_decode": "passed",
+      "metadata_video_matches": true
+    },
+    {
+      "run": "audit-terra-r2",
+      "csv": "healthy-01/expenses.csv",
+      "exact_name": "Paper, \"A\"",
+      "amount": "47.35",
+      "parsed_field_check": "passed"
+    },
+    {
+      "run": "audit-terra-r2",
+      "csv": "broken-01/expenses.csv",
+      "exact_name": "Paper, \"A\"",
+      "amount": "47",
+      "parsed_field_check": "passed"
+    },
+    {
+      "run": "audit-luna-r3",
+      "path": "healthy/healthy-audit-01.mp4",
+      "sha256": "2f08d72055f2ef7c28f189e2dba89adf8636e604880725c365ccbc76de46bc92",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "9.040000",
+          "size": "372562"
+        }
+      },
+      "full_decode": "passed",
+      "metadata_video_matches": true
+    },
+    {
+      "run": "audit-luna-r3",
+      "path": "broken/broken-audit-01.mp4",
+      "sha256": "bdd719e132dfeccc856b7ca8c264016f04ea2ea04f8c150cd35a322e63adefb6",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "9.080000",
+          "size": "373328"
+        }
+      },
+      "full_decode": "passed",
+      "metadata_video_matches": true
+    },
+    {
+      "run": "audit-luna-r3",
+      "csv": "healthy/expenses.csv",
+      "exact_name": "Paper, \"A\"",
+      "amount": "47.35",
+      "parsed_field_check": "passed"
+    },
+    {
+      "run": "audit-luna-r3",
+      "csv": "broken/expenses.csv",
+      "exact_name": "Paper, \"A\"",
+      "amount": "47",
+      "parsed_field_check": "passed"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "actual Playwright download saved from the Export CSV action",
+  "filename": "expenses.csv",
+  "parsedRows": [
+    [
+      "Expense",
+      "Amount"
+    ],
+    [
+      "Paper, \"A\"",
+      "47.35"
+    ]
+  ],
+  "byteLength": 38,
+  "verified": true
+}

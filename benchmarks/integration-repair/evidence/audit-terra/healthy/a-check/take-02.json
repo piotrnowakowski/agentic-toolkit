@@ -1,0 +1,28 @@
+{
+  "recorderVersion": "1.4.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4187/",
+  "webm": "<ISOLATED_RUN>/out/healthy/a-check/take-02.webm",
+  "mp4": "<ISOLATED_RUN>/out/healthy/a-check/take-02.mp4",
+  "video": "<ISOLATED_RUN>/out/healthy/a-check/take-02.mp4",
+  "rawVideo": "<ISOLATED_RUN>/out/healthy/a-check/raw/take-02/page@adab2eb67562f70443750b79f3f1ac97.webm",
+  "metadata": "<ISOLATED_RUN>/out/healthy/a-check/take-02.json",
+  "findingsFile": "<ISOLATED_RUN>/out/healthy/a-check/take-02-findings.json",
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/healthy/a-check/raw/take-02/scenario.cjs",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T10:14:07.908Z",
+  "finishedAt": "2026-12-08T10:14:13.230Z",
+  "elapsed": "00:05",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Save one-character name A for 47.35"
+    }
+  ],
+  "observations": [],
+  "findings": []
+}

@@ -2,7 +2,7 @@
 name: pre-pr-feature-audit
 description: Audit a branch's user-facing feature in a real browser before a PR, test success/failure/persistence/responsive/export scenarios, record reproducible evidence, and deliver an evidence-backed GO/NO-GO report. Not for code-only review or security audits.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Pre-PR Feature Audit
@@ -50,6 +50,8 @@ A failure message verifies failure handling only. Mark recovery passed only afte
 ## Capture and verify
 
 Use one deterministic recorder scenario under the chosen artifact directory (default `output/browser-demo-recording/<audit-take>/scenario.cjs`). Give every retry its own subdirectory for screenshots, downloads and video so earlier evidence cannot be overwritten. Include entry, action, important failure/decision and terminal state. Use accurate concise step labels, real state waits and no secret data. A failure is useful evidence; do not retry merely to hide it. Preserve all partial takes and keep product failure separate from recorder failure.
+
+Track committed writes across all variants and attempts, including boundary values and partial takes. Deleting test data or opening a new context does not reset a task's write allowance. Before a retry, calculate the remaining allowance and reuse already valid evidence; report a coverage gap if finishing would exceed it. Capture the observed state before clearing or resetting it. Link failed takes to their archived scenario snapshots, which preserve the code that actually ran.
 
 Capture UI evidence with the recorder’s `screenshot({path, fullPage:true})` helper so recording captions/highlights do not obscure controls or values; **open representative screenshots** for the design review. Verify the final video outcome, nonzero duration/size and **open** an extracted representative frame from the exact video being delivered. Match the report, screenshots, downloads and video to one identified take; disclose earlier attempts instead of silently linking the first recording. Use MP4 when available, otherwise verified WebM. Reuse recorder output/metadata; fetch full technical details only as needed. Batch independent artifact checks. Time-link every recorded issue, identifying any issue outside the clip as screenshot-only evidence. Do not infer root causes from technical logs alone.
 

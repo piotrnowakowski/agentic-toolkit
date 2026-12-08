@@ -2,7 +2,7 @@
 name: browser-demo-recorder
 description: Record a real browser flow with the bundled Playwright recorder for PR evidence, bug reproduction, demos or “show it works” requests. Use before writing a custom video recorder. For still images use before-after-screenshots; for captioned tutorials use feature-walkthrough.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # Browser Demo Recorder
@@ -19,13 +19,14 @@ Exercise the real frontend, backend, authentication, data and AI/tool calls invo
 
 1. Infer URL, persona and flow from the task/repository. Reuse healthy services; record the identity of any service you start. Ask only for consequential missing choices.
 2. Put scenario and evidence in an ignored `output/browser-demo-recording/` directory, unless the task supplies a location. Use a new `--name` per take; existing takes are refused, not overwritten. If the scenario writes screenshots/downloads, use a new take subdirectory too: changing the name protects helper files, not scenario-owned filenames.
-3. Write a CommonJS scenario with real locators and assertions. Navigation belongs in the scenario when using `--script`; `--wait-for` only checks server readiness.
+3. Write a CommonJS scenario with real locators and assertions. Run `node --check "<output>/scenario.cjs"` before capture and after repairs; fix syntax errors before opening the browser. This does not detect undefined variables or prove the flow works. Navigation belongs in the scenario when using `--script`; `--wait-for` only checks server readiness.
 4. Run the helper, inspect the outcome and verify the actual artifact. Batch independent checks in one tool call when practical. Reuse returned evidence; do not repeatedly read helpers or metadata.
 5. Deliver the verified video and truthful scope/limits. Quick PR evidence needs two or three sentences, no report file. For a requested demo/report/audit, read [report-template.md](references/report-template.md) once and save the report alongside the evidence.
 
 Commands below use quoted placeholders and work in Bash or PowerShell. Replace paths and URL. Use `--headless` for local/CI; `--headed` for public sites or a requested visible browser.
 
 ```text
+node --check "<output>/scenario.cjs"
 node "<skill-dir>/scripts/record_demo.cjs" --script "<output>/scenario.cjs" --wait-for "http://localhost:3000/" --output-dir "<output>" --name "demo-01" --headless --summary
 ffprobe -v error -show_entries format=duration,size -of json "<returned-video-path>"
 ffmpeg -v error -y -ss 2 -i "<returned-video-path>" -frames:v 1 -update 1 "<output>/preview.png"

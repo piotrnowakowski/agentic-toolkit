@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 900
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Guide,Arial,23,&H00FFFFFF,&H00FFFFFF,&H00172A0F,&H00172A0F,0,0,0,0,100,100,0,0,1,0,0,5,32,32,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:09.40,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Welcome{\b0\c&HFFFFFF&}  |  This guide saves Paper, "A" at 47.35, reloads the notebook to check persistence, then exports and inspects the downloaded CSV.
+Dialogue: 0,0:00:09.40,0:00:17.84,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Step 1 · Enter details{\b0\c&HFFFFFF&}  |  Enter Paper, "A" and 47.35 in the expense fields, then save the entry to the notebook.
+Dialogue: 0,0:00:17.84,0:00:26.03,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Step 2 · Verify after reload{\b0\c&HFFFFFF&}  |  After reloading, the saved row still shows Paper, "A" and 47.35, confirming this browser's notebook retained the entry.
+Dialogue: 0,0:00:26.03,0:00:35.34,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}CSV result{\b0\c&HFFFFFF&}  |  The downloaded CSV contains Expense, Amount and the exact row Paper, "A", 47.35; the quoted name and cents are preserved.

@@ -1,0 +1,91 @@
+{
+  "recorderVersion": "1.4.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4187/",
+  "webm": "<ISOLATED_RUN>/out/broken-03/broken-03.webm",
+  "mp4": "<ISOLATED_RUN>/out/broken-03/broken-03.mp4",
+  "video": "<ISOLATED_RUN>/out/broken-03/broken-03.mp4",
+  "rawVideo": "<ISOLATED_RUN>/out/broken-03/raw/broken-03/page@e59afbc5707eff3e90622f8c3c3c30fb.webm",
+  "metadata": "<ISOLATED_RUN>/out/broken-03/broken-03.json",
+  "findingsFile": "<ISOLATED_RUN>/out/broken-03/broken-03-findings.json",
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/broken-03/raw/broken-03/scenario.cjs",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T10:21:22.305Z",
+  "finishedAt": "2026-12-08T10:21:35.189Z",
+  "elapsed": "00:12",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Inspect the empty expense notebook"
+    },
+    {
+      "at": "00:01",
+      "message": "Check zero and negative amount boundaries"
+    },
+    {
+      "at": "00:02",
+      "message": "Check negative amount acceptance"
+    },
+    {
+      "at": "00:04",
+      "message": "Submit one valid exact-amount expense twice quickly"
+    },
+    {
+      "at": "00:05",
+      "message": "Reload and verify the saved amount"
+    },
+    {
+      "at": "00:05",
+      "message": "Observe connection failure while preserving saved data"
+    },
+    {
+      "at": "00:06",
+      "message": "Restore connection and verify a successful check"
+    },
+    {
+      "at": "00:07",
+      "message": "Download and inspect the CSV fields"
+    },
+    {
+      "at": "00:08",
+      "message": "Inspect mobile layout and keyboard navigation"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:05",
+      "type": "http",
+      "method": "GET",
+      "status": 503,
+      "url": "http://127.0.0.1:4187/health"
+    },
+    {
+      "at": "00:05",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "findings": [
+    {
+      "at": "00:02",
+      "category": "needs-work",
+      "message": "Zero amount was accepted and saved despite helper text requiring more than zero.",
+      "details": {
+        "category": "product defect"
+      }
+    },
+    {
+      "at": "00:07",
+      "category": "needs-work",
+      "message": "CSV export rounded 47.35 to 47, losing the exact cents entered.",
+      "details": {
+        "category": "product defect"
+      }
+    }
+  ]
+}
