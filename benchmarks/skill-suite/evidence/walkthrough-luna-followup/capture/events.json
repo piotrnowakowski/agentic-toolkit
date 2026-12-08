@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "scenarioSnapshot": "<WORK>/runs/walkthrough-luna-followup/capture/scenario.cjs",
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.986,
+      "kind": "caption",
+      "label": "Step 1 · Save the expense",
+      "text": "Enter Stationery and 125.50, then save it in the expense notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 8.757,
+      "kind": "caption",
+      "label": "Step 2 · Check persistence",
+      "text": "After reloading, Stationery remains listed at 125.50, confirming the saved entry persisted.",
+      "tone": "step"
+    },
+    {
+      "t": 15.878,
+      "kind": "caption",
+      "label": "Step 3 · Export the notebook",
+      "text": "Export CSV downloads the notebook; inspect that saved file to compare its amount with the table.",
+      "tone": "step"
+    },
+    {
+      "t": 24.485,
+      "kind": "finding",
+      "message": "The downloaded CSV row is \"Stationery\",126; the reloaded table displayed 125.50."
+    },
+    {
+      "t": 24.485,
+      "kind": "caption",
+      "label": "Result · CSV differs",
+      "text": "The downloaded CSV rounds Stationery to 126, while the saved table retains 125.50.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:22:14.242Z",
+  "video": "<WORK>/runs/walkthrough-luna-followup/capture/raw/page@62118e8d94ff8782d679d40e6a8022c5.webm"
+}

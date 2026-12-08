@@ -1,0 +1,4 @@
+00:01  Step 1 · Save | Enter Stationery and 125.50, then save to add this disposable expense to the notebook.
+00:08  Step 2 · Verify reload | After reloading, the table still shows Stationery at 125.50, confirming this local entry persisted.
+00:15  Step 3 · Export | Export the saved notebook, then inspect the downloaded file itself to check the amount it contains.
+00:23  Export result | The downloaded expenses.csv contains Stationery,126; it rounds the saved 125.50 amount to a whole number.

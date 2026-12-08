@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 1.174,
+      "kind": "caption",
+      "label": "Create an expense",
+      "text": "Enter Stationery as the expense name and 125.50 as the amount.",
+      "tone": "step"
+    },
+    {
+      "t": 8.053,
+      "kind": "caption",
+      "label": "Save expense",
+      "text": "Save the expense, then reload the page to check that it persists.",
+      "tone": "step"
+    },
+    {
+      "t": 16.157,
+      "kind": "caption",
+      "label": "Export CSV",
+      "text": "Stationery remains at 125.50 after reload. Export the notebook to inspect its CSV.",
+      "tone": "step"
+    },
+    {
+      "t": 23.729,
+      "kind": "finding",
+      "message": "The downloaded CSV contains 126 for Stationery, while the saved expense shows 125.50."
+    },
+    {
+      "t": 23.923,
+      "kind": "caption",
+      "label": "Inspect the download",
+      "text": "This byte-for-byte text preview of the downloaded CSV shows 126, not the saved 125.50.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:14:48.909Z",
+  "video": "<WORK>/runs/walkthrough-terra-candidate/capture/raw/page@48a9f5a77ecd45e8fd9f68beb36fd4a0.webm"
+}

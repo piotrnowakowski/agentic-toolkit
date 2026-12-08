@@ -1,0 +1,25 @@
+{
+  "partial_exit_2": true,
+  "partial_metadata_false": true,
+  "partial_video_nonempty": true,
+  "failed_request_captured": true,
+  "diagnostics_preserved": true,
+  "retry_refused": true,
+  "prior_evidence_unchanged": true,
+  "stdout_bytes": 931,
+  "metadata_bytes": 10506,
+  "first_exit": 2,
+  "retry_exit": 1,
+  "hashes_before": {
+    "take-findings.json": "57c2ef9f8e9f3995b1db3dd336eb595e085a111feaa7e8a99ac38a8af311f8bc",
+    "take.webm": "121d0edb72c13a766e01a9584b94546a2965e2a64134422e951110dbc120a918",
+    "take.json": "aac666266c0ebafe3ea65d836d431d231c3bb8fcbe0cdd05ed2521d2c6c633a8",
+    "raw/take/page@08b5c6f0ecb6fb93af39054b1549b17c.webm": "121d0edb72c13a766e01a9584b94546a2965e2a64134422e951110dbc120a918"
+  },
+  "hashes_after": {
+    "take-findings.json": "57c2ef9f8e9f3995b1db3dd336eb595e085a111feaa7e8a99ac38a8af311f8bc",
+    "take.webm": "121d0edb72c13a766e01a9584b94546a2965e2a64134422e951110dbc120a918",
+    "take.json": "aac666266c0ebafe3ea65d836d431d231c3bb8fcbe0cdd05ed2521d2c6c633a8",
+    "raw/take/page@08b5c6f0ecb6fb93af39054b1549b17c.webm": "121d0edb72c13a766e01a9584b94546a2965e2a64134422e951110dbc120a918"
+  }
+}

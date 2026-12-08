@@ -1,0 +1,97 @@
+[
+  {
+    "at": "2026-12-08T05:59:43.910Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <WORK>/prompts/walkthrough-terra-original.txt\",\"workdir\":\"<INITIAL_CWD>\",\"max_output_tokens\":10000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:59:46.474Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <WORK>/original/walkthrough/SKILL.md\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":20000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:59:51.117Z",
+    "tool": "exec",
+    "input": "const results = await Promise.all([tools.exec_command({cmd:\"cat <WORK>/original/walkthrough/references/style-and-scenario.md\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":20000}),tools.exec_command({cmd:\"cat <WORK>/original/recorder/SKILL.md\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":12000}),tools.exec_command({cmd:\"ls -la <WORK>/original/walkthrough/scripts && curl -s http://127.0.0.1:4179 | head -80\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":5000})]); for (const r of results) text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T05:59:56.929Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <WORK>/original/walkthrough/scripts/record.cjs\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":14000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:11.960Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat > scenario.cjs <<'EOF'\\nconst fs = require('node:fs');\\nconst path = require('node:path');\\nconst { pathToFileURL } = require('node:url');\\nmodule.exports = async ({ page, guide, outDir }) => {\\n  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });\\n  const name = page.getByLabel('Expense name');\\n  await guide.explain(name, 'Step 1 \u00b7 Enter an expense', 'Enter Stationery and 125.50 to create a sample expense.');\\n  await name.fill('Stationery');\\n  await page.getByLabel('Amount', { exact: true }).fill('125.50');\\n  const save = page.getByRole('button', { name: 'Save expense' });\\n  await guide.explain(save, 'Step 2 \u00b7 Save', 'Select Save expense, then check the saved amount in the table.');\\n  await guide.click(save);\\n  const row = page.getByRole('row').filter({ hasText: 'Stationery' });\\n  await row.getByText('125.50', { exact: true }).waitFor();\\n  await page.reload({ waitUntil: 'domcontentloaded' });\\n  await row.getByText('125.50', { exact: true }).waitFor();\\n  await guide.explain(row, 'Step 3 \u00b7 Verify persistence', 'After reloading, Stationery still appears with the amount 125.50.');\\n  const downloadPromise = page.waitForEvent('download');\\n  await guide.click(page.getByRole('button', { name: 'Export CSV' }));\\n  const download = await downloadPromise;\\n  const csv = path.join(outDir, 'expenses.csv');\\n  await download.saveAs(csv);\\n  const data = fs.readFileSync(csv, 'utf8');\\n  if (!data.includes('\\\"Stationery\\\",126')) throw new Error('Downloaded CSV did not contain the observed expected row: ' + data);\\n  guide.finding('The downloaded CSV contains Stationery,126 while the saved table shows 125.50.');\\n  const textCopy = path.join(outDir, 'expenses-inspection.txt');\\n  fs.copyFileSync(csv, textCopy);\\n  await page.goto(pathToFileURL(textCopy).href);\\n  await page.getByText('\\\"Stationery\\\",126').waitFor();\\n  await guide.say('Step 4 \u00b7 Inspect the CSV', 'The downloaded CSV contains 126 for Stationery: cents were rounded in the export.');\\n};\\nEOF\\nPATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <WORK>/original/walkthrough/scripts/record.cjs scenario.cjs capture\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"yield_time_ms\":1000,\"max_output_tokens\":2000});text(r.output); if(r.session_id) text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:16.257Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:58448,chars:\"\",yield_time_ms:1000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:23.558Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:58448,chars:\"\",yield_time_ms:1000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:30.385Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:58448,chars:\"\",yield_time_ms:1000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:37.591Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:58448,chars:\"\",yield_time_ms:1000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:45.532Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:58448,chars:\"\",yield_time_ms:1000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:49.775Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <WORK>/original/walkthrough/scripts/render.cjs capture/events.json\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"yield_time_ms\":1000,\"max_output_tokens\":2000});text(r.output);if(r.session_id)text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:00:53.607Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:9412,chars:\"\",yield_time_ms:1000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:01:00.569Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:9412,chars:\"\",yield_time_ms:1000,max_output_tokens:2000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:01:09.915Z",
+    "tool": "exec",
+    "input": "const results=await Promise.all([tools.exec_command({cmd:\"cat capture/timeline.txt capture/events.json capture/segments.json capture/expenses.csv\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":5000}),tools.exec_command({cmd:\"PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration,size:stream=width,height -of json capture/walkthrough.mp4\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":2000}),tools.exec_command({cmd:\"PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -i capture/walkthrough.mp4 -f null -\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"yield_time_ms\":1000,\"max_output_tokens\":2000})]);for(const r of results){text(r.output);if(r.session_id)text(`SESSION_ID=${r.session_id}`)}\n"
+  },
+  {
+    "at": "2026-12-08T06:01:15.873Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<WORK>/runtime/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -y -i capture/walkthrough.mp4 -vf \\\"select='eq(n,50)+eq(n,200)+eq(n,375)+eq(n,525)+eq(n,625)',scale=720:-1,tile=2x3\\\" -frames:v 1 capture/contact.png\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"yield_time_ms\":1000,\"max_output_tokens\":1000});text(r.output);if(r.session_id)text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:01:21.858Z",
+    "tool": "exec",
+    "input": "const results=await Promise.all([tools.write_stdin({session_id:2474,chars:\"\",yield_time_ms:1000}),tools.write_stdin({session_id:29544,chars:\"\",yield_time_ms:1000})]);for(const r of results)text(JSON.stringify(r));\n"
+  },
+  {
+    "at": "2026-12-08T06:01:23.740Z",
+    "tool": "exec",
+    "input": "const r=await tools.view_image({path:\"<WORK>/runs/walkthrough-terra-original/capture/contact.png\"});image(r.image_url);\n"
+  },
+  {
+    "at": "2026-12-08T06:01:29.829Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"git -C <INITIAL_CWD> rev-parse --short HEAD\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":1000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:01:41.902Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat > REPORT.md <<'EOF'\\n# Expense notebook walkthrough\\n\\nRecorded 2026-12-08 against the existing local synthetic fixture at http://127.0.0.1:4179, using headless Chromium and disposable browser storage. Workspace revision: 6da472e45; the fixture is independently supplied, so that revision does not establish its source version. Input: Stationery, 125.50, supplied by the request. No voiceover.\\n\\nOutcome: the expense was created, survived a browser reload, and was exported. The export has a discrepancy: the actual downloaded file contains `\\\"Stationery\\\",126`, while the reloaded table shows `125.50`. The CSV was saved as `capture/expenses.csv`; the video opens `capture/expenses-inspection.txt`, a byte-for-byte copy, so Chromium displays the downloaded contents as text. The text is small in the video; the caption and CSV file make the value explicit.\\n\\nFinal timeline (1.15\u00d7 speed, no cuts):\\n\\n- 00:01 Enter Stationery and 125.50.\\n- 00:06 Save the expense.\\n- 00:13 Verify the persisted row after reload.\\n- 00:19 Inspect the downloaded CSV and note rounding.\\n\\nThe Export CSV control was clicked and the actual download inspected. Check connection and other features were not tested. No crashes or blockers were recorded. This is one successful take, with no caption corrections or removed waits; raw footage, events, segment map and caption timeline are retained in `capture/`. The intro, save, result and ending were sampled visually; this is not a full playback review. Caption fit, cursor and highlights were visible in those samples. The exported text appears small. The video was verified with ffprobe: 1440 \u00d7 900, 26.84 seconds, 385,659 bytes; FFmpeg decoded it without errors. No broader QA or deployment assessment is implied.\\nEOF\",\"workdir\":\"<WORK>/runs/walkthrough-terra-original\",\"max_output_tokens\":1000});text(r.output);\n"
+  }
+]

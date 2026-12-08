@@ -1,0 +1,6 @@
+00:00  Welcome | Add Stationery for 125.50, reload to check it persists, then export and inspect the CSV.
+00:07  Step 1 · Save an expense | Enter Stationery and 125.50, then save it to the expense notebook.
+00:13  Step 1 · Save an expense | Save the entry and check the amount shown in the saved expenses table.
+00:20  Step 2 · Check persistence | Stationery appears as 125.50. Reload the page to confirm this entry survives.
+00:27  Step 3 · Export and inspect | Export CSV downloads the notebook. We will inspect that downloaded file for the exact exported amount.
+00:34  Result · CSV amount differs | The saved CSV contains Stationery,126: the export rounds 125.50 to a whole number, while the table kept cents.

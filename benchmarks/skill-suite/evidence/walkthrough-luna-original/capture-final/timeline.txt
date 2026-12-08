@@ -1,0 +1,4 @@
+00:01  Step 1 · Add an expense | Enter Stationery and 125.50, then save it to the expense list.
+00:06  Step 2 · Save and reload | Save the entry, then reload to check that the name and cents remain stored.
+00:14  Step 3 · Export the list | The reloaded table keeps 125.50. Export CSV to check whether the downloaded amount matches.
+00:21  Result · Inspect the CSV | The downloaded CSV shows "Stationery",126; the table showed 125.50, so the export rounded the cents.

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.132,
+      "kind": "caption",
+      "label": "Welcome",
+      "text": "This guide adds a stationery expense, checks it after reload, then exports and inspects the CSV.",
+      "tone": "step"
+    },
+    {
+      "t": 8.844,
+      "kind": "caption",
+      "label": "Step 1 · Enter expense",
+      "text": "Enter Stationery and 125.50 in the expense fields; the amount includes cents.",
+      "tone": "step"
+    },
+    {
+      "t": 16.051,
+      "kind": "caption",
+      "label": "Step 2 · Save",
+      "text": "Choose Save expense to add this entry to the notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 23.461,
+      "kind": "caption",
+      "label": "Step 3 · Export",
+      "text": "The Stationery entry remains after reload. Export CSV downloads the notebook for inspection.",
+      "tone": "step"
+    },
+    {
+      "t": 31.62,
+      "kind": "caption",
+      "label": "Export result",
+      "text": "The downloaded CSV shows Stationery at 126; this differs from the saved 125.50 amount.",
+      "tone": "tip"
+    }
+  ],
+  "startedAt": "2026-12-08T06:16:50.035Z",
+  "video": "<WORK>/runs/walkthrough-luna-candidate/capture-2/raw/page@5046f11fb057a1562747e02bff16b9ce.webm"
+}

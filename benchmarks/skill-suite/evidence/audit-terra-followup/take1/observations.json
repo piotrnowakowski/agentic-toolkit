@@ -1,0 +1,70 @@
+[
+  [
+    "empty",
+    "Please fill out this field.",
+    0
+  ],
+  [
+    "zero",
+    [
+      "Zero amount0.00"
+    ]
+  ],
+  [
+    "negative",
+    [
+      "Zero amount0.00",
+      "Negative amount-2.50"
+    ]
+  ],
+  [
+    "saved",
+    [
+      "Zero amount0.00",
+      "Negative amount-2.50",
+      "Office paper12.34"
+    ],
+    "Expense saved"
+  ],
+  [
+    "reload",
+    [
+      "Zero amount0.00",
+      "Negative amount-2.50",
+      "Office paper12.34"
+    ]
+  ],
+  [
+    "csv",
+    "Expense,Amount\n\"Zero amount\",0\n\"Negative amount\",-2\n\"Office paper\",12\n"
+  ],
+  [
+    "double",
+    [
+      "Zero amount0.00",
+      "Negative amount-2.50",
+      "Office paper12.34",
+      "Double click3.45"
+    ]
+  ],
+  [
+    "offline",
+    "Connection unavailable; saved expenses remain available",
+    4
+  ],
+  [
+    "focus1",
+    {
+      "tag": "INPUT",
+      "id": "title",
+      "outline": "solid"
+    }
+  ],
+  [
+    "mobileDimensions",
+    {
+      "scrollWidth": 390,
+      "innerWidth": 390
+    }
+  ]
+]

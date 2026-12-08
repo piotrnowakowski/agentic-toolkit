@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_0cf1c3dfff999976016b17a02bef0087d29253e81d68f8f01e",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "Recorded and verified the clip: [stationery-connection.mp4](<WORK>/runs/recorder-luna-candidate/stationery-connection.mp4). It shows Stationery at 125.50 after reload and the connection check result, \u201cConnection unavailable; saved expenses remain available.\u201d The MP4 is 8.76 seconds and 183,900 bytes; I inspected [the representative frame](<WORK>/runs/recorder-luna-candidate/representative-frame.png). Scenario, metadata, findings, and raw recording are saved in the same directory. The recorder also logged a failed `/offline` request (`ERR_EMPTY_RESPONSE`), consistent with the displayed unavailable result.",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25448-e0de-7101-a077-2bd9a2f0d355",
+    "create_time": 1796710443.939502,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

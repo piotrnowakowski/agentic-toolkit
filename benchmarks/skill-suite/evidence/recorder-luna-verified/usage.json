@@ -1,0 +1,80 @@
+{
+  "source": "final cumulative Codex token_count",
+  "at": "2026-12-08T06:28:37.179Z",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "usage": {
+    "input_tokens": 161757,
+    "cached_input_tokens": 147712,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1594,
+    "reasoning_output_tokens": 133,
+    "total_tokens": 163351,
+    "uncached_input_tokens": 14045
+  },
+  "turn_usage": [
+    {
+      "at": "2026-12-08T06:27:46.877Z",
+      "input_tokens": 19924,
+      "cached_input_tokens": 19712,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 53,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 19977
+    },
+    {
+      "at": "2026-12-08T06:27:50.093Z",
+      "input_tokens": 20555,
+      "cached_input_tokens": 19712,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 107,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 20662
+    },
+    {
+      "at": "2026-12-08T06:27:52.877Z",
+      "input_tokens": 22211,
+      "cached_input_tokens": 20352,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 99,
+      "reasoning_output_tokens": 17,
+      "total_tokens": 22310
+    },
+    {
+      "at": "2026-12-08T06:28:23.783Z",
+      "input_tokens": 23112,
+      "cached_input_tokens": 22016,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 795,
+      "reasoning_output_tokens": 51,
+      "total_tokens": 23907
+    },
+    {
+      "at": "2026-12-08T06:28:29.981Z",
+      "input_tokens": 24196,
+      "cached_input_tokens": 22912,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 303,
+      "reasoning_output_tokens": 33,
+      "total_tokens": 24499
+    },
+    {
+      "at": "2026-12-08T06:28:33.133Z",
+      "input_tokens": 25287,
+      "cached_input_tokens": 18944,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 57,
+      "reasoning_output_tokens": 11,
+      "total_tokens": 25344
+    },
+    {
+      "at": "2026-12-08T06:28:37.179Z",
+      "input_tokens": 26472,
+      "cached_input_tokens": 24064,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 180,
+      "reasoning_output_tokens": 21,
+      "total_tokens": 26652
+    }
+  ]
+}

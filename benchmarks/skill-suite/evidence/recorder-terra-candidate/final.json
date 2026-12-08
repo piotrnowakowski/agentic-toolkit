@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_0aaeec02b74f6699016b179fee1c4887d2a4a7643eab00337c",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "The clip shows Stationery saved at 125.50 and still present after reload. At 00:07, the connection check reported \u201cConnection unavailable\u201d; the request returned `ERR_EMPTY_RESPONSE`.\n\n![Browser demo](<WORK>/runs/recorder-terra-candidate/stationery-01.mp4)\n\nThe verified clip is 12.52 seconds and 218,435 bytes. [Scenario](<WORK>/runs/recorder-terra-candidate/scenario.cjs) \u00b7 [Metadata](<WORK>/runs/recorder-terra-candidate/stationery-01.json) \u00b7 [Representative frame](<WORK>/runs/recorder-terra-candidate/preview.png)",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25447-ba0f-7bf3-8b27-e35c03123fc1",
+    "create_time": 1796710382.1204696,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

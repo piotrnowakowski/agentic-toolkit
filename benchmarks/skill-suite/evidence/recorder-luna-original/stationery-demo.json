@@ -1,0 +1,57 @@
+{
+  "recorderVersion": "1.2.0",
+  "ok": true,
+  "error": null,
+  "url": "http://127.0.0.1:4179/",
+  "webm": "<WORK>/runs/recorder-luna-original/stationery-demo.webm",
+  "mp4": "<WORK>/runs/recorder-luna-original/stationery-demo.mp4",
+  "video": "<WORK>/runs/recorder-luna-original/stationery-demo.mp4",
+  "rawVideo": "<WORK>/runs/recorder-luna-original/raw/page@f8dfe827ce098ad2d252f0e55e501565.webm",
+  "metadata": "<WORK>/runs/recorder-luna-original/stationery-demo.json",
+  "findingsFile": "<WORK>/runs/recorder-luna-original/stationery-demo-findings.json",
+  "width": 1280,
+  "height": 720,
+  "headed": false,
+  "browserExecutable": "playwright-bundled",
+  "startedAt": "2026-12-08T05:58:47.263Z",
+  "finishedAt": "2026-12-08T05:59:06.943Z",
+  "elapsed": "00:19",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Open the expense notebook"
+    },
+    {
+      "at": "00:01",
+      "message": "Create Stationery for 125.50"
+    },
+    {
+      "at": "00:07",
+      "message": "Reload and verify the saved expense"
+    },
+    {
+      "at": "00:10",
+      "message": "Check connection and show the result"
+    },
+    {
+      "at": "00:11",
+      "message": "Connection result shown by app: Connection unavailable; saved expenses remain available"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:11",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: net::ERR_EMPTY_RESPONSE"
+    }
+  ],
+  "findings": [
+    {
+      "at": "00:12",
+      "category": "needs-work",
+      "message": "Connection check reported unavailable",
+      "details": "Connection unavailable; saved expenses remain available"
+    }
+  ]
+}

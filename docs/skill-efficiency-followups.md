@@ -1,8 +1,10 @@
-# Next skill-efficiency investigations
+# Skill-efficiency investigations
 
-These are code/instruction inspection findings, not measured savings claims. The [screenshot experiments](../benchmarks/instruction-ablation/README.md) suggest keeping common commands and the callable API contract inline, using optional references for uncommon detail, and measuring accepted output as well as tokens.
+The three priority investigations below have now been run with Terra and Luna. See the [complete workflow experiment](../benchmarks/skill-suite/README.md), [all measurements](../benchmarks/skill-suite/RESULTS.md), and [interactive decisions widget](../benchmarks/skill-suite/decisions.html).
 
-## First: browser-demo-recorder
+The original inspection notes below explain why these skills were selected; their proposed tests are historical, not additional completed measurements. The [screenshot experiments](../benchmarks/instruction-ablation/README.md) suggest keeping common commands and the callable API contract inline, using optional references for uncommon detail, and measuring accepted output as well as tokens.
+
+## Tested: browser-demo-recorder
 
 [Current skill](../plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/SKILL.md) · [Reusable recorder](../plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/scripts/record_demo.cjs)
 
@@ -10,7 +12,7 @@ The repository already has a reusable recorder and a quick-evidence mode that ne
 
 Next test: a short PR clip, a multi-step walkthrough and a deliberately blocked flow. Keep the scenario callback, helper invocation, returned `ok`/artifact fields, and minimum video verification inline. Load detailed reporting guidance only when a report is requested. Preserve partial evidence and error capture. Compare fresh custom-code, current-helper and concise-helper runs under the same reporting requirements.
 
-## Next: feature-walkthrough
+## Tested: feature-walkthrough
 
 [Skill](../plugins/feature-walkthrough/skills/feature-walkthrough/SKILL.md) · [Guide API reference](../plugins/feature-walkthrough/skills/feature-walkthrough/references/style-and-scenario.md)
 
@@ -18,7 +20,7 @@ The entrypoint requires the style/scenario reference before authoring and direct
 
 Next test: keep the minimal scenario signature and commonly used `guide.say`, `guide.explain`, `guide.click` and `guide.waitFor` contracts inline, with fuller style examples optional. Preserve real-stack boundaries, source-to-final timecodes, caption readability and output verification. Compare a basic captioned guide with a downloaded-artifact walkthrough; measure prerequisite document reads separately from production work.
 
-## Then: pre-pr-feature-audit
+## Tested: pre-pr-feature-audit
 
 [Skill](../plugins/pre-pr-qa-toolkit/skills/pre-pr-feature-audit/SKILL.md)
 

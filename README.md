@@ -97,6 +97,15 @@ Start a new conversation, then ask for one of the workflows above. To install an
 
 ## What we have measured
 
+For the recorder, captioned walkthrough and feature-audit skills, we ran **18 fresh Terra/Luna sessions**, including repair loops. Four runs were excluded from comparisons after cross-run reads were found; their evidence remains available. The final Luna recorder/walkthrough runs also improve workspace isolation and supplied paths.
+
+![Observed changes in model turns, recorded total tokens and uncached input across six final workflow comparisons](docs/assets/skill-suite.svg)
+
+These are one-run observations on a synthetic app with two seeded defects. Total tokens include cached context; uncached input sometimes increased. The report includes regressions, retries, incomplete verification, setup changes, and why we kept automatic FFmpeg threading. Recorder fixes preserve earlier takes, capture failed requests, archive scenario entrypoints and offer compact output without dropping saved diagnostics.
+
+[Read the workflow results, decisions, failures and reproducible evidence →](benchmarks/skill-suite/README.md)
+
+
 We tested **12 fresh Terra sessions** across three synthetic tasks and four instruction variants. The concise skill with an inline navigation API contract used five model turns in each of its three follow-up runs. The concise-only version used fewer total tokens on simple tasks but more on the interactive task than the original instructions.
 
 ![Instruction variants compared across all three tasks, including visual failures](docs/assets/instruction-ablation.svg)
@@ -105,7 +114,7 @@ This compares **helper instructions**, not the helper against custom code. There
 
 [Read all measurements, failures, prompts and reproducible setup →](benchmarks/instruction-ablation/README.md)
 
-[Other skills worth investigating next →](docs/skill-efficiency-followups.md)
+[Completed investigations and remaining candidates →](docs/skill-efficiency-followups.md)
 
 <details>
 <summary><strong>Original custom-Playwright versus helper pilot</strong></summary>

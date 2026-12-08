@@ -1,0 +1,13 @@
+{
+  "source": "<ISOLATED_RUN>/out/walkthrough/capture/raw/page@c8410b10dedb4266d29bddac8cda33d1.webm",
+  "speed": 1.15,
+  "seconds": 36.97391304347827,
+  "segments": [
+    {
+      "rawFrom": 0,
+      "rawTo": 42.52,
+      "finalFrom": 0,
+      "finalTo": 36.97391304347827
+    }
+  ]
+}

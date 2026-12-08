@@ -1,0 +1,13 @@
+{
+  "source": "<WORK>/runs/walkthrough-luna-baseline2/capture-delivery/raw/page@c5e4d3a0435beb054ad379d1cfb4eff9.webm",
+  "speed": 1.15,
+  "seconds": 29.356521739130436,
+  "segments": [
+    {
+      "rawFrom": 0,
+      "rawTo": 33.76,
+      "finalFrom": 0,
+      "finalTo": 29.356521739130436
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_0f2de2d0542c7db4016b179bbbcba087d29d2050b8d9a2f017",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "![Browser demo](<WORK>/runs/recorder-terra-original/expense-demo.mp4)\n\nThe clip shows Stationery saved at 125.50 and still present after reload. The connection check reported \u201cConnection unavailable; saved expenses remain available.\u201d Recorded headlessly on Linux on December 8, 2026; the verified clip is 14.2 seconds and 240,520 bytes.\n\n[Video](<WORK>/runs/recorder-terra-original/expense-demo.mp4) \u00b7 [Scenario](<WORK>/runs/recorder-terra-original/scenario.cjs) \u00b7 [Metadata](<WORK>/runs/recorder-terra-original/expense-demo.json) \u00b7 [Frame](<WORK>/runs/recorder-terra-original/preview.png)",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25437-6b0f-7671-a8c2-88798910a14f",
+    "create_time": 1796709307.8027275,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

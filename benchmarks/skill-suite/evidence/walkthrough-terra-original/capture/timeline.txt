@@ -1,0 +1,4 @@
+00:01  Step 1 · Enter an expense | Enter Stationery and 125.50 to create a sample expense.
+00:06  Step 2 · Save | Select Save expense, then check the saved amount in the table.
+00:13  Step 3 · Verify persistence | After reloading, Stationery still appears with the amount 125.50.
+00:19  Step 4 · Inspect the CSV | The downloaded CSV contains 126 for Stationery: cents were rounded in the export.

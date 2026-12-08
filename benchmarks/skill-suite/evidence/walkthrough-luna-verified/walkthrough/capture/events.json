@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "rehearsal": false,
+  "scenarioSnapshot": "<ISOLATED_RUN>/out/walkthrough/capture/scenario.cjs",
+  "speed": 1.15,
+  "width": 1440,
+  "height": 792,
+  "barHeight": 108,
+  "events": [
+    {
+      "t": 0.037,
+      "kind": "caption",
+      "label": "Stationery expense",
+      "text": "This guide adds a $125.50 stationery expense, checks it after reload, then inspects the exported CSV.",
+      "tone": "step"
+    },
+    {
+      "t": 8.755,
+      "kind": "caption",
+      "label": "Step 1 · Save",
+      "text": "Enter Stationery and 125.50, then save to add this disposable expense to the notebook.",
+      "tone": "step"
+    },
+    {
+      "t": 16.822,
+      "kind": "caption",
+      "label": "Step 2 · Verify reload",
+      "text": "After reloading, the table still shows Stationery at 125.50, confirming this local entry persisted.",
+      "tone": "step"
+    },
+    {
+      "t": 24.639,
+      "kind": "caption",
+      "label": "Step 3 · Export",
+      "text": "Export the saved notebook, then inspect the downloaded file itself to check the amount it contains.",
+      "tone": "step"
+    },
+    {
+      "t": 33.441,
+      "kind": "finding",
+      "message": "The downloaded CSV contains Stationery,126 although the saved table shows 125.50."
+    },
+    {
+      "t": 33.441,
+      "kind": "caption",
+      "label": "Export result",
+      "text": "The downloaded expenses.csv contains Stationery,126; it rounds the saved 125.50 amount to a whole number.",
+      "tone": "step"
+    }
+  ],
+  "startedAt": "2026-12-08T06:28:29.499Z",
+  "video": "<ISOLATED_RUN>/out/walkthrough/capture/raw/page@c8410b10dedb4266d29bddac8cda33d1.webm"
+}

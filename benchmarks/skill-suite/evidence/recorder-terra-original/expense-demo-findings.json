@@ -1,0 +1,44 @@
+{
+  "recorderVersion": "1.2.0",
+  "startedAt": "2026-12-08T05:54:41.615Z",
+  "finishedAt": "2026-12-08T05:54:59.491Z",
+  "elapsed": "00:17",
+  "steps": [
+    {
+      "at": "00:00",
+      "message": "Open the expense notebook"
+    },
+    {
+      "at": "00:01",
+      "message": "Create Stationery for 125.50"
+    },
+    {
+      "at": "00:06",
+      "message": "Reload and verify the saved expense"
+    },
+    {
+      "at": "00:09",
+      "message": "Check connection and show the result"
+    },
+    {
+      "at": "00:10",
+      "message": "Connection result: Connection unavailable; saved expenses remain available"
+    }
+  ],
+  "observations": [
+    {
+      "at": "00:10",
+      "type": "console",
+      "level": "error",
+      "message": "Failed to load resource: net::ERR_EMPTY_RESPONSE"
+    }
+  ],
+  "findings": [
+    {
+      "at": "00:11",
+      "category": "needs-work",
+      "message": "Connection check reported unavailable",
+      "details": "Connection unavailable; saved expenses remain available"
+    }
+  ]
+}

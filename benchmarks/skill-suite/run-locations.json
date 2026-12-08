@@ -1,0 +1,12 @@
+{
+  "recorder-luna-verified": {
+    "root": "/tmp/toolkit-eval-n1qmvfqd",
+    "output": "/tmp/toolkit-eval-n1qmvfqd/out",
+    "prompt": "/tmp/toolkit-eval-n1qmvfqd/task.txt"
+  },
+  "walkthrough-luna-verified": {
+    "root": "/tmp/toolkit-eval-_t7k4e34",
+    "output": "/tmp/toolkit-eval-_t7k4e34/out",
+    "prompt": "/tmp/toolkit-eval-_t7k4e34/task.txt"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "source": "/tmp/toolkit-suite/runs/recorder-terra-original/expense-demo.webm",
+  "order": [
+    0,
+    2,
+    4,
+    4,
+    2,
+    0
+  ],
+  "runs": [
+    {
+      "threads": 0,
+      "seconds": 2.8301,
+      "encode_exit": 0,
+      "decode_exit": 0,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "14.200000",
+          "size": "240520"
+        }
+      },
+      "error": ""
+    },
+    {
+      "threads": 2,
+      "seconds": 3.4645,
+      "encode_exit": 0,
+      "decode_exit": 0,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "14.200000",
+          "size": "241239"
+        }
+      },
+      "error": ""
+    },
+    {
+      "threads": 4,
+      "seconds": 2.7792,
+      "encode_exit": 0,
+      "decode_exit": 0,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "14.200000",
+          "size": "241239"
+        }
+      },
+      "error": ""
+    },
+    {
+      "threads": 4,
+      "seconds": 1.9479,
+      "encode_exit": 0,
+      "decode_exit": 0,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "14.200000",
+          "size": "241239"
+        }
+      },
+      "error": ""
+    },
+    {
+      "threads": 2,
+      "seconds": 2.3875,
+      "encode_exit": 0,
+      "decode_exit": 0,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "14.200000",
+          "size": "241239"
+        }
+      },
+      "error": ""
+    },
+    {
+      "threads": 0,
+      "seconds": 2.5561,
+      "encode_exit": 0,
+      "decode_exit": 0,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1280,
+            "height": 720
+          }
+        ],
+        "format": {
+          "duration": "14.200000",
+          "size": "240520"
+        }
+      },
+      "error": ""
+    }
+  ],
+  "median_seconds": {
+    "0": 2.6931,
+    "2": 2.926,
+    "4": 2.36355
+  }
+}

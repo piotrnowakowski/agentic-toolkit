@@ -1,0 +1,13 @@
+{
+  "source": "<WORK>/runs/walkthrough-terra-candidate/capture/raw/page@48a9f5a77ecd45e8fd9f68beb36fd4a0.webm",
+  "speed": 1.15,
+  "seconds": 28.208695652173912,
+  "segments": [
+    {
+      "rawFrom": 0,
+      "rawTo": 32.44,
+      "finalFrom": 0,
+      "finalTo": 28.208695652173912
+    }
+  ]
+}

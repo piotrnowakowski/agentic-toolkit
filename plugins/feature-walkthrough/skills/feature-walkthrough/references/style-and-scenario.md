@@ -72,3 +72,7 @@ ffmpeg -v error -threads 0 -i "$run_dir/capture/walkthrough.mp4" -f null -
 Optional: `GUIDE_SPEED` (default 1.15), `GUIDE_HEADED=1` (adds `--ozone-platform-hint=auto` under Wayland/Hyprland), `GUIDE_REHEARSAL=1`, `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `FFMPEG_X264_PRESET`. Headless recording needs no display and never touches the Hyprland desktop. Rehearsal does not technically block network calls; author the stopping point deliberately and label its metadata as rehearsal.
 
 For multi_doc_query follow current AGENTS.md: frontend port 5173, ask before stopping another app using that port, and AUTH_REQUIRED=false only in the local main backend/converter when auth is not under test. Do not apply this app's settings to unrelated projects.
+
+## Windows (PowerShell)
+
+The capture/render commands in SKILL.md are shell-neutral. Use a new capture directory and quoted paths. Set an existing module with `$env:PLAYWRIGHT_MODULE = 'C:\path\to\node_modules\playwright'`; Chromium can be selected with `$env:PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Put FFmpeg and ffprobe on PATH and check `ffmpeg -filters` includes `subtitles` and the build has libx264. Windows must have a usable Arial-compatible font. Set overrides as `$env:GUIDE_SPEED = '1.15'`, not Bash assignments. Windows PowerShell 5.1 needs explicit `$LASTEXITCODE` checks after native commands; `$ErrorActionPreference` alone does not enforce them. PowerShell 7 supports `&&`. Report Windows runtime validation separately; Linux success does not establish it.

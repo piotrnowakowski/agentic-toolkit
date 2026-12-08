@@ -1,0 +1,50 @@
+[
+  {
+    "status": "Keep",
+    "title": "Inline APIs, longer waits and focused reads",
+    "impact": "Keep the common contract in SKILL.md, load setup references only when needed, and avoid one-second polling. Preserve all verification steps.",
+    "evidence": "Final model turns: Terra recorder 13\u21929, walkthrough 20\u219213; Luna recorder 15\u21927 and walkthrough 34\u219219, including the final Luna setup improvements."
+  },
+  {
+    "status": "Fixed",
+    "title": "Preserve takes, diagnostics and reproduction code",
+    "impact": "Reject repeated take names, isolate raw video by name, capture failed requests, archive scenario entrypoints, and discard invalid conversion output before WebM fallback.",
+    "evidence": "7/7 controlled recorder checks passed after the first fixes; both helpers pass six snapshot assertions each. Different names preserve prior files; conversion-failure fallback passes."
+  },
+  {
+    "status": "Keep",
+    "title": "Compact console output with full saved evidence",
+    "impact": "Use --summary for quick recorder runs; default full stdout stays compatible. Technical details remain in metadata, and errors/counts remain visible.",
+    "evidence": "100-diagnostic case: stdout 13,956\u2192931 bytes (\u221293.3%). This is a byte measurement, not a model-token or cost reduction."
+  },
+  {
+    "status": "Fixed",
+    "title": "Restore form state and reserve the result caption",
+    "impact": "Assert each state transition after restoring required inputs. Reserve the last caption for the real inspected result, including nonblocking discrepancies.",
+    "evidence": "Terra audit: first revision 18 turns/2 takes; follow-up 14 turns/1 take. Final Luna walkthrough still needed one caption-count correction: 2 takes versus baseline 3."
+  },
+  {
+    "status": "Changed",
+    "title": "Separate task directories and check every artifact link",
+    "impact": "Give delegates exact skill, fixture and output paths; require explicit working directories. Reject contaminated measurements and false delivery claims.",
+    "evidence": "Four of 18 runs excluded after cross-run reads. One misplaced report was recovered by the parent. Final isolated Luna runs read no other run contents and kept output in their assigned roots."
+  },
+  {
+    "status": "Retained",
+    "title": "Keep Product Design and output-quality checks",
+    "impact": "Keep the required UX review, responsive/keyboard evidence, exported-file inspection and truthful NO-GO verdicts. Do not trade them for a shorter prompt.",
+    "evidence": "All four audit baseline/initial-candidate runs and the Terra follow-up identified both seeded defects. Final walkthroughs disclose the wrong CSV amount."
+  },
+  {
+    "status": "Not adopted",
+    "title": "No universal FFmpeg thread cap",
+    "impact": "Leave automatic threading unchanged; fixed caps were not consistently faster.",
+    "evidence": "Two repeats/settings: automatic median 2.69s, 2 threads 2.93s, 4 threads 2.36s. Shared load and tiny sample prevent a general speed claim."
+  },
+  {
+    "status": "Limit",
+    "title": "No billing or Windows-runtime claim",
+    "impact": "Show total, uncached and output tokens separately. Keep Windows and Linux instructions aligned, with honest execution coverage.",
+    "evidence": "Terra recorder uncached input increased: one 25,833-token turn reported zero cached input. Luna audit uncached input also rose slightly. Runtime tests were Linux-only."
+  }
+]

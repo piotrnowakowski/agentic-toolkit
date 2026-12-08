@@ -1,0 +1,22 @@
+module.exports = async ({ page, step, highlight, wait, finding }) => {
+  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });
+  await step('Create Stationery for 125.50');
+  await page.getByLabel('Expense name').fill('Stationery');
+  await page.getByLabel('Amount').fill('125.50');
+  await highlight(page.getByRole('button', { name: 'Save expense' }));
+  await page.getByRole('button', { name: 'Save expense' }).click();
+  await page.getByRole('status').filter({ hasText: 'Expense saved' }).waitFor();
+  await page.getByRole('row').filter({ hasText: 'Stationery' }).getByText('125.50', { exact: true }).waitFor();
+  await wait(1800);
+  await step('Reload and verify the expense persists');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('row').filter({ hasText: 'Stationery' }).getByText('125.50', { exact: true }).waitFor();
+  await wait(2200);
+  await step('Check connection');
+  await highlight(page.getByRole('button', { name: 'Check connection' }));
+  await page.getByRole('button', { name: 'Check connection' }).click();
+  await page.getByRole('status').filter({ hasText: /Connected|Connection unavailable/ }).waitFor();
+  const result = await page.getByRole('status').innerText();
+  if (result !== 'Connected') finding('needs-work', 'Connection check result: ' + result);
+  await wait(3500);
+};
