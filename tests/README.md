@@ -13,6 +13,6 @@ node tests/recording-contracts.cjs
 
 Run the commands sequentially and check each exit status. Bash can use `set -e`; PowerShell 5.1 needs `if ($LASTEXITCODE -ne 0) { throw 'Check failed' }` after each native command. Environment syntax is `export VERIFY_MP4=1` in Bash or `$env:VERIFY_MP4='1'` in PowerShell.
 
-On Linux/Bash, also run `python3 tests/packaging/check_install_layout.py` for isolated plugin resolution. The optional CityCatalyst launcher remains Linux/Bash-specific.
+Also run `python3 tests/packaging/check_install_layout.py` for isolated plugin resolution (needs Bash: Linux, or Git Bash on Windows) and `python3 tests/split-verifier.test.py` for the stacked-PR preservation gate. On Windows use `python` if `python3` is the Store stub.
 
 These regression checks use synthetic pages and deliberately failed captures. They verify output geometry, real pixel visibility, cleanup/restoration, exported values, navigation aid recreation, and take identity/preservation. They do not prove agents always follow instructions. Fresh Terra/Luna runs and their limitations are retained under [integration-repair](../benchmarks/integration-repair/).

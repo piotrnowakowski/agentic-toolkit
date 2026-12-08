@@ -18,7 +18,7 @@ RECORDER = REPO / "plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/script
 
 def run(script, checkout, env, *extra):
     return subprocess.run(
-        ["bash", str(script), "--repo-root", str(checkout), "--package-only", *extra],
+        [shutil.which("bash") or "bash", str(script), "--repo-root", str(checkout), "--package-only", *extra],
         env=env, capture_output=True, text=True, timeout=60,
     )
 
@@ -57,7 +57,7 @@ def main():
         env["BROWSER_DEMO_RECORDER_SCRIPT"] = str(root / "missing-recorder.cjs")
         require_valid(run(script, checkout, env, "--recorder", str(RECORDER)))
 
-        assert sorted(str(p.relative_to(checkout)) for p in checkout.rglob("*") if p.is_file()) == ["app/package.json"]
+        assert sorted(p.relative_to(checkout).as_posix() for p in checkout.rglob("*") if p.is_file()) == ["app/package.json"]
     print("Passed: clone lookup, isolated install, missing dependency, environment override, option precedence; no project writes")
 
 

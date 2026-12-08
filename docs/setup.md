@@ -25,7 +25,7 @@ The screenshot helper uses the same Node implementation on Windows and Linux. Fo
 
 The [recorder](../plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/SKILL.md) and [captioned walkthrough](../plugins/feature-walkthrough/skills/feature-walkthrough/SKILL.md) also include shared Bash/PowerShell commands and native-command exit handling. The feature audit uses the recorder’s platform setup. These source updates have been executed on Linux only; Windows runtime behavior and installed Windows copies remain unverified.
 
-The bundled global agent defaults below remain Linux-specific; do not install them as Windows defaults. Windows execution was not available during the Linux-hosted benchmark.
+Windows has its own agent defaults: [`agent-defaults/AGENTS.windows.md`](../agent-defaults/AGENTS.windows.md) (PowerShell 7 vs Git Bash, junction-safe worktree removal, console code pages). Install it the same way as below, copying that file to `~/.codex/AGENTS.md` instead. Windows execution was not available during the Linux-hosted benchmark.
 
 ## Global agent defaults
 

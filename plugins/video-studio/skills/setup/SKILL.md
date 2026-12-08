@@ -32,7 +32,7 @@ The HyperFrames init runs with `HYPERFRAMES_SKIP_SKILLS=1`, because the skills a
 
 ## 3. Fix what the preflight flags
 
-- **Missing tools:** give the exact install command from `<plugin-root>/references/toolchain.md` (`pacman` on Omarchy, `dnf` + RPM Fusion ffmpeg on Fedora) and offer to run it. Read `/etc/os-release` to pick the right one.
+- **Missing tools:** give the exact install command from `<plugin-root>/references/toolchain.md` (`pacman` on Omarchy, `dnf` + RPM Fusion ffmpeg on Fedora, `winget` on Windows) and offer to run it. On Linux read `/etc/os-release` to pick the right one.
 - **HyperFrames plugin missing:** Claude Code: `claude plugin marketplace add heygen-com/hyperframes` then `claude plugin install hyperframes@hyperframes`. Codex: `codex plugin marketplace add heygen-com/hyperframes` then `codex plugin add hyperframes@hyperframes`. Either needs a new session.
 - **Keys (tier B/C):** tell the user to set `FAL_KEY` / `ELEVENLABS_API_KEY` themselves (`export` in their shell, or a line in `~/.bashrc` / a gitignored `.env`). Never ask them to paste a key into chat, and never write keys into files other than a gitignored `.env` the user creates.
 - **Audio "missing"** is fine when `audio: none` or `code`. If `audio: suno`, remind them to save the track as `assets/song.mp3` once it's made.

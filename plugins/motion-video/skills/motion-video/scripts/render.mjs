@@ -44,8 +44,8 @@ function metadata(value){
 }
 // Linux: system Chromium (Omarchy /usr/bin/chromium, Fedora /usr/bin/chromium-browser) avoids Playwright downloads.
 const executablePath=[process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,process.env.CHROME_PATH,'/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/google-chrome-stable','/usr/bin/google-chrome'].find(p=>p&&existsSync(p));
-// Hardware WebGL through ANGLE (Vulkan, then GL/EGL); SwiftShader (CPU) is the last resort. MOTION_GPU=vulkan|gl-egl|swiftshader pins one.
-const gpuModes={vulkan:['--use-angle=vulkan','--enable-features=Vulkan','--enable-gpu','--ignore-gpu-blocklist'],'gl-egl':['--use-angle=gl-egl','--enable-gpu','--ignore-gpu-blocklist'],swiftshader:[]};
+// Hardware WebGL through ANGLE (Windows: D3D11 first; then Vulkan, GL/EGL); SwiftShader (CPU) is the last resort. MOTION_GPU pins one mode.
+const gpuModes={...(process.platform==='win32'?{d3d11:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']}:{}),vulkan:['--use-angle=vulkan','--enable-features=Vulkan','--enable-gpu','--ignore-gpu-blocklist'],'gl-egl':['--use-angle=gl-egl','--enable-gpu','--ignore-gpu-blocklist'],swiftshader:[]};
 const workers=Math.max(1,Number(process.env.MOTION_WORKERS)||Math.min(8,Math.floor(availableParallelism()/2)));
 async function launch(wanted=process.env.MOTION_GPU){
  assert(!wanted||gpuModes[wanted],`MOTION_GPU must be one of ${Object.keys(gpuModes).join(', ')}`);

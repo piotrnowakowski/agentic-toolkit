@@ -34,7 +34,7 @@ Clamp a disappearing SDF object's radius fully to zero below the pixel threshold
 
 ## Linux renderer and speed
 
-`render.mjs` launches system Chromium and picks WebGL in this order: ANGLE Vulkan, ANGLE GL/EGL, SwiftShader. Pin one with `MOTION_GPU=vulkan|gl-egl|swiftshader`. It prints the chosen renderer and records it in `render.json`. On integrated Intel/AMD graphics with Mesa, Vulkan is usually fastest. On NVIDIA with the proprietary driver, `gl-egl` may be the reliable choice.
+`render.mjs` launches system Chromium and picks WebGL in this order: ANGLE Vulkan, ANGLE GL/EGL, SwiftShader. Pin one with `MOTION_GPU=vulkan|gl-egl|swiftshader`. On Windows `d3d11` is tried first and can be pinned too; without a system Chromium the Playwright-bundled one is used. It prints the chosen renderer and records it in `render.json`. On integrated Intel/AMD graphics with Mesa, Vulkan is usually fastest. On NVIDIA with the proprietary driver, `gl-egl` may be the reliable choice.
 
 Frames render in parallel: `MOTION_WORKERS` headless browsers (default min(8, cores/2)) each take the next frame index. This is safe only because `renderAt(t)` is pure. A composition that keeps state between frames will break here first. Hardware WebGL can differ by about one least significant bit per pixel, depending on what the page rendered before (PSNR around 110 dB). If you need bit-exact repeatability across machines or runs, use `MOTION_GPU=swiftshader`.
 

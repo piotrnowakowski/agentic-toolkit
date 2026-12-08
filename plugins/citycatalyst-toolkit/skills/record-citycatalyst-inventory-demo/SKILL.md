@@ -2,7 +2,7 @@
 name: record-citycatalyst-inventory-demo
 description: "Test and record the CityCatalyst live-demo path with a reusable Playwright package: create an audience-selected city and profile-ranked GPC Basic/AR6 inventory, add third-party and manual data, test Clima and results, capture every available CityCatalyst and Climate Advisor runtime error, and produce a verified video and audit. Use for CityCatalyst demos, rehearsal recordings, Krakow inventory demos, and end-to-end demo-path checks."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Record CityCatalyst Inventory Demo
@@ -66,7 +66,7 @@ That is the default recorded demo. CSV is not part of the default path. Add `--i
 - Never create, replace, reset, truncate, migrate, seed, or delete a database.
 - Do not bulk-delete inventories. The only cleanup that can be proposed is one profile-opted-in, demo-owned inventory after every ranked year is occupied. It still requires explicit run authorization and must use the authenticated application endpoint, not SQL.
 - Prefer existing `DEMO_EMAIL` and `DEMO_PASSWORD`; otherwise load the configured default admin credentials without printing them.
-- Start the selected checkout once with `next dev --webpack` when the app is down, in its own process group (`setsid`). Stop only that process group, including on failure or Ctrl-C.
+- Start the selected checkout once with `next dev --webpack` when the app is down, in its own process group (`setsid`). Stop only that process group, including on failure or Ctrl-C. Git Bash on Windows has no `setsid`; there the launcher starts the app directly and stops its Windows process tree with `taskkill`.
 
 ## Linux toolchain (Omarchy and Fedora)
 
@@ -74,6 +74,7 @@ That is the default recorded demo. CSV is not part of the default path. Add `--i
 - Omarchy: `sudo pacman -S --needed ffmpeg chromium nodejs npm` (or `mise use -g node@lts`). Fedora: `sudo dnf install chromium nodejs` plus RPM Fusion FFmpeg via `sudo dnf swap ffmpeg-free ffmpeg --allowerasing`.
 - Browser: a system Chromium is used when present (`PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CHROME_PATH`, `/usr/bin/chromium`, `/usr/bin/chromium-browser`, `/usr/bin/google-chrome-stable`, `/usr/bin/google-chrome`), so no Playwright browser download is needed. Otherwise Playwright's bundled Chromium is used.
 - Playwright: resolved from the checkout's `app/`, then `PLAYWRIGHT_MODULE`, then the shared cache `${XDG_CACHE_HOME:-~/.cache}/agent-tools/playwright`. When none resolves, install once without touching product dependencies: `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --prefix ~/.cache/agent-tools/playwright playwright`.
+- Windows: run the same `run_demo.sh` from Git Bash (it ships `bash`, `curl` and `timeout`; `setsid` is not needed). Install Node.js and FFmpeg with `winget install OpenJS.NodeJS.LTS Gyan.FFmpeg`.
 - Headless needs no display; headed recording works on Wayland (Hyprland) and X11, and the recorder falls back to headless when no display is available.
 
 ## Preflight without obstructing the demo

@@ -132,7 +132,13 @@ layer_sha=$(git rev-parse HEAD)
 - Include renamed files as both old and new paths.
 - Include tests in the same layer as the behavior they validate.
 
-After the top layer, run a preservation check that confirms the union of all layer diffs equals the original PR diff exactly (no missing or extra hunks) — for example, generate the combined diff of the reconstructed layers and `diff` it against `git diff $original_base $old_head`. Do not publish unless the diffs match. If the target branch advances, fetch it, rebuild or rebase the complete local stack onto the new pinned tip, and repeat the verification. Stop on conflicts rather than improvising.
+After the top layer, run the bundled preservation gate. It checks that the stack changes the same paths as the original PR, that the top layer has the original contents for every PR path, and that each layer descends from the previous one and is not empty:
+
+```bash
+python3 "<skill-dir>/scripts/verify_preserved_split.py" "$original_base" "$old_head" "$base_tip" "$layer1_sha" "$layer2_sha" ["$layer3_sha" ...]
+```
+
+On Windows use `python` instead of `python3`. Do not publish unless it exits 0. If the target branch advances, fetch it, rebuild or rebase the complete local stack onto the new pinned tip, and repeat the verification. Stop on conflicts rather than improvising.
 
 ## 5. Test each layer before publishing
 

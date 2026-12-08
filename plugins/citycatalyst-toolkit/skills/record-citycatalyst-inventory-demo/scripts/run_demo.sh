@@ -262,6 +262,11 @@ collect_runtime_logs() {
 # Stop only the process group started by this launcher (setsid makes it the leader).
 stop_owned_app() {
   [[ -n "$app_pid" ]] || return 0
+  # Git Bash on Windows has no process groups: kill the Windows process tree instead.
+  if [[ -r "/proc/$app_pid/winpid" ]]; then
+    taskkill //T //F //PID "$(cat "/proc/$app_pid/winpid")" >/dev/null 2>&1 || true
+    return 0
+  fi
   kill -TERM -- "-$app_pid" 2>/dev/null || return 0
   for _ in {1..20}; do
     kill -0 -- "-$app_pid" 2>/dev/null || return 0
@@ -346,7 +351,9 @@ if ! app_healthy; then
   [[ -x "$next_command" ]] || die "CityCatalyst is down and the existing Next.js launcher is missing: $next_command"
   app_stdout_raw="$(mktemp --tmpdir "$take_name-app.stdout.XXXXXX.log")"
   app_stderr_raw="$(mktemp --tmpdir "$take_name-app.stderr.XXXXXX.log")"
-  (cd "$app_dir" && exec setsid "$next_command" dev --webpack >"$app_stdout_raw" 2>"$app_stderr_raw" </dev/null) &
+  launch=(setsid)
+  command -v setsid >/dev/null 2>&1 || launch=() # Git Bash has no setsid; stop_owned_app uses taskkill there.
+  (cd "$app_dir" && exec "${launch[@]}" "$next_command" dev --webpack >"$app_stdout_raw" 2>"$app_stderr_raw" </dev/null) &
   app_pid=$!
   deadline=$((SECONDS + 90))
   until app_healthy; do
