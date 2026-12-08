@@ -15,9 +15,8 @@ module.exports = async ({ page, context, url }) => {
 };
 ```
 
-```bash
-node "$shot" shot --script scenario.cjs --url http://localhost:3000 \
-  --crop '[data-testid="results"]' --out "$out/before.png"
+```text
+node "<skill-dir>/scripts/before_after.cjs" shot --script "scenario.cjs" --url "http://localhost:3000" --crop "#results" --out "<output-dir>/before.png"
 ```
 
 Wait for visible state or navigation with locators, not fixed sleeps. Keep credentials in environment variables. A base-branch worktree or a known base deployment can supply the before state when the change is already made; record which version and environment each side uses.
@@ -30,17 +29,41 @@ Show the user-visible effect where possible. Otherwise capture the relevant comm
 
 Viewport defaults to `--width 1280 --height 800`, with 2× pixel density and `--locale en-US`. The application may also require a language cookie or URL. `--pad 60` controls padding around a marked element when no crop is given. Use `--timeout <ms>` for locator waits.
 
-An invisible selector or a mark outside the crop is an error. Correct the state, crop or viewport; do not silently substitute a full-page screenshot. Use `node "$shot" --help` for the CLI contract, and inspect implementation details only if that does not resolve the problem.
+An invisible selector or a mark outside the crop is an error. Correct the state, crop or viewport; do not silently substitute a full-page screenshot. Use `node "<skill-dir>/scripts/before_after.cjs" --help` for the CLI contract, and inspect implementation details only if that does not resolve the problem.
 
-## Dependencies
+## Linux and Windows dependencies
 
-Playwright lookup: workspace, `PLAYWRIGHT_MODULE`, shared cache, then the helper's module resolution. Install once if unavailable:
+Use one shared skill folder on both platforms; keep `SKILL.md`, `scripts/`, `references/` and `agents/` together. The Node helper and CommonJS navigation contract are the same. Shell syntax and installed browser paths differ.
 
-```bash
-npm i --prefix "${XDG_CACHE_HOME:-$HOME/.cache}/agent-tools/playwright" playwright
+Playwright lookup: workspace, `PLAYWRIGHT_MODULE`, shared cache, then the helper's module resolution. The default cache is `<home>/.cache/agent-tools/playwright` on either OS, or `<XDG_CACHE_HOME>/agent-tools/playwright` when that variable is set. Install only if no existing module is available:
+
+```text
+npm install --prefix "<absolute-cache-dir>" playwright
+node "<absolute-cache-dir>/node_modules/playwright/cli.js" install chromium
 ```
 
-The helper prefers `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CHROME_PATH`, system Chromium or Chrome, then Playwright's installed browser. Install a browser runtime if none is present. `node "$shot" selftest` checks capture, composition, terminal output and a missing selector. Dependency setup is not needed on every run.
+Replace `<absolute-cache-dir>` with that machine's cache path. To reuse Playwright elsewhere, set its module-directory path in the current shell:
+
+```bash
+# Linux / Bash
+export PLAYWRIGHT_MODULE="/absolute/path/to/node_modules/playwright"
+```
+
+```powershell
+# Windows / PowerShell
+$env:PLAYWRIGHT_MODULE = 'C:\absolute\path\to\node_modules\playwright'
+```
+
+The helper prefers `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, `CHROME_PATH`, known Linux Chromium/Chrome paths, then Playwright's installed browser. On Windows, use the installed Playwright Chromium or point either override at an existing browser executable. Overrides are executable file paths, not command strings.
+
+Use the host's supported execution tool. For Windows PowerShell 5.1, stop after a failed native command explicitly:
+
+```powershell
+node '<skill-dir>/scripts/before_after.cjs' selftest
+if ($LASTEXITCODE -ne 0) { throw "Screenshot helper failed: $LASTEXITCODE" }
+```
+
+Use the same check after each dependent Node command in that shell. PowerShell 7 supports `&&` chains; Bash supports `set -e`. Do not continue to composition after a failed capture, because an older image could otherwise be reused. `selftest` checks capture, composition, terminal output and a missing selector. Dependency setup is not needed on every run.
 
 ## Sharing PR evidence
 

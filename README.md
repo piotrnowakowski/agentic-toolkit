@@ -62,7 +62,7 @@ claude plugin install pre-pr-qa-toolkit@agentic-toolkit
 
 Start a new conversation, then ask for one of the workflows above. To install another plugin, replace `pre-pr-qa-toolkit` with a name in the table below.
 
-**Linux first:** browser workflows need Node.js, Playwright and Chromium. Video workflows also need FFmpeg; requirements vary by plugin. [Setup and troubleshooting](docs/setup.md) includes shared dependency setup, agent defaults, updates and migration from the old `piotr-codex-toolkit` name. If your Codex CLI has no `plugin` command, update it or use the app's Plugins Directory.
+**Linux first:** browser workflows need Node.js, Playwright and Chromium. The screenshot skill includes Linux/Bash and Windows/PowerShell instructions for the same Node helper; other plugins have their own platform requirements. Video workflows also need FFmpeg; requirements vary by plugin. [Setup and troubleshooting](docs/setup.md) includes shared dependency setup, agent defaults, updates and migration from the old `piotr-codex-toolkit` name. If your Codex CLI has no `plugin` command, update it or use the app's Plugins Directory.
 
 ## Choose a plugin
 
@@ -104,6 +104,8 @@ We tested **12 fresh Terra sessions** across three synthetic tasks and four inst
 This compares **helper instructions**, not the helper against custom code. There is only one run per task/variant. The original bundle run needed a test-script repair, and all four interactive captures exposed the same clipped-outline defect. These are exploratory findings, not a token-savings guarantee.
 
 [Read all measurements, failures, prompts and reproducible setup →](benchmarks/instruction-ablation/README.md)
+
+[Other skills worth investigating next →](docs/skill-efficiency-followups.md)
 
 <details>
 <summary><strong>Original custom-Playwright versus helper pilot</strong></summary>

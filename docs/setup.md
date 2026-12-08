@@ -19,6 +19,12 @@ sudo dnf swap ffmpeg-free ffmpeg --allowerasing
 sudo dnf install chromium nodejs python3 gh jq git
 ```
 
+## Screenshot skill on Windows
+
+The screenshot helper uses the same Node implementation on Windows and Linux. Follow the [shared skill](../plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/SKILL.md) for portable command templates and its [platform setup reference](../plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/references/advanced.md#linux-and-windows-dependencies) for Playwright/browser paths and PowerShell exit handling. Keep the complete skill folder together when copying it into another agent's skills directory.
+
+The bundled global agent defaults below remain Linux-specific; do not install them as Windows defaults. Windows execution was not available during the Linux-hosted benchmark.
+
 ## Global agent defaults
 
 [`agent-defaults/AGENTS.md`](../agent-defaults/AGENTS.md) holds the working rules for Codex and Claude Code on Linux: shell use, subagents, git worktrees, PR media and before/after evidence. It is the Linux version of the rules used on the Windows workstation, without the Windows-only parts (PowerShell, junctions, console code pages). A plugin cannot install global instructions, so copy the file once from a clone of this repository:

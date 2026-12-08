@@ -24,7 +24,7 @@ The final API-contract variant used 19.3%, 39.9% and 23.2% fewer total tokens th
 | [Concise + batching](variants/batched/SKILL.md) | 390 | Concise plus guidance to batch commands and use the normal execution wait window |
 | [Concise + batching + API contract](variants/contract/SKILL.md) | 459 | Batched plus a short navigation API contract in the entrypoint |
 
-The shipped skill matches the final variant. The JavaScript helper was not changed. Its revision and SHA-256 are in [environment.json](environment.json). Shorter JSON output and changes to the helper's execution engine were **not** tested here.
+The final variant supplied the shipped skill structure. A later portability edit added shell-neutral command templates and Bash/PowerShell exit-code guidance; those later wording changes are not part of these twelve measured runs. The frozen variants remain unchanged. The JavaScript helper was not changed. Its revision and SHA-256 are in [environment.json](environment.json). Shorter JSON output and changes to the helper's execution engine were **not** tested here.
 
 ## Full measurements
 
