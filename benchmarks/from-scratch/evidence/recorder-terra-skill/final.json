@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_045979cf2e0d1375016b17a704900c87d2ba641991a0042549",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "Created \u201cPaper supplies\u201d for 47.35 and verified it persisted after reload. The connection check showed \u201cConnection unavailable\u201d; the `/offline` request failed with `net::ERR_EMPTY_RESPONSE`.\n\n![Browser demo](<ISOLATED_RUN>/out/take-01/demo-01.mp4)\n\n[Reproduction code](<ISOLATED_RUN>/out/take-01/scenario.cjs) \u00b7 [Outcome, steps, and observations](<ISOLATED_RUN>/out/take-01/demo-01.json) \u00b7 [Verified frame](<ISOLATED_RUN>/out/take-01/preview.png)",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25463-a158-78d2-9930-a53120c9066d",
+    "create_time": 1796712196.5692496,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

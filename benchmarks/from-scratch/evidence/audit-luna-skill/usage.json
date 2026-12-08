@@ -1,0 +1,134 @@
+{
+  "source": "final cumulative Codex token_count",
+  "at": "2026-12-08T06:51:02.327Z",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "usage": {
+    "input_tokens": 450013,
+    "cached_input_tokens": 419968,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6148,
+    "reasoning_output_tokens": 1253,
+    "total_tokens": 456161,
+    "uncached_input_tokens": 30045
+  },
+  "turn_usage": [
+    {
+      "at": "2026-12-08T06:48:45.413Z",
+      "input_tokens": 19918,
+      "cached_input_tokens": 19712,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 73,
+      "reasoning_output_tokens": 19,
+      "total_tokens": 19991
+    },
+    {
+      "at": "2026-12-08T06:48:50.389Z",
+      "input_tokens": 20649,
+      "cached_input_tokens": 18944,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 156,
+      "reasoning_output_tokens": 16,
+      "total_tokens": 20805
+    },
+    {
+      "at": "2026-12-08T06:48:54.756Z",
+      "input_tokens": 24007,
+      "cached_input_tokens": 20480,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 183,
+      "reasoning_output_tokens": 27,
+      "total_tokens": 24190
+    },
+    {
+      "at": "2026-12-08T06:48:59.179Z",
+      "input_tokens": 30021,
+      "cached_input_tokens": 23808,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 192,
+      "reasoning_output_tokens": 71,
+      "total_tokens": 30213
+    },
+    {
+      "at": "2026-12-08T06:49:08.707Z",
+      "input_tokens": 33129,
+      "cached_input_tokens": 29824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 417,
+      "reasoning_output_tokens": 256,
+      "total_tokens": 33546
+    },
+    {
+      "at": "2026-12-08T06:49:44.200Z",
+      "input_tokens": 33589,
+      "cached_input_tokens": 32896,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1930,
+      "reasoning_output_tokens": 218,
+      "total_tokens": 35519
+    },
+    {
+      "at": "2026-12-08T06:50:01.374Z",
+      "input_tokens": 35543,
+      "cached_input_tokens": 33408,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 175,
+      "reasoning_output_tokens": 11,
+      "total_tokens": 35718
+    },
+    {
+      "at": "2026-12-08T06:50:08.922Z",
+      "input_tokens": 36397,
+      "cached_input_tokens": 35328,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 350,
+      "reasoning_output_tokens": 54,
+      "total_tokens": 36747
+    },
+    {
+      "at": "2026-12-08T06:50:12.282Z",
+      "input_tokens": 38695,
+      "cached_input_tokens": 36224,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 122,
+      "reasoning_output_tokens": 16,
+      "total_tokens": 38817
+    },
+    {
+      "at": "2026-12-08T06:50:17.977Z",
+      "input_tokens": 41853,
+      "cached_input_tokens": 38528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 258,
+      "reasoning_output_tokens": 160,
+      "total_tokens": 42111
+    },
+    {
+      "at": "2026-12-08T06:50:55.929Z",
+      "input_tokens": 43735,
+      "cached_input_tokens": 41600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2052,
+      "reasoning_output_tokens": 333,
+      "total_tokens": 45787
+    },
+    {
+      "at": "2026-12-08T06:50:59.746Z",
+      "input_tokens": 45811,
+      "cached_input_tokens": 43520,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 149,
+      "reasoning_output_tokens": 53,
+      "total_tokens": 45960
+    },
+    {
+      "at": "2026-12-08T06:51:02.327Z",
+      "input_tokens": 46666,
+      "cached_input_tokens": 45696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 91,
+      "reasoning_output_tokens": 19,
+      "total_tokens": 46757
+    }
+  ]
+}

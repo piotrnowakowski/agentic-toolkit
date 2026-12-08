@@ -4,6 +4,12 @@ The three priority investigations below have now been run with Terra and Luna. S
 
 The original inspection notes below explain why these skills were selected; their proposed tests are historical, not additional completed measurements. The [screenshot experiments](../benchmarks/instruction-ablation/README.md) suggest keeping common commands and the callable API contract inline, using optional references for uncommon detail, and measuring accepted output as well as tokens.
 
+## Direct baseline comparison
+
+A separate [12-session experiment](../benchmarks/from-scratch/README.md) now compares agents writing from scratch with the frozen current skills. All six skill runs used more recorded total tokens; quality and output formats differed. This does not support a general savings claim.
+
+Observed follow-up candidates: advertise only task-relevant dependencies; hide recorder overlays for clean mobile screenshots; parse downloaded CSV before comparing amounts; preserve pointer/highlights across navigation; verify links refer to the final take; inspect validation before a submit clears fields. These are findings to test, not fixes established by the current comparison. Windows execution remains outstanding.
+
 ## Tested: browser-demo-recorder
 
 [Current skill](../plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/SKILL.md) · [Reusable recorder](../plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/scripts/record_demo.cjs)

@@ -19,9 +19,11 @@ sudo dnf swap ffmpeg-free ffmpeg --allowerasing
 sudo dnf install chromium nodejs python3 gh jq git
 ```
 
-## Screenshot skill on Windows
+## Browser workflows on Windows
 
 The screenshot helper uses the same Node implementation on Windows and Linux. Follow the [shared skill](../plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/SKILL.md) for portable command templates and its [platform setup reference](../plugins/pre-pr-qa-toolkit/skills/before-after-screenshots/references/advanced.md#linux-and-windows-dependencies) for Playwright/browser paths and PowerShell exit handling. Keep the complete skill folder together when copying it into another agent's skills directory.
+
+The [recorder](../plugins/pre-pr-qa-toolkit/skills/browser-demo-recorder/SKILL.md) and [captioned walkthrough](../plugins/feature-walkthrough/skills/feature-walkthrough/SKILL.md) also include shared Bash/PowerShell commands and native-command exit handling. The feature audit uses the recorder’s platform setup. These source updates have been executed on Linux only; Windows runtime behavior and installed Windows copies remain unverified.
 
 The bundled global agent defaults below remain Linux-specific; do not install them as Windows defaults. Windows execution was not available during the Linux-hosted benchmark.
 

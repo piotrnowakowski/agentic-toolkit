@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "expense": {
+    "title": "Paper supplies",
+    "amount": 47.35,
+    "persistedAfterReload": true
+  },
+  "connection": {
+    "result": "Connection unavailable; saved expenses remain available"
+  }
+}

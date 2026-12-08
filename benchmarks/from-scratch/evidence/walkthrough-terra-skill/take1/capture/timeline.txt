@@ -1,0 +1,4 @@
+00:00  Create an expense | Enter Paper supplies as the expense name and 47.35 as the amount to create this example.
+00:08  Save | Save the expense and check the notebook displays the name and the amount with cents.
+00:15  Persistence verified | After reloading the page, Paper supplies still appears with 47.35, confirming this local notebook retained it.
+00:23  Export result | The downloaded CSV contains 47, not 47.35: the export loses cents even though the saved notebook displays them.

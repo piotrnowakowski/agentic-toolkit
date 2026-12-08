@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-08T06:42:51.091Z",
+  "steps": [
+    {
+      "at": "2026-12-08T06:42:52.010Z",
+      "action": "Opened expense notebook"
+    },
+    {
+      "at": "2026-12-08T06:42:53.119Z",
+      "action": "Entered expense",
+      "name": "Paper supplies",
+      "amount": "47.35"
+    },
+    {
+      "at": "2026-12-08T06:42:54.226Z",
+      "action": "Saved expense"
+    },
+    {
+      "at": "2026-12-08T06:42:56.037Z",
+      "action": "Reloaded and verified expense persists",
+      "persisted": true
+    },
+    {
+      "at": "2026-12-08T06:42:57.975Z",
+      "action": "Checked connection",
+      "result": "Connection unavailable; saved expenses remain available"
+    }
+  ],
+  "console": [
+    {
+      "at": "2026-12-08T06:42:57.968Z",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_EMPTY_RESPONSE"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "at": "2026-12-08T06:42:57.967Z",
+      "url": "http://127.0.0.1:4179/offline",
+      "error": "net::ERR_EMPTY_RESPONSE"
+    }
+  ],
+  "httpErrors": [],
+  "outcome": {
+    "persisted": true,
+    "connectionResult": "Connection unavailable; saved expenses remain available",
+    "completed": true
+  },
+  "finishedAt": "2026-12-08T06:43:01.176Z",
+  "video": "<ISOLATED_RUN>/out/take-1/page@f80a8ef9782dadbadb3c58370fd435e9.webm"
+}

@@ -1,0 +1,12 @@
+{
+  "emptyAmount": {
+    "valid": false,
+    "message": "Please fill out this field."
+  },
+  "precision": {
+    "valid": false,
+    "stepMismatch": true,
+    "message": "Please enter a valid value. The two nearest valid values are 1.23 and 1.24."
+  },
+  "http503": "Connected"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "message",
+  "status": "completed",
+  "id": "msg_0e573f516b9d7cdc016b17a859cb1487d29b53d32718fb1297",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "output_text",
+      "text": "**NO-GO:** CSV export rounds expense amounts, and the form accepts zero and negative values.\n\n1. Empty form \u2014 partial.\n2. Boundary validation \u2014 fail.\n3. Save and reload \u2014 pass for the sampled value.\n4. Double-click submission \u2014 pass for one attempt.\n5. CSV export \u2014 fail.\n6. Offline connection check \u2014 pass.\n7. Mobile layout and keyboard focus \u2014 partial.\n\n[Full report](<ISOLATED_RUN>/out/REPORT.md) \u00b7 [Walkthrough video](<ISOLATED_RUN>/out/demo-01.mp4)",
+      "annotations": [],
+      "logprobs": []
+    }
+  ],
+  "phase": "final_answer",
+  "internal_chat_message_metadata_passthrough": {
+    "turn_id": "01a25468-0f94-7351-b56c-de1932e0017a",
+    "create_time": 1796712537.799704,
+    "content_item_kinds": [
+      "unknown"
+    ]
+  }
+}

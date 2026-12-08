@@ -1,0 +1,4 @@
+00:00  Overview | This walkthrough adds Paper supplies, reloads to check it persisted, then exports and inspects the downloaded CSV.
+00:08  Step 1 · Save expense | Enter Paper supplies and 47.35, then choose Save expense to add this item to the notebook.
+00:16  Step 2 · Export CSV | After reload, Paper supplies still shows 47.35; choose Export CSV to download the saved notebook.
+00:24  Result · Inspect the CSV | The downloaded CSV contains Paper supplies,47; it rounds 47.35 to 47, so cents are lost in this export.

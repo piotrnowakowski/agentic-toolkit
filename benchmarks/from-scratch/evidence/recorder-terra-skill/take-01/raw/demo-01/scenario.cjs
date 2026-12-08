@@ -1,0 +1,28 @@
+module.exports = async ({ page, step, highlight, wait, finding }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });
+  await step('Create Paper supplies for 47.35');
+  await page.getByLabel('Expense name').fill('Paper supplies');
+  await page.getByLabel('Amount', { exact: true }).fill('47.35');
+  await highlight(page.getByRole('button', { name: 'Save expense' }));
+  await page.getByRole('button', { name: 'Save expense' }).click();
+  await page.getByRole('status').getByText('Expense saved').waitFor();
+  await wait(1200);
+  await step('Reload and verify the expense persists');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  const row = page.getByRole('row').filter({ hasText: 'Paper supplies' });
+  await row.getByText('47.35', { exact: true }).waitFor();
+  await row.scrollIntoViewIfNeeded();
+  await highlight(row);
+  await wait(1600);
+  await step('Check connection and show the actual result');
+  const connection = page.getByRole('button', { name: 'Check connection' });
+  await connection.scrollIntoViewIfNeeded();
+  await highlight(connection);
+  await connection.click();
+  await page.getByRole('status').filter({ hasText: /Connected|Connection unavailable/ }).waitFor();
+  const result = await page.getByRole('status').innerText();
+  await finding('setup-noise', `Connection check displayed: ${result}`);
+  await page.getByRole('status').scrollIntoViewIfNeeded();
+  await wait(2500);
+};

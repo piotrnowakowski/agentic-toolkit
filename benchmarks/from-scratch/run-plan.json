@@ -1,0 +1,110 @@
+[
+  {
+    "run": "recorder-terra-scratch",
+    "skill": "recorder",
+    "model": "terra",
+    "arm": "scratch",
+    "root": "/tmp/agent-task-4sl0vx8o",
+    "output": "/tmp/agent-task-4sl0vx8o/out",
+    "prompt": "/tmp/agent-task-4sl0vx8o/task.txt"
+  },
+  {
+    "run": "recorder-terra-skill",
+    "skill": "recorder",
+    "model": "terra",
+    "arm": "skill",
+    "root": "/tmp/agent-task-cvpeo4if",
+    "output": "/tmp/agent-task-cvpeo4if/out",
+    "prompt": "/tmp/agent-task-cvpeo4if/task.txt"
+  },
+  {
+    "run": "recorder-luna-skill",
+    "skill": "recorder",
+    "model": "luna",
+    "arm": "skill",
+    "root": "/tmp/agent-task-22pvjcwz",
+    "output": "/tmp/agent-task-22pvjcwz/out",
+    "prompt": "/tmp/agent-task-22pvjcwz/task.txt"
+  },
+  {
+    "run": "recorder-luna-scratch",
+    "skill": "recorder",
+    "model": "luna",
+    "arm": "scratch",
+    "root": "/tmp/agent-task-74ncjdnk",
+    "output": "/tmp/agent-task-74ncjdnk/out",
+    "prompt": "/tmp/agent-task-74ncjdnk/task.txt"
+  },
+  {
+    "run": "walkthrough-terra-skill",
+    "skill": "walkthrough",
+    "model": "terra",
+    "arm": "skill",
+    "root": "/tmp/agent-task-0f6obq7r",
+    "output": "/tmp/agent-task-0f6obq7r/out",
+    "prompt": "/tmp/agent-task-0f6obq7r/task.txt"
+  },
+  {
+    "run": "walkthrough-terra-scratch",
+    "skill": "walkthrough",
+    "model": "terra",
+    "arm": "scratch",
+    "root": "/tmp/agent-task-mhio1gaq",
+    "output": "/tmp/agent-task-mhio1gaq/out",
+    "prompt": "/tmp/agent-task-mhio1gaq/task.txt"
+  },
+  {
+    "run": "walkthrough-luna-scratch",
+    "skill": "walkthrough",
+    "model": "luna",
+    "arm": "scratch",
+    "root": "/tmp/agent-task-lyt9c970",
+    "output": "/tmp/agent-task-lyt9c970/out",
+    "prompt": "/tmp/agent-task-lyt9c970/task.txt"
+  },
+  {
+    "run": "walkthrough-luna-skill",
+    "skill": "walkthrough",
+    "model": "luna",
+    "arm": "skill",
+    "root": "/tmp/agent-task-ag8_1gue",
+    "output": "/tmp/agent-task-ag8_1gue/out",
+    "prompt": "/tmp/agent-task-ag8_1gue/task.txt"
+  },
+  {
+    "run": "audit-terra-scratch",
+    "skill": "audit",
+    "model": "terra",
+    "arm": "scratch",
+    "root": "/tmp/agent-task-x7l8twu4",
+    "output": "/tmp/agent-task-x7l8twu4/out",
+    "prompt": "/tmp/agent-task-x7l8twu4/task.txt"
+  },
+  {
+    "run": "audit-terra-skill",
+    "skill": "audit",
+    "model": "terra",
+    "arm": "skill",
+    "root": "/tmp/agent-task-yupz8d5x",
+    "output": "/tmp/agent-task-yupz8d5x/out",
+    "prompt": "/tmp/agent-task-yupz8d5x/task.txt"
+  },
+  {
+    "run": "audit-luna-skill",
+    "skill": "audit",
+    "model": "luna",
+    "arm": "skill",
+    "root": "/tmp/agent-task-mwptu8zd",
+    "output": "/tmp/agent-task-mwptu8zd/out",
+    "prompt": "/tmp/agent-task-mwptu8zd/task.txt"
+  },
+  {
+    "run": "audit-luna-scratch",
+    "skill": "audit",
+    "model": "luna",
+    "arm": "scratch",
+    "root": "/tmp/agent-task-n1b1a96p",
+    "output": "/tmp/agent-task-n1b1a96p/out",
+    "prompt": "/tmp/agent-task-n1b1a96p/task.txt"
+  }
+]

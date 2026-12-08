@@ -1,0 +1,70 @@
+{
+  "zeroValidity": {
+    "valid": true,
+    "message": "",
+    "value": "0"
+  },
+  "negativeValidity": {
+    "valid": true,
+    "message": "",
+    "value": "-1"
+  },
+  "zeroRow": "Taxi\t0.00",
+  "negativeRow": "Reimbursement\t-1.00",
+  "hotelRow": "Hotel\t12.34",
+  "rowsAfterDoubleClick": 3,
+  "reloadedRows": [
+    "Taxi\t0.00",
+    "Reimbursement\t-1.00",
+    "Hotel\t12.34"
+  ],
+  "csv": "Expense,Amount\n\"Taxi\",0\n\"Reimbursement\",-1\n\"Hotel\",12\n",
+  "offlineStatus": 0,
+  "connectionText": "Connection unavailable; saved expenses remain available",
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390,
+    "mainWidth": 366,
+    "buttons": [
+      334,
+      334,
+      334
+    ]
+  },
+  "keyboardEvidence": {
+    "names": [
+      null,
+      null,
+      null
+    ],
+    "focusOrder": [
+      {
+        "id": "amount",
+        "text": "",
+        "tag": "INPUT"
+      },
+      {
+        "id": "",
+        "text": "Save expense",
+        "tag": "BUTTON"
+      },
+      {
+        "id": "export",
+        "text": "Export CSV",
+        "tag": "BUTTON"
+      },
+      {
+        "id": "connection",
+        "text": "Check connection",
+        "tag": "BUTTON"
+      },
+      {
+        "id": "",
+        "text": "Synthetic test app • disposable local data\n\nExpense notebook\n\nAdd an expense, keep it after reload, and export your notebook.\n\nExpense name\nAmount\n\nEnter an amount greater than zero, including cents.\n\nSave expense\n\nSaved expenses\nExpense\tAmount\nExport CSVCheck connection",
+        "tag": "BODY"
+      }
+    ],
+    "amountHelp": "amount-help",
+    "statusRole": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "walkthrough/SKILL.md": "621118a441d9afc839e8f623e0cf5f9865ac357e7771e678873020e58e76b61d",
+  "audit/SKILL.md": "1c6646bb8e86cf14c425fbb0173879a6a3c3a3111d2d07fc6b8aa0c4c701a626",
+  "recorder/SKILL.md": "4c896e323ec82dee863d7b384ff7c10b5a9922dcff3f337aaa3a66e347bc350e",
+  "walkthrough/references/style-and-scenario.md": "b64208192502f5c1266aa17d9d573f4e8b5925c58b66eb55c33bc3fa4519e90d",
+  "walkthrough/agents/openai.yaml": "c63d17deacbd7684a5d07ff49025b39f6eeb43622351e957e2018a6ebda7341d",
+  "walkthrough/scripts/record.cjs": "127d5a2cabf666b2a75b69f5dd10137ac08249e94db6a2547d4401f5630b23f4",
+  "walkthrough/scripts/render.cjs": "4ef27fe53283777d09fad2c4dde4dadf01d2926e2f960918e95e2f6d5ad10f6c",
+  "audit/references/report-template.md": "2caf52af837afe320c962f25885d400edb45762801f84460db94ce0f1024a354",
+  "audit/agents/openai.yaml": "05db40a72b571b53d896ed43fbb4546220391cbf3d56b655d50a4b39f33fd368",
+  "recorder/references/report-template.md": "498039d82b81d55a243c8c722034f87c001418a2c1e88949a05b380cb2d5a951",
+  "recorder/references/advanced.md": "03e865941672cfea0522a242e86b06beb4bb0f0b8f1d1b0585bbeb0d953e45ba",
+  "recorder/agents/openai.yaml": "61a46975f649091a9633e580370b7dc761a9040be69af9375e99f9b818acd6c1",
+  "recorder/scripts/record_demo.cjs": "27b9cf4c92d1c8c1cf437859dd0e538fb0f1b0fd0a75a63c0ea09452ba191741"
+}

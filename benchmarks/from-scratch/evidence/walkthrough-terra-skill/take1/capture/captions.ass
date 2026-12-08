@@ -1,0 +1,14 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 900
+WrapStyle: 0
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Guide,Arial,23,&H00FFFFFF,&H00FFFFFF,&H00172A0F,&H00172A0F,0,0,0,0,100,100,0,0,1,0,0,5,32,32,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.85,0:00:08.35,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Create an expense{\b0\c&HFFFFFF&}  |  Enter Paper supplies as the expense name and 47.35 as the amount to create this example.
+Dialogue: 0,0:00:08.35,0:00:15.80,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Save{\b0\c&HFFFFFF&}  |  Save the expense and check the notebook displays the name and the amount with cents.
+Dialogue: 0,0:00:15.80,0:00:23.52,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Persistence verified{\b0\c&HFFFFFF&}  |  After reloading the page, Paper supplies still appears with 47.35, confirming this local notebook retained it.
+Dialogue: 0,0:00:23.52,0:00:32.35,Guide,,0,0,0,,{\an5\pos(720,846)\b1\c&H000B9EF5&}Export result{\b0\c&HFFFFFF&}  |  The downloaded CSV contains 47, not 47.35: the export loses cents even though the saved notebook displays them.

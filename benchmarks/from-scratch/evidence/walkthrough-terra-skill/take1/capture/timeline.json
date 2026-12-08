@@ -1,0 +1,34 @@
+[
+  {
+    "t": 0.8495652173913044,
+    "kind": "caption",
+    "label": "Create an expense",
+    "text": "Enter Paper supplies as the expense name and 47.35 as the amount to create this example.",
+    "tone": "step",
+    "rawTime": 0.977
+  },
+  {
+    "t": 8.350434782608696,
+    "kind": "caption",
+    "label": "Save",
+    "text": "Save the expense and check the notebook displays the name and the amount with cents.",
+    "tone": "step",
+    "rawTime": 9.603
+  },
+  {
+    "t": 15.797391304347828,
+    "kind": "caption",
+    "label": "Persistence verified",
+    "text": "After reloading the page, Paper supplies still appears with 47.35, confirming this local notebook retained it.",
+    "tone": "step",
+    "rawTime": 18.167
+  },
+  {
+    "t": 23.52434782608696,
+    "kind": "caption",
+    "label": "Export result",
+    "text": "The downloaded CSV contains 47, not 47.35: the export loses cents even though the saved notebook displays them.",
+    "tone": "step",
+    "rawTime": 27.053
+  }
+]

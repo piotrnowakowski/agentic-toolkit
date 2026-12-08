@@ -64,6 +64,15 @@ Start a new conversation, then ask for one of the workflows above. To install an
 
 **Linux first:** browser workflows need Node.js, Playwright and Chromium. The screenshot skill includes Linux/Bash and Windows/PowerShell instructions for the same Node helper; other plugins have their own platform requirements. Video workflows also need FFmpeg; requirements vary by plugin. [Setup and troubleshooting](docs/setup.md) includes shared dependency setup, agent defaults, updates and migration from the old `piotr-codex-toolkit` name. If your Codex CLI has no `plugin` command, update it or use the app's Plugins Directory.
 
+### Platform validation
+
+| Platform | Source guidance | Execution evidence |
+| --- | --- | --- |
+| Linux | Updated shared skills and Bash examples | Screenshot, recorder, walkthrough and audit trials; synthetic fixtures and bundled helpers |
+| Windows | Updated shared screenshot/recorder/walkthrough commands and PowerShell exit handling; audit uses the recorder guidance | **Not runtime-tested on Windows**; no Windows host was available |
+
+These statements concern repository source. Installed skill copies on other machines have not been verified or synchronized. Global agent defaults remain Linux-specific. See [setup and updates](docs/setup.md).
+
 ## Choose a plugin
 
 | Plugin | Use it for | What you get |
@@ -97,6 +106,21 @@ Start a new conversation, then ask for one of the workflows above. To install an
 
 ## What we have measured
 
+We compared **agents writing Playwright/FFmpeg code from scratch, without loading skills or toolkit helpers**, against agents using the current skills. Twelve fresh sessions cover three workflows, each with **Terra and Luna** and identical task requirements within each pair.
+
+![Current toolkit skills versus agents writing from scratch: recorded total tokens, generated output tokens and model turns for six paired workflow/model comparisons](docs/assets/from-scratch.svg)
+
+**These runs do not establish token savings.** The skill arm used more recorded total tokens in all six pairs. Terra’s recorder generated fewer output tokens (1,765 → 1,485), while its recorded total rose (208,191 → 215,823). Recorded totals include cached input and are not billed cost; the report also shows uncached input, tool calls and elapsed time.
+
+Quality differed too. Luna’s baseline walkthrough lost its cursor/highlights after reload; its baseline audit linked an older recording after repairs. Both skill audits had captions obscuring parts of mobile screenshots. Luna’s non-audit skill runs unnecessarily loaded audit guidance, partly cued by the shared dependency paragraph. All runs and those limitations remain in the comparison.
+
+**Scope:** one run per task/model/approach, one synthetic app, warm dependencies, overlapping Linux sessions. The tested skills were already developed on this fixture. Different video pacing/formats and uncontrolled cache state limit timing/cost conclusions. Windows was not executed.
+
+[Read the direct baseline results, exact prompts, quality checks and receipts →](benchmarks/from-scratch/README.md)
+
+<details>
+<summary><strong>Internal skill-revision experiments — not comparisons against writing from scratch</strong></summary>
+
 For the recorder, captioned walkthrough and feature-audit skills, we ran **18 fresh Terra/Luna sessions**, including repair loops. Four runs were excluded from comparisons after cross-run reads were found; their evidence remains available. The final Luna recorder/walkthrough runs also improve workspace isolation and supplied paths.
 
 ![Observed changes in model turns, recorded total tokens and uncached input across six final workflow comparisons](docs/assets/skill-suite.svg)
@@ -115,6 +139,8 @@ This compares **helper instructions**, not the helper against custom code. There
 [Read all measurements, failures, prompts and reproducible setup →](benchmarks/instruction-ablation/README.md)
 
 [Completed investigations and remaining candidates →](docs/skill-efficiency-followups.md)
+
+</details>
 
 <details>
 <summary><strong>Original custom-Playwright versus helper pilot</strong></summary>

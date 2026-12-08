@@ -1,0 +1,37 @@
+[
+  {
+    "at": "2026-12-08T06:42:29.375Z",
+    "tool": "exec",
+    "input": "const r = await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/task.txt\",workdir:\"<INITIAL_CWD>\",max_output_tokens:10000}); text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:42:33.456Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/skill/SKILL.md\",workdir:\"<ISOLATED_RUN>\",max_output_tokens:20000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:42:36.143Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"cat <ISOLATED_RUN>/fixture/index.html\",workdir:\"<ISOLATED_RUN>\",max_output_tokens:20000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:42:50.073Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"mkdir -p <ISOLATED_RUN>/out/take-01\\ncat > <ISOLATED_RUN>/out/take-01/scenario.cjs <<'EOF'\\nmodule.exports = async ({ page, step, highlight, wait, finding }) => {\\n  await page.setViewportSize({ width: 1280, height: 720 });\\n  await page.goto('http://127.0.0.1:4179/', { waitUntil: 'domcontentloaded' });\\n  await step('Create Paper supplies for 47.35');\\n  await page.getByLabel('Expense name').fill('Paper supplies');\\n  await page.getByLabel('Amount', { exact: true }).fill('47.35');\\n  await highlight(page.getByRole('button', { name: 'Save expense' }));\\n  await page.getByRole('button', { name: 'Save expense' }).click();\\n  await page.getByRole('status').getByText('Expense saved').waitFor();\\n  await wait(1200);\\n  await step('Reload and verify the expense persists');\\n  await page.reload({ waitUntil: 'domcontentloaded' });\\n  const row = page.getByRole('row').filter({ hasText: 'Paper supplies' });\\n  await row.getByText('47.35', { exact: true }).waitFor();\\n  await row.scrollIntoViewIfNeeded();\\n  await highlight(row);\\n  await wait(1600);\\n  await step('Check connection and show the actual result');\\n  const connection = page.getByRole('button', { name: 'Check connection' });\\n  await connection.scrollIntoViewIfNeeded();\\n  await highlight(connection);\\n  await connection.click();\\n  await page.getByRole('status').filter({ hasText: /Connected|Connection unavailable/ }).waitFor();\\n  const result = await page.getByRole('status').innerText();\\n  await finding('setup-noise', `Connection check displayed: ${result}`);\\n  await page.getByRole('status').scrollIntoViewIfNeeded();\\n  await wait(2500);\\n};\\nEOF\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> node <ISOLATED_RUN>/skill/scripts/record_demo.cjs --script <ISOLATED_RUN>/out/take-01/scenario.cjs --wait-for http://127.0.0.1:4179/ --output-dir <ISOLATED_RUN>/out/take-01 --name demo-01 --headless --summary\",workdir:\"<ISOLATED_RUN>\",yield_time_ms:1000,max_output_tokens:5000});text(r.output);if(r.session_id)text(`SESSION_ID=${r.session_id}`);\n"
+  },
+  {
+    "at": "2026-12-08T06:42:53.995Z",
+    "tool": "exec",
+    "input": "const r=await tools.write_stdin({session_id:44439,chars:\"\",yield_time_ms:30000,max_output_tokens:5000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:43:12.410Z",
+    "tool": "exec",
+    "input": "const r=await tools.exec_command({cmd:\"PATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffprobe -v error -show_entries format=duration,size -of json <ISOLATED_RUN>/out/take-01/demo-01.mp4\\nPATH=<ISOLATED_RUN>/bin:$PATH PLAYWRIGHT_MODULE=<PLAYWRIGHT_MODULE> ffmpeg -v error -y -ss 8 -i <ISOLATED_RUN>/out/take-01/demo-01.mp4 -frames:v 1 -update 1 <ISOLATED_RUN>/out/take-01/preview.png\\ncat <ISOLATED_RUN>/out/take-01/demo-01.json\\nls -l <ISOLATED_RUN>/out/take-01\",workdir:\"<ISOLATED_RUN>\",yield_time_ms:10000,max_output_tokens:7000});text(r.output);\n"
+  },
+  {
+    "at": "2026-12-08T06:43:15.034Z",
+    "tool": "exec",
+    "input": "const r=await tools.view_image({path:\"<ISOLATED_RUN>/out/take-01/preview.png\"});image(r.image_url);\n"
+  }
+]

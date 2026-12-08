@@ -1,0 +1,64 @@
+{
+  "names": {
+    "title": null,
+    "amount": null,
+    "titleLabel": "Expense name",
+    "amountLabel": "Amount"
+  },
+  "focusName": {
+    "tag": "BUTTON",
+    "text": "Save expense",
+    "outline": "solid"
+  },
+  "emptyStatus": "",
+  "zero": {
+    "valid": false,
+    "rows": 1,
+    "status": "Expense saved"
+  },
+  "negative": {
+    "valid": true,
+    "message": ""
+  },
+  "reloadRows": [
+    "Zero test\t0.00",
+    "Negative test\t-2.00",
+    "Transit\t12.34",
+    "Quote, \"Taxi\"\t0.45"
+  ],
+  "afterDouble": [
+    "Zero test\t0.00",
+    "Negative test\t-2.00",
+    "Transit\t12.34",
+    "Quote, \"Taxi\"\t0.45",
+    "Double\t3.21"
+  ],
+  "csv": "Expense,Amount\n\"Zero test\",0\n\"Negative test\",-2\n\"Transit\",12\n\"Quote, \"\"Taxi\"\"\",0\n\"Double\",3\n",
+  "conn": "Connection unavailable; saved expenses remain available",
+  "mobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "buttons": [
+      {
+        "text": "Save expense",
+        "width": 334
+      },
+      {
+        "text": "Export CSV",
+        "width": 334
+      },
+      {
+        "text": "Check connection",
+        "width": 334
+      }
+    ],
+    "tableWidth": 334
+  },
+  "focusInput": {
+    "id": "title",
+    "outline": "solid"
+  },
+  "logs": [
+    "console error: Failed to load resource: net::ERR_FAILED"
+  ]
+}
