@@ -99,8 +99,10 @@ These statements concern repository source. Installed skill copies on other mach
 | [`expect-browser-testing`](plugins/pre-pr-qa-toolkit/skills/expect-browser-testing/SKILL.md) | Optional independent Expect browser pass |
 | [`pr-creation`](plugins/pre-pr-qa-toolkit/skills/pr-creation/SKILL.md) | Concise, feature-first PRs with inline before/after screenshots and videos |
 | [`show-gh-comments`](plugins/pre-pr-qa-toolkit/skills/show-gh-comments/SKILL.md) | Read and classify GitHub comments and review threads |
+| [`github-comments`](plugins/pre-pr-qa-toolkit/skills/github-comments/SKILL.md) | Post or edit GitHub comments and manage selected review threads |
 | [`gh-split-stacked-pr`](plugins/pre-pr-qa-toolkit/skills/gh-split-stacked-pr/SKILL.md) | Split a large PR into a recoverable stack |
 | [`frontend-skill`](plugins/pre-pr-qa-toolkit/skills/frontend-skill/SKILL.md) | Composition guidance for frontend work |
+| [`modern-web-guidance`](plugins/pre-pr-qa-toolkit/skills/modern-web-guidance/SKILL.md) | Look up current web-platform guidance and browser compatibility using the upstream CLI |
 | [`ui-ux-pro-max`](plugins/pre-pr-qa-toolkit/skills/ui-ux-pro-max/SKILL.md) | Searchable UI/UX guidance and design data |
 | [`prompt-schema-authoring`](plugins/pre-pr-qa-toolkit/skills/prompt-schema-authoring/SKILL.md) | Structured prompts with explicit output contracts |
 
